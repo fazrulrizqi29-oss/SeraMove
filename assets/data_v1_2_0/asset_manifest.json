@@ -1,0 +1,52 @@
+[
+  {
+    "filename": "dataset_metadata.json",
+    "size_bytes": 2687,
+    "sha256": "bdeba2d75f8f296c9b75788e8ab416b11c9ef4f7f2edaaa86856b407aab875cc"
+  },
+  {
+    "filename": "dynamic_traffic_config.json",
+    "size_bytes": 1743,
+    "sha256": "3b9ff7c707eff56265d6a9435dfa83a5c307008822cbb8498416355f69c95c1c"
+  },
+  {
+    "filename": "locations.json",
+    "size_bytes": 49303,
+    "sha256": "31a4e287ac1de970f93c29392f382341ad46bae39cf5bfe7d682b9e771152525"
+  },
+  {
+    "filename": "traffic_corridor_index.json",
+    "size_bytes": 2352176,
+    "sha256": "980d0432760149a20ba4d160aa523e629ac8983eb9425cfa0ece1933c45e8024"
+  },
+  {
+    "filename": "traffic_od_index.json",
+    "size_bytes": 2654378,
+    "sha256": "6fdaabfc44ea48173f0afc9f92f5e32a7cebd8e13775a6d1cbe7aeca878cfcf7"
+  },
+  {
+    "filename": "traffic_scenarios.json",
+    "size_bytes": 3856,
+    "sha256": "641f64dfd448aee382bc38d65d2ce8e42278dd3fdfb6c2b812f7f4d4ebcd3414"
+  },
+  {
+    "filename": "transport_config.json",
+    "size_bytes": 1957,
+    "sha256": "9051c0a86727ddc80d2c197af11580f87132ee9aca200cee7ecd3b6595c86431"
+  },
+  {
+    "filename": "transport_edge_geometries.json",
+    "size_bytes": 8401184,
+    "sha256": "f8846674d80a48b1f9d4f549f6e3e1bffa0a47585fa5134cf648e443a008b3df"
+  },
+  {
+    "filename": "transport_graph_edges.json",
+    "size_bytes": 5155037,
+    "sha256": "6b57b6af25d99519e1e4ffe511797ad8b3912c0f389299b469421d80c4045a98"
+  },
+  {
+    "filename": "transport_graph_nodes.json",
+    "size_bytes": 396360,
+    "sha256": "526eb7bc4934a3342fb5860bd40e9e926e7042cad129d76e6f304c01aa9ffbc1"
+  }
+]

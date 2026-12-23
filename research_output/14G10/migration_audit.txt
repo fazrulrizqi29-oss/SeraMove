@@ -1,0 +1,2020 @@
+﻿SeraMove 14G.10 Dataset Migration Audit
+Generated: 12/19/2026 13:55:07
+
+====================================
+FILE: lib\screens\seramove_screen.dart
+====================================
+import 'package:flutter/material.dart';
+
+import '../algorithms/history_store.dart';
+import '../transport/controllers/route_search_controller.dart';
+import '../transport/models/graph_edge.dart';
+import '../transport/models/route_result.dart';
+import '../transport/widgets/location_selection_panel.dart';
+import '../transport/widgets/transport_map_view.dart';
+
+class SeraMoveScreen extends StatefulWidget {
+  const SeraMoveScreen({super.key});
+
+  @override
+  State<SeraMoveScreen> createState() => _SeraMoveScreenState();
+}
+
+class _SeraMoveScreenState extends State<SeraMoveScreen> {
+  final controller = RouteSearchController(
+    assetDirectory: 'assets/data_v1_2_0',
+  );
+
+  List<Map<String, dynamic>> history = [];
+  RouteResult? lastSaved;
+  bool replaying = false;
+  bool saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    controller.addListener(_onChanged);
+    HistoryStore.version.addListener(_loadHistory);
+    controller.initialize();
+    _loadHistory();
+  }
+
+  @override
+  void dispose() {
+    HistoryStore.version.removeListener(_loadHistory);
+    controller.removeListener(_onChanged);
+    controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadHistory() async {
+    final data = await HistoryStore.getAll();
+
+    if (!mounted) return;
+
+    setState(() {
+      history = data
+          .where((item) => item['datasetVersion'] == '1.1.0')
+          .toList();
+    });
+  }
+
+  void _onChanged() {
+    if (!mounted) return;
+
+    setState(() {});
+
+    if (controller.isSearching || replaying || saving) {
+      return;
+    }
+
+    if (controller.error != null) return;
+
+    final ucs = controller.ucsResult;
+    final greedy = controller.greedyResult;
+
+    final route = ucs?.found == true ? ucs : greedy;
+
+    if (route == null || !route.found || identical(route, lastSaved)) {
+      return;
+    }
+
+    lastSaved = route;
+    _saveHistory(route);
+  }
+
+  Future<void> _saveHistory(RouteResult route) async {
+    saving = true;
+
+    try {
+      await HistoryStore.saveIfEnabled(
+        origin: controller.selectedOrigin?.name ?? route.originId,
+        destination:
+            controller.selectedDestination?.name ?? route.destinationId,
+        algorithm: controller.mode.name,
+        distance: route.distanceKm,
+        metadata: {
+          'datasetVersion': '1.1.0',
+          'originId': route.originId,
+          'destinationId': route.destinationId,
+          'objective': controller.objective.name,
+          'scenarioId': controller.scenarioId,
+          'passengerType': controller.passengerType.name,
+          'mode': controller.mode.name,
+          'ucsResult': controller.ucsResult?.toJson(),
+          'greedyResult': controller.greedyResult?.toJson(),
+          'timeMinutes': route.timeMinutes,
+          'fare': controller.displayedFare(route),
+          'routeIds': route.routeIds,
+          'transferCount': route.transferCount,
+        },
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Riwayat gagal disimpan: $error')),
+        );
+      }
+    } finally {
+      saving = false;
+    }
+  }
+
+  Future<void> _replay(Map<String, dynamic> item) async {
+    if (controller.isSearching || !controller.isReady || saving) {
+      return;
+    }
+
+    replaying = true;
+
+    try {
+      controller.setOrigin(item['originId'] as String);
+      controller.setDestination(item['destinationId'] as String);
+
+      controller.setObjective(
+        OptimizationObjective.values.byName(item['objective'] as String),
+      );
+
+      controller.setMode(SearchMode.values.byName(item['mode'] as String));
+
+      controller.setPassengerType(
+        PassengerType.values.byName(item['passengerType'] as String),
+      );
+
+      controller.setScenario(item['scenarioId'] as String);
+
+      await controller.search();
+
+      lastSaved = controller.ucsResult?.found == true
+          ? controller.ucsResult
+          : controller.greedyResult;
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Riwayat tidak dapat dibuka: $error')),
+        );
+      }
+    } finally {
+      replaying = false;
+    }
+  }
+
+  Widget _section(String title, Widget child) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF172554),
+              ),
+            ),
+            const SizedBox(height: 12),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _metric(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _routeMetrics(RouteResult route) {
+    if (!route.found) {
+      return Text(route.failureReason ?? 'Rute tidak ditemukan');
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _metric('Trayek', route.routeIds.join(' -> ')),
+        _metric('Jarak', '${route.distanceKm.toStringAsFixed(4)} km'),
+        _metric('Waktu', '${route.timeMinutes.toStringAsFixed(4)} menit'),
+        _metric('Tarif', 'Rp${controller.displayedFare(route)}'),
+        _metric('Perpindahan', '${route.transferCount} kali'),
+        _metric(
+          'Jalan kaki',
+          '${route.walkingDistanceKm.toStringAsFixed(4)} km',
+        ),
+        _metric('Biaya objektif', route.totalCost.toStringAsFixed(4)),
+      ],
+    );
+  }
+
+  Widget _calculationTable(RouteResult route) {
+    double cumulative = 0;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        columnSpacing: 18,
+        headingRowHeight: 44,
+        columns: const [
+          DataColumn(label: Text('Edge')),
+          DataColumn(label: Text('Aktivitas')),
+          DataColumn(label: Text('Jarak (km)')),
+          DataColumn(label: Text('Waktu (menit)')),
+          DataColumn(label: Text('Tarif (Rp)')),
+          DataColumn(label: Text('Bobot')),
+          DataColumn(label: Text('Kumulatif')),
+        ],
+        rows: route.edges.map((edge) {
+          final cost = edge.cost(route.objective);
+          cumulative += cost;
+
+          final fare = controller.passengerType == PassengerType.student
+              ? edge.fareStudentIdr
+              : edge.fareGeneralIdr;
+
+          return DataRow(
+            cells: [
+              DataCell(Text(edge.id)),
+              DataCell(Text(edge.edgeType)),
+              DataCell(Text(edge.distanceKm.toStringAsFixed(4))),
+              DataCell(Text(edge.costTime.toStringAsFixed(4))),
+              DataCell(Text('$fare')),
+              DataCell(Text(cost.toStringAsFixed(4))),
+              DataCell(Text(cumulative.toStringAsFixed(4))),
+            ],
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _result(RouteResult route) {
+    return _section(
+      route.algorithm.toUpperCase(),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _routeMetrics(route),
+          _metric('Expanded nodes', '${route.expandedNodes}'),
+          _metric('Runtime', '${route.executionTimeMs.toStringAsFixed(4)} ms'),
+          if (route.found)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('Tabel perhitungan bobot rute'),
+              children: [
+                const Text(
+                  'Akumulasi bobot pada lintasan akhir, '
+                  'bukan rekaman frontier pencarian.',
+                ),
+                _calculationTable(route),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _comparison() {
+    final ucs = controller.ucsResult;
+    final greedy = controller.greedyResult;
+
+    if (ucs == null || greedy == null || !ucs.found || !greedy.found) {
+      return const SizedBox.shrink();
+    }
+
+    final difference = greedy.totalCost - ucs.totalCost;
+    final equal = difference.abs() < 0.000001;
+
+    final gap = ucs.totalCost > 0 ? difference / ucs.totalCost * 100 : null;
+
+    return _section(
+      'Perbandingan algoritma',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _metric('Objektif', controller.objective.name),
+          _metric('UCS', ucs.totalCost.toStringAsFixed(4)),
+          _metric('Greedy', greedy.totalCost.toStringAsFixed(4)),
+          if (gap != null) _metric('Gap Greedy', '${gap.toStringAsFixed(2)}%'),
+          const Divider(),
+          Text(
+            equal
+                ? 'Kedua algoritma menghasilkan bobot yang sama.'
+                : difference > 0
+                ? 'UCS menghasilkan bobot lebih rendah.'
+                : 'Greedy menghasilkan bobot lebih rendah. '
+                      'Hasil perlu diperiksa.',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _alternatives() {
+    if (controller.alternatives.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return _section(
+      'Rekomendasi Yen dan Pareto',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Kandidat: ${controller.alternatives.length}'),
+          Text('Utama: ${controller.recommendedRoutes.length}'),
+          Text('Cadangan: ${controller.backupRoutes.length}'),
+          const SizedBox(height: 8),
+          for (final route in controller.recommendedRoutes)
+            ExpansionTile(
+              title: Text(route.routeIds.join(' -> ')),
+              subtitle: const Text('Rekomendasi utama'),
+              children: [_routeMetrics(route)],
+            ),
+          for (final route in controller.backupRoutes)
+            ExpansionTile(
+              title: Text(route.routeIds.join(' -> ')),
+              subtitle: const Text('Rute cadangan'),
+              children: [_routeMetrics(route)],
+            ),
+          const Text(
+            'Pareto diterapkan pada kandidat rute yang dihasilkan Yen.',
+            style: TextStyle(fontSize: 11),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _history() {
+    return _section(
+      'Riwayat pencarian',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (history.isEmpty) const Text('Belum ada riwayat dataset v1.1.0.'),
+          for (final item in history)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text('${item['origin']} -> ${item['destination']}'),
+              subtitle: Text(
+                '${item['algorithm']} | ${item['objective']}\n'
+                '${item['scenarioId']} | ${item['date']}',
+              ),
+              trailing: IconButton(
+                tooltip: 'Cari ulang',
+                icon: const Icon(Icons.replay),
+                onPressed: controller.isSearching || saving
+                    ? null
+                    : () => _replay(item),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _settings() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _section(
+          'Pengaturan perjalanan',
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LocationSelectionPanel(controller: controller),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: controller.isSearching ? null : controller.reset,
+                icon: const Icon(Icons.restart_alt),
+                label: const Text('Reset'),
+              ),
+              if (controller.error != null)
+                Text(
+                  controller.error!,
+                  style: const TextStyle(color: Colors.red),
+                ),
+            ],
+          ),
+        ),
+        _history(),
+      ],
+    );
+  }
+
+  Widget _map() {
+    return _section(
+      'Visualisasi jaringan transportasi',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TransportMapView(controller: controller),
+          const SizedBox(height: 8),
+          Text(
+            'Dataset v1.1.0 | '
+            '${controller.locations.length} lokasi terlayani',
+            style: const TextStyle(fontSize: 12),
+          ),
+          const Text(
+            'Data jaringan dan geometri berasal dari OpenStreetMap. '
+            'Konektor belum diverifikasi di lapangan. '
+            'Kondisi kemacetan merupakan simulasi.',
+            style: TextStyle(fontSize: 11),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _results() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (controller.isSearching) const LinearProgressIndicator(),
+        if (controller.ucsResult != null) _result(controller.ucsResult!),
+        if (controller.greedyResult != null) _result(controller.greedyResult!),
+        _comparison(),
+        _alternatives(),
+        if (controller.ucsResult == null &&
+            controller.greedyResult == null &&
+            !controller.isSearching)
+          _section(
+            'Hasil pencarian',
+            const Text('Pilih lokasi dan mulai pencarian rute.'),
+          ),
+      ],
+    );
+  }
+
+  Widget _scroll(Widget child) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(12),
+      child: child,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= 1200) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(width: 320, child: _scroll(_settings())),
+              Expanded(child: _scroll(_map())),
+              SizedBox(width: 370, child: _scroll(_results())),
+            ],
+          );
+        }
+
+        if (constraints.maxWidth >= 850) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(width: 310, child: _scroll(_settings())),
+              Expanded(child: _scroll(Column(children: [_map(), _results()]))),
+            ],
+          );
+        }
+
+        return _scroll(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [_settings(), _map(), _results()],
+          ),
+        );
+      },
+    );
+  }
+}
+
+
+====================================
+FILE: lib\transport\controllers\route_search_controller.dart
+====================================
+import 'package:flutter/foundation.dart';
+
+import '../algorithms/ucs_engine.dart';
+import '../algorithms/greedy_engine.dart';
+import '../algorithms/yen_engine.dart';
+import '../algorithms/pareto_filter.dart';
+
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import '../models/rerouting_evaluation.dart';
+import '../models/route_result.dart';
+import '../models/transit_location.dart';
+import '../models/traffic_scenario.dart';
+
+import '../repositories/graph_repository.dart';
+import '../services/dynamic_route_search_service.dart';
+import '../services/route_geometry_service.dart';
+
+enum SearchMode { ucs, greedy, compare }
+
+enum PassengerType { general, student }
+
+class RouteSearchController extends ChangeNotifier {
+  final String assetDirectory;
+
+  RouteSearchController({this.assetDirectory = 'assets/data'});
+
+  GraphRepository? _repository;
+  RouteGeometryService? _geometryService;
+  DynamicRouteSearchService? _dynamicSearchService;
+  DynamicSearchOutcome? _dynamicOutcome;
+
+  RouteGeometryService? get geometryService => _geometryService;
+
+  bool _disposed = false;
+  bool _loading = false;
+  bool _searching = false;
+
+  String? _error;
+
+  String? _originId;
+  String? _destinationId;
+
+  String _scenarioId = 'S00';
+
+  OptimizationObjective _objective = OptimizationObjective.time;
+
+  SearchMode _mode = SearchMode.compare;
+
+  PassengerType _passengerType = PassengerType.general;
+
+  RouteResult? _ucsResult;
+  RouteResult? _greedyResult;
+
+  List<RouteResult> _alternatives = const [];
+
+  ParetoResult? _paretoResult;
+
+  GraphRepository? get repository => _repository;
+
+  bool get isReady => _repository != null;
+
+  bool get isLoading => _loading;
+
+  bool get isSearching => _searching;
+
+  String? get error => _error;
+
+  String? get originId => _originId;
+
+  String? get destinationId => _destinationId;
+
+  String get scenarioId => _scenarioId;
+
+  OptimizationObjective get objective => _objective;
+
+  SearchMode get mode => _mode;
+
+  PassengerType get passengerType => _passengerType;
+
+  RouteResult? get ucsResult => _ucsResult;
+
+  RouteResult? get greedyResult => _greedyResult;
+
+  List<RouteResult> get alternatives => _alternatives;
+
+  ParetoResult? get paretoResult => _paretoResult;
+
+  bool get usesDynamicTraffic => _dynamicSearchService != null;
+
+  DynamicTrafficPlan? get dynamicTrafficPlan => _dynamicOutcome?.plan;
+
+  ReroutingEvaluation? get ucsRerouting => _dynamicOutcome?.ucs;
+
+  ReroutingEvaluation? get greedyRerouting => _dynamicOutcome?.greedy;
+
+  Set<String> get affectedTrafficGeometryIds =>
+      _dynamicOutcome?.plan.affectedGeometryIds ?? const <String>{};
+
+  Set<String> get affectedTrafficRouteIds =>
+      _dynamicOutcome?.plan.affectedRouteIds ?? const <String>{};
+
+  int get affectedTrafficEdgeCount =>
+      _dynamicOutcome?.plan.affectedEdgeCount ?? 0;
+
+  List<RouteResult> get recommendedRoutes =>
+      _paretoResult?.recommended ?? const [];
+
+  List<RouteResult> get backupRoutes => _paretoResult?.backup ?? const [];
+
+  List<TransitLocation> get locations {
+    final values = _repository?.coveredLocations ?? const [];
+
+    final sorted = <TransitLocation>[...values];
+
+    sorted.sort((a, b) => a.name.compareTo(b.name));
+
+    return List.unmodifiable(sorted);
+  }
+
+  List<TransitLocation> get uncoveredLocations =>
+      _repository?.uncoveredLocations ?? const [];
+
+  List<TrafficScenario> get scenarios {
+    final values =
+        _repository?.trafficScenarios.values.toList() ?? <TrafficScenario>[];
+
+    values.sort((a, b) => a.id.compareTo(b.id));
+
+    return List.unmodifiable(values);
+  }
+
+  TrafficScenario? get selectedScenario =>
+      _repository?.getScenario(_scenarioId);
+
+  TransitLocation? get selectedOrigin =>
+      _repository?.getLocation(_originId ?? '');
+
+  TransitLocation? get selectedDestination =>
+      _repository?.getLocation(_destinationId ?? '');
+
+  bool get canSearch =>
+      isReady &&
+      !_loading &&
+      !_searching &&
+      selectedOrigin?.transportCovered == true &&
+      selectedDestination?.transportCovered == true &&
+      _originId != _destinationId;
+
+  void _notify() {
+    if (!_disposed) {
+      notifyListeners();
+    }
+  }
+
+  Future<void> initialize() async {
+    if (_disposed || _loading || isReady) {
+      return;
+    }
+
+    _loading = true;
+    _error = null;
+
+    _notify();
+
+    try {
+      final data = await GraphRepository.load(assetDirectory: assetDirectory);
+
+      final geometry = await RouteGeometryService.load(data);
+
+      DynamicRouteSearchService? dynamicSearch;
+
+      if (data.datasetVersion == '1.2.0') {
+        dynamicSearch = await DynamicRouteSearchService.load(data);
+      }
+
+      if (_disposed) {
+        return;
+      }
+
+      _repository = data;
+      _geometryService = geometry;
+      _dynamicSearchService = dynamicSearch;
+    } catch (error) {
+      _error = 'DATASET_LOAD_FAILED: $error';
+    } finally {
+      _loading = false;
+      _notify();
+    }
+  }
+
+  void _clearResults() {
+    _ucsResult = null;
+    _greedyResult = null;
+    _alternatives = const [];
+    _paretoResult = null;
+    _dynamicOutcome = null;
+    _error = null;
+  }
+
+  void setOrigin(String? id) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    if (id != null && _repository?.getLocation(id)?.transportCovered != true) {
+      throw ArgumentError('Origin is not covered: $id');
+    }
+
+    _originId = id;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setDestination(String? id) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    if (id != null && _repository?.getLocation(id)?.transportCovered != true) {
+      throw ArgumentError('Destination is not covered: $id');
+    }
+
+    _destinationId = id;
+
+    _clearResults();
+    _notify();
+  }
+
+  void swapLocations() {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    final previousOrigin = _originId;
+
+    _originId = _destinationId;
+    _destinationId = previousOrigin;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setObjective(OptimizationObjective value) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _objective = value;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setMode(SearchMode value) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _mode = value;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setPassengerType(PassengerType value) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _passengerType = value;
+
+    _notify();
+  }
+
+  void setScenario(String id) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    if (_repository?.getScenario(id) == null) {
+      throw ArgumentError('Unknown traffic scenario: $id');
+    }
+
+    _scenarioId = id;
+
+    _clearResults();
+    _notify();
+  }
+
+  int displayedFare(RouteResult route) {
+    return _passengerType == PassengerType.student
+        ? route.fareStudentIdr
+        : route.fareGeneralIdr;
+  }
+
+  Future<void> search({bool includeAlternatives = true}) async {
+    if (_disposed || _searching) {
+      return;
+    }
+
+    if (!canSearch) {
+      _error = 'INVALID_SEARCH_INPUT';
+
+      _notify();
+
+      return;
+    }
+
+    final data = _repository!;
+
+    final origin = _originId!;
+    final destination = _destinationId!;
+
+    final scenario = selectedScenario;
+
+    _clearResults();
+
+    _searching = true;
+
+    _notify();
+
+    try {
+      await Future<void>.delayed(Duration.zero);
+
+      if (_disposed) {
+        return;
+      }
+
+      final dynamicSearch = _dynamicSearchService;
+
+      if (dynamicSearch != null) {
+        final outcome = dynamicSearch.search(
+          originId: origin,
+          destinationId: destination,
+          objective: _objective,
+          scenarioId: _scenarioId,
+          runUcs: _mode == SearchMode.ucs || _mode == SearchMode.compare,
+          runGreedy: _mode == SearchMode.greedy || _mode == SearchMode.compare,
+          includeAlternatives: includeAlternatives,
+        );
+
+        _dynamicOutcome = outcome;
+        _ucsResult = outcome.ucs?.actualResult;
+        _greedyResult = outcome.greedy?.actualResult;
+
+        if (includeAlternatives) {
+          _alternatives = outcome.alternatives;
+        }
+      } else {
+        if (_mode == SearchMode.ucs || _mode == SearchMode.compare) {
+          _ucsResult = UcsEngine(data).search(
+            originId: origin,
+            destinationId: destination,
+            objective: _objective,
+            scenario: scenario,
+          );
+        }
+
+        if (_mode == SearchMode.greedy || _mode == SearchMode.compare) {
+          _greedyResult = GreedyEngine(data).search(
+            originId: origin,
+            destinationId: destination,
+            objective: _objective,
+            scenario: scenario,
+          );
+        }
+      }
+
+      final found = _ucsResult?.found == true || _greedyResult?.found == true;
+
+      if (!found) {
+        _error = 'ROUTE_NOT_FOUND';
+        return;
+      }
+
+      if (includeAlternatives) {
+        if (dynamicSearch == null) {
+          _alternatives = YenEngine(data).search(
+            originId: origin,
+            destinationId: destination,
+            objective: _objective,
+            scenario: scenario,
+            maxAlternatives: data.config.maxAlternatives,
+            maxCandidates: data.config.maxYenCandidates,
+          );
+        }
+
+        _paretoResult =
+            ParetoFilter(
+              nearDuplicateMeters: data.config.nearDuplicateDiagnosticM,
+            ).filter(
+              _alternatives,
+              maxRecommendations: data.config.maxPrimaryRecommendations,
+            );
+      }
+    } catch (error) {
+      _clearResults();
+
+      _error = 'SEARCH_FAILED: $error';
+    } finally {
+      _searching = false;
+
+      _notify();
+    }
+  }
+
+  void reset() {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _originId = null;
+    _destinationId = null;
+
+    _scenarioId = 'S00';
+
+    _objective = OptimizationObjective.time;
+
+    _mode = SearchMode.compare;
+
+    _passengerType = PassengerType.general;
+
+    _clearResults();
+
+    _notify();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+
+    super.dispose();
+  }
+}
+
+====================================
+FILE: lib\transport\repositories\graph_repository.dart
+====================================
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../models/transit_location.dart';
+import '../models/graph_node.dart';
+import '../models/graph_edge.dart';
+import '../models/transport_config.dart';
+import '../models/traffic_scenario.dart';
+
+class GraphRepository {
+  final String assetDirectory;
+  final Map<String, TransitLocation> locations;
+  final Map<String, GraphNode> nodes;
+  final Map<String, GraphEdge> edges;
+
+  final Map<String, List<GraphEdge>> adjacency;
+  final Map<String, List<GraphEdge>> incoming;
+
+  final TransportConfig config;
+  final Map<String, TrafficScenario> trafficScenarios;
+  final Map<String, dynamic> metadata;
+
+  GraphRepository._({
+    required this.assetDirectory,
+    required this.locations,
+    required this.nodes,
+    required this.edges,
+    required this.adjacency,
+    required this.incoming,
+    required this.config,
+    required this.trafficScenarios,
+    required this.metadata,
+  });
+
+  static Future<GraphRepository> load({
+    AssetBundle? bundle,
+    String assetDirectory = 'assets/data',
+  }) async {
+    final directory = assetDirectory.trim().replaceAll(RegExp(r'/+$'), '');
+
+    if (directory.isEmpty) {
+      throw ArgumentError('Asset directory cannot be empty.');
+    }
+    final assets = bundle ?? rootBundle;
+
+    Future<dynamic> readJson(String filename) async {
+      final raw = await assets.loadString('$directory/$filename');
+
+      return jsonDecode(raw);
+    }
+
+    final locationData = await readJson('locations.json') as List;
+
+    final nodeData = await readJson('transport_graph_nodes.json') as List;
+
+    final edgeData = await readJson('transport_graph_edges.json') as List;
+
+    final configData =
+        await readJson('transport_config.json') as Map<String, dynamic>;
+
+    final scenarioData = await readJson('traffic_scenarios.json') as List;
+
+    final metadataData =
+        await readJson('dataset_metadata.json') as Map<String, dynamic>;
+
+    final config = TransportConfig.fromJson(configData);
+
+    if (config.graphType != 'directed') {
+      throw StateError('Dataset harus berupa directed graph.');
+    }
+
+    final locations = <String, TransitLocation>{};
+    final nodes = <String, GraphNode>{};
+    final edges = <String, GraphEdge>{};
+
+    final adjacency = <String, List<GraphEdge>>{};
+    final incoming = <String, List<GraphEdge>>{};
+
+    final scenarios = <String, TrafficScenario>{};
+
+    // Load locations.
+    for (final item in locationData) {
+      final location = TransitLocation.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      if (locations.containsKey(location.id)) {
+        throw StateError('Duplicate location ID: ${location.id}');
+      }
+
+      locations[location.id] = location;
+    }
+
+    // Load graph nodes.
+    for (final item in nodeData) {
+      final node = GraphNode.fromJson(Map<String, dynamic>.from(item as Map));
+
+      if (nodes.containsKey(node.id)) {
+        throw StateError('Duplicate node ID: ${node.id}');
+      }
+
+      nodes[node.id] = node;
+
+      adjacency[node.id] = <GraphEdge>[];
+      incoming[node.id] = <GraphEdge>[];
+    }
+
+    // Load graph edges.
+    final directedPairs = <String>{};
+
+    for (final item in edgeData) {
+      final edge = GraphEdge.fromJson(Map<String, dynamic>.from(item as Map));
+
+      if (edges.containsKey(edge.id)) {
+        throw StateError('Duplicate edge ID: ${edge.id}');
+      }
+
+      if (!nodes.containsKey(edge.sourceNodeId) ||
+          !nodes.containsKey(edge.targetNodeId)) {
+        throw StateError('Invalid node reference: ${edge.id}');
+      }
+
+      final pair = '${edge.sourceNodeId}|${edge.targetNodeId}';
+
+      if (!directedPairs.add(pair)) {
+        throw StateError('Duplicate directed edge: $pair');
+      }
+
+      final weights = <double>[
+        edge.distanceKm,
+        edge.normalTimeMinutes,
+        edge.costDistance,
+        edge.costTime,
+        edge.costFare,
+        edge.fareGeneralIdr.toDouble(),
+        edge.fareStudentIdr.toDouble(),
+        edge.boardingCount.toDouble(),
+        edge.congestionFactor,
+      ];
+
+      if (weights.any((value) => !value.isFinite || value < 0)) {
+        throw StateError('Invalid edge weight: ${edge.id}');
+      }
+
+      edges[edge.id] = edge;
+
+      adjacency[edge.sourceNodeId]!.add(edge);
+      incoming[edge.targetNodeId]!.add(edge);
+    }
+
+    // Load traffic scenarios.
+    for (final item in scenarioData) {
+      final scenario = TrafficScenario.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      if (scenarios.containsKey(scenario.id)) {
+        throw StateError('Duplicate scenario ID: ${scenario.id}');
+      }
+
+      if (!scenario.factor.isFinite || scenario.factor < 1) {
+        throw StateError('Invalid traffic factor: ${scenario.id}');
+      }
+
+      for (final edgeId in scenario.affectedEdgeIds) {
+        final edge = edges[edgeId];
+
+        if (edge == null || !edge.isRide) {
+          throw StateError('Invalid traffic edge: $edgeId');
+        }
+      }
+
+      scenarios[scenario.id] = scenario;
+    }
+
+    // Validate origin and destination nodes.
+    for (final location in locations.values) {
+      final origin = nodes[location.originNodeId];
+      final destination = nodes[location.destinationNodeId];
+
+      if (origin == null ||
+          !origin.isOrigin ||
+          origin.locationId != location.id) {
+        throw StateError('Invalid origin node: ${location.id}');
+      }
+
+      if (destination == null ||
+          !destination.isDestination ||
+          destination.locationId != location.id) {
+        throw StateError('Invalid destination node: ${location.id}');
+      }
+
+      final covered =
+          adjacency[origin.id]!.isNotEmpty &&
+          incoming[destination.id]!.isNotEmpty;
+
+      if (covered != location.transportCovered) {
+        throw StateError('Coverage mismatch: ${location.id}');
+      }
+    }
+
+    final coveredCount = locations.values
+        .where((location) => location.transportCovered)
+        .length;
+
+    // Validate metadata.
+    if (metadataData['dataset_version'] != config.datasetVersion ||
+        metadataData['total_locations'] != locations.length ||
+        metadataData['graph_nodes'] != nodes.length ||
+        metadataData['graph_edges'] != edges.length ||
+        metadataData['covered_locations'] != coveredCount) {
+      throw StateError('Dataset metadata mismatch.');
+    }
+
+    return GraphRepository._(
+      assetDirectory: directory,
+      locations: Map.unmodifiable(locations),
+      nodes: Map.unmodifiable(nodes),
+      edges: Map.unmodifiable(edges),
+      adjacency: Map.unmodifiable(
+        adjacency.map(
+          (key, value) => MapEntry(key, List<GraphEdge>.unmodifiable(value)),
+        ),
+      ),
+      incoming: Map.unmodifiable(
+        incoming.map(
+          (key, value) => MapEntry(key, List<GraphEdge>.unmodifiable(value)),
+        ),
+      ),
+      config: config,
+      trafficScenarios: Map.unmodifiable(scenarios),
+      metadata: Map.unmodifiable(metadataData),
+    );
+  }
+
+  List<TransitLocation> get coveredLocations => List.unmodifiable(
+    locations.values.where((location) => location.transportCovered),
+  );
+
+  List<TransitLocation> get uncoveredLocations => List.unmodifiable(
+    locations.values.where((location) => !location.transportCovered),
+  );
+
+  Set<String> get routeIds => Set.unmodifiable(
+    edges.values
+        .map((edge) => edge.routeId)
+        .whereType<String>()
+        .where((id) => id.isNotEmpty),
+  );
+
+  List<GraphEdge> outgoingEdges(String nodeId) {
+    return adjacency[nodeId] ?? const <GraphEdge>[];
+  }
+
+  List<GraphEdge> incomingEdges(String nodeId) {
+    return incoming[nodeId] ?? const <GraphEdge>[];
+  }
+
+  TransitLocation? getLocation(String id) {
+    return locations[id];
+  }
+
+  GraphNode? getNode(String id) {
+    return nodes[id];
+  }
+
+  GraphEdge? getEdge(String id) {
+    return edges[id];
+  }
+
+  TrafficScenario? getScenario(String id) {
+    return trafficScenarios[id];
+  }
+
+  Map<String, int> get nodeTypeDistribution {
+    final result = <String, int>{};
+
+    for (final node in nodes.values) {
+      result.update(node.nodeType, (value) => value + 1, ifAbsent: () => 1);
+    }
+
+    return result;
+  }
+
+  Map<String, int> get edgeTypeDistribution {
+    final result = <String, int>{};
+
+    for (final edge in edges.values) {
+      result.update(edge.edgeType, (value) => value + 1, ifAbsent: () => 1);
+    }
+
+    return result;
+  }
+
+  Map<String, dynamic> get summary => {
+    'dataset_version': config.datasetVersion,
+    'graph_type': config.graphType,
+    'locations': locations.length,
+    'covered_locations': coveredLocations.length,
+    'uncovered_locations': uncoveredLocations.length,
+    'graph_nodes': nodes.length,
+    'graph_edges': edges.length,
+    'routes': routeIds.length,
+    'traffic_scenarios': trafficScenarios.length,
+    'node_types': nodeTypeDistribution,
+    'edge_types': edgeTypeDistribution,
+  };
+
+  String get datasetVersion => config.datasetVersion;
+
+  bool get isStateExpanded => config.isStateExpanded;
+
+  bool get supportsGeometry => config.geometryEnabled;
+}
+
+====================================
+FILE: lib\transport\repositories\geometry_repository.dart
+====================================
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../models/transport_edge_geometry.dart';
+
+class GeometryRepository {
+  final String assetDirectory;
+  final String assetFilename;
+
+  final Map<String, TransportEdgeGeometry> geometries;
+
+  GeometryRepository._({
+    required this.assetDirectory,
+    required this.assetFilename,
+    required Map<String, TransportEdgeGeometry> geometries,
+  }) : geometries = Map.unmodifiable(geometries);
+
+  static Future<GeometryRepository> load({
+    AssetBundle? bundle,
+    String assetDirectory = 'assets/data_v1_1_0',
+    String assetFilename = 'transport_edge_geometries.json',
+  }) async {
+    final directory = assetDirectory.trim().replaceAll(RegExp(r'/+$'), '');
+
+    final filename = assetFilename.trim();
+
+    if (directory.isEmpty) {
+      throw ArgumentError('Asset directory cannot be empty');
+    }
+
+    if (filename.isEmpty || filename.contains('/') || filename.contains('\\')) {
+      throw ArgumentError('Invalid geometry asset filename');
+    }
+
+    final assetBundle = bundle ?? rootBundle;
+
+    final raw = await assetBundle.loadString('$directory/$filename');
+
+    final decoded = jsonDecode(raw);
+
+    if (decoded is! List || decoded.isEmpty) {
+      throw const FormatException(
+        'Geometry asset must contain a non-empty JSON array',
+      );
+    }
+
+    final records = <String, TransportEdgeGeometry>{};
+
+    for (final item in decoded) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Invalid geometry record');
+      }
+
+      final geometry = TransportEdgeGeometry.fromJson(item);
+
+      if (geometry.edgeId.trim().isEmpty) {
+        throw const FormatException('Geometry edge ID cannot be empty');
+      }
+
+      if (records.containsKey(geometry.edgeId)) {
+        throw FormatException('Duplicate geometry ID: ${geometry.edgeId}');
+      }
+
+      if (!geometry.geometryValid) {
+        throw FormatException('Invalid geometry: ${geometry.edgeId}');
+      }
+
+      records[geometry.edgeId] = geometry;
+    }
+
+    return GeometryRepository._(
+      assetDirectory: directory,
+      assetFilename: filename,
+      geometries: records,
+    );
+  }
+
+  String get assetPath => '$assetDirectory/$assetFilename';
+
+  int get count => geometries.length;
+
+  bool get isEmpty => geometries.isEmpty;
+
+  Iterable<TransportEdgeGeometry> get all => geometries.values;
+
+  TransportEdgeGeometry? getGeometry(String edgeId) => geometries[edgeId];
+
+  bool containsGeometry(String edgeId) => geometries.containsKey(edgeId);
+
+  TransportEdgeGeometry requireGeometry(String edgeId) {
+    final geometry = getGeometry(edgeId);
+
+    if (geometry == null) {
+      throw StateError('Geometry not found: $edgeId');
+    }
+
+    return geometry;
+  }
+
+  List<TransportEdgeGeometry> getGeometries(Iterable<String> edgeIds) {
+    return List.unmodifiable(edgeIds.map(requireGeometry));
+  }
+
+  List<TransportEdgeGeometry> get lineGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.isLineString));
+
+  List<TransportEdgeGeometry> get pointGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.isPoint));
+
+  List<TransportEdgeGeometry> get rideGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.isRide));
+
+  List<TransportEdgeGeometry> get walkingGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.isWalking));
+
+  List<TransportEdgeGeometry> get activityGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.isActivity));
+
+  List<TransportEdgeGeometry> get drawableGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.canRenderNetwork));
+
+  List<TransportEdgeGeometry> get warningGeometries =>
+      List.unmodifiable(all.where((geometry) => geometry.hasWarning));
+
+  List<TransportEdgeGeometry> get significantConnectors => List.unmodifiable(
+    all.where((geometry) => geometry.hasSignificantConnector),
+  );
+
+  List<TransportEdgeGeometry> get longConnectors =>
+      List.unmodifiable(all.where((geometry) => geometry.hasLongConnector));
+
+  List<TransportEdgeGeometry> get unverifiedConnectors => List.unmodifiable(
+    all.where((geometry) => geometry.hasUnverifiedConnector),
+  );
+
+  int get totalCoordinateCount =>
+      all.fold<int>(0, (sum, geometry) => sum + geometry.coordinates.length);
+
+  List<TransportEdgeGeometry> geometriesByRoute(
+    String routeId, {
+    String? direction,
+  }) {
+    return List.unmodifiable(
+      all.where(
+        (geometry) =>
+            geometry.routeId == routeId &&
+            (direction == null || geometry.direction == direction),
+      ),
+    );
+  }
+
+  Map<String, int> _distribution(
+    String Function(TransportEdgeGeometry) selector,
+  ) {
+    final result = <String, int>{};
+
+    for (final geometry in all) {
+      final key = selector(geometry);
+
+      result[key] = (result[key] ?? 0) + 1;
+    }
+
+    return Map.unmodifiable(result);
+  }
+
+  Map<String, int> get geometryTypeDistribution =>
+      _distribution((geometry) => geometry.geometryType);
+
+  Map<String, int> get geometrySourceDistribution =>
+      _distribution((geometry) => geometry.geometrySource);
+
+  Map<String, int> get geometryStatusDistribution =>
+      _distribution((geometry) => geometry.geometryStatus);
+
+  Map<String, int> get edgeTypeDistribution =>
+      _distribution((geometry) => geometry.edgeType);
+
+  Map<String, dynamic> get summary => Map.unmodifiable({
+    'asset_path': assetPath,
+    'geometry_count': count,
+    'coordinate_count': totalCoordinateCount,
+    'linestring_count': lineGeometries.length,
+    'point_count': pointGeometries.length,
+    'ride_count': rideGeometries.length,
+    'walking_count': walkingGeometries.length,
+    'activity_count': activityGeometries.length,
+    'drawable_count': drawableGeometries.length,
+    'warning_count': warningGeometries.length,
+    'significant_connector_count': significantConnectors.length,
+    'long_connector_count': longConnectors.length,
+    'unverified_connector_count': unverifiedConnectors.length,
+    'field_verified_count': all
+        .where((geometry) => geometry.fieldVerified)
+        .length,
+    'geometry_type_distribution': geometryTypeDistribution,
+    'geometry_source_distribution': geometrySourceDistribution,
+    'geometry_status_distribution': geometryStatusDistribution,
+    'edge_type_distribution': edgeTypeDistribution,
+  });
+}
+
+====================================
+FILE: lib\transport\repositories\dynamic_traffic_repository.dart
+====================================
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import 'graph_repository.dart';
+
+class DynamicTrafficRepository {
+  final String assetDirectory;
+  final String datasetVersion;
+  final Map<String, DynamicTrafficScenario> scenarios;
+  final Map<String, TrafficCorridor> corridors;
+  final Map<String, TrafficOdReference> odReferences;
+  final Map<String, List<String>> geometryStateMapping;
+
+  DynamicTrafficRepository._({
+    required this.assetDirectory,
+    required this.datasetVersion,
+    required Map<String, DynamicTrafficScenario> scenarios,
+    required Map<String, TrafficCorridor> corridors,
+    required Map<String, TrafficOdReference> odReferences,
+    required Map<String, List<String>> geometryStateMapping,
+  }) : scenarios = Map.unmodifiable(scenarios),
+       corridors = Map.unmodifiable(corridors),
+       odReferences = Map.unmodifiable(odReferences),
+       geometryStateMapping = Map.unmodifiable({
+         for (final entry in geometryStateMapping.entries)
+           entry.key: List<String>.unmodifiable(entry.value),
+       });
+
+  static Future<DynamicTrafficRepository> load({
+    required GraphRepository graphRepository,
+    AssetBundle? bundle,
+  }) async {
+    final assets = bundle ?? rootBundle;
+    final directory = graphRepository.assetDirectory;
+
+    Future<Map<String, dynamic>> read(String filename) async {
+      final content = await assets.loadString('$directory/$filename');
+
+      return Map<String, dynamic>.from(jsonDecode(content) as Map);
+    }
+
+    final config = await read('dynamic_traffic_config.json');
+
+    final corridorJson = await read('traffic_corridor_index.json');
+
+    final odJson = await read('traffic_od_index.json');
+
+    final version = graphRepository.datasetVersion;
+
+    for (final data in [config, corridorJson, odJson]) {
+      if (data['dataset_version'] != version) {
+        throw const FormatException('Dynamic traffic version mismatch');
+      }
+    }
+
+    if (config['real_time'] != false || config['enabled'] != true) {
+      throw const FormatException('Invalid dynamic traffic configuration');
+    }
+
+    final scenarios = <String, DynamicTrafficScenario>{};
+
+    for (final item in config['scenarios'] as List) {
+      final scenario = DynamicTrafficScenario.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      if (scenarios.containsKey(scenario.id)) {
+        throw const FormatException('Duplicate scenario ID');
+      }
+
+      scenarios[scenario.id] = scenario;
+    }
+
+    if (scenarios.length != 6 ||
+        scenarios['S00']?.isNormal != true ||
+        scenarios['S00']?.factor != 1 ||
+        scenarios['S00']?.closed != false ||
+        scenarios['S05']?.closed != true) {
+      throw const FormatException('Invalid scenario definitions');
+    }
+
+    final mapping = <String, List<String>>{};
+
+    final mappingJson = Map<String, dynamic>.from(
+      corridorJson['geometry_state_mapping'] as Map,
+    );
+
+    final mappedEdgeIds = <String>{};
+
+    for (final entry in mappingJson.entries) {
+      final ids = List<String>.from(entry.value as List);
+
+      if (ids.length != 2 || ids.toSet().length != 2) {
+        throw const FormatException('Invalid geometry-state mapping');
+      }
+
+      for (final id in ids) {
+        final edge = graphRepository.getEdge(id);
+
+        if (edge == null ||
+            !edge.isRide ||
+            edge.geometryEdgeId != entry.key ||
+            !mappedEdgeIds.add(id)) {
+          throw FormatException('Invalid mapped edge: $id');
+        }
+      }
+
+      mapping[entry.key] = ids;
+    }
+
+    if (mapping.length != corridorJson['ride_geometry_count'] ||
+        mappedEdgeIds.length != corridorJson['state_ride_edge_count']) {
+      throw const FormatException('Geometry mapping count mismatch');
+    }
+
+    final corridors = <String, TrafficCorridor>{};
+
+    for (final item in corridorJson['corridors'] as List) {
+      final corridor = TrafficCorridor.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      final sortedSeeds = corridor.selectedGeometryIds.toSet().toList()..sort();
+
+      if (sortedSeeds.isEmpty ||
+          sortedSeeds.length > 2 ||
+          sortedSeeds.length != corridor.selectedGeometryIds.length ||
+          sortedSeeds.join('|') != corridor.key ||
+          corridors.containsKey(corridor.key)) {
+        throw const FormatException('Invalid corridor key');
+      }
+
+      final affectedIds = <String>{};
+
+      for (final geometry in corridor.affectedGeometries) {
+        final expected = mapping[geometry.geometryId];
+
+        if (expected == null ||
+            !expected.toSet().containsAll(geometry.stateEdgeIds) ||
+            !affectedIds.add(geometry.geometryId)) {
+          throw FormatException(
+            'Invalid affected geometry: '
+            '${geometry.geometryId}',
+          );
+        }
+
+        for (final edgeId in geometry.stateEdgeIds) {
+          final edge = graphRepository.getEdge(edgeId)!;
+
+          if (edge.routeId != geometry.routeId ||
+              edge.direction != geometry.direction) {
+            throw const FormatException('Affected geometry route mismatch');
+          }
+        }
+      }
+
+      for (final seed in sortedSeeds) {
+        final matches = corridor.affectedGeometries.where(
+          (geometry) => geometry.geometryId == seed,
+        );
+
+        if (matches.length != 1 || matches.single.affectedRatio != 1) {
+          throw const FormatException('Seed geometry must be fully affected');
+        }
+      }
+
+      corridors[corridor.key] = corridor;
+    }
+
+    if (corridors.length != corridorJson['combination_count']) {
+      throw const FormatException('Corridor count mismatch');
+    }
+
+    for (final id in mapping.keys) {
+      if (!corridors.containsKey(id)) {
+        throw FormatException('Missing single-segment corridor: $id');
+      }
+    }
+
+    final odReferences = <String, TrafficOdReference>{};
+
+    for (final item in odJson['records'] as List) {
+      final reference = TrafficOdReference.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      final origin = graphRepository.getLocation(reference.originId);
+
+      final destination = graphRepository.getLocation(reference.destinationId);
+
+      final corridor = corridors[reference.corridorKey];
+
+      if (origin == null ||
+          destination == null ||
+          !origin.transportCovered ||
+          !destination.transportCovered ||
+          reference.originId == reference.destinationId ||
+          reference.referenceAlgorithm != 'UCS' ||
+          !reference.referenceCost.isFinite ||
+          reference.referenceCost < 0 ||
+          corridor == null ||
+          odReferences.containsKey(reference.key)) {
+        throw FormatException('Invalid OD reference: ${reference.key}');
+      }
+
+      final seeds = reference.selectedGeometryIds.toSet();
+
+      if (seeds.length != reference.selectedGeometryIds.length ||
+          seeds.length != corridor.selectedGeometryIds.length ||
+          !seeds.containsAll(corridor.selectedGeometryIds)) {
+        throw const FormatException('OD seed mismatch');
+      }
+
+      odReferences[reference.key] = reference;
+    }
+
+    final covered = graphRepository.coveredLocations;
+
+    final expectedCount =
+        covered.length *
+        (covered.length - 1) *
+        OptimizationObjective.values.length;
+
+    if (odReferences.length != expectedCount ||
+        odReferences.length != odJson['record_count']) {
+      throw const FormatException('Incomplete OD reference index');
+    }
+
+    return DynamicTrafficRepository._(
+      assetDirectory: directory,
+      datasetVersion: version,
+      scenarios: scenarios,
+      corridors: corridors,
+      odReferences: odReferences,
+      geometryStateMapping: mapping,
+    );
+  }
+
+  int get scenarioCount => scenarios.length;
+
+  int get corridorCount => corridors.length;
+
+  int get odReferenceCount => odReferences.length;
+
+  int get selectableGeometryCount => geometryStateMapping.length;
+
+  TrafficOdReference? getReference({
+    required String originId,
+    required String destinationId,
+    required OptimizationObjective objective,
+  }) {
+    return odReferences['$originId|$destinationId|${objective.name}'];
+  }
+
+  DynamicTrafficPlan createPlan({
+    required String originId,
+    required String destinationId,
+    required OptimizationObjective objective,
+    required String scenarioId,
+  }) {
+    final scenario = scenarios[scenarioId];
+
+    if (scenario == null) {
+      throw ArgumentError('Unknown traffic scenario: $scenarioId');
+    }
+
+    final reference = getReference(
+      originId: originId,
+      destinationId: destinationId,
+      objective: objective,
+    );
+
+    if (reference == null) {
+      throw ArgumentError('Unsupported origin-destination pair');
+    }
+
+    if (scenario.isNormal) {
+      return DynamicTrafficPlan(
+        originId: originId,
+        destinationId: destinationId,
+        objective: objective,
+        scenario: scenario,
+        selectedGeometryIds: const [],
+        affectedGeometries: const [],
+      );
+    }
+
+    final corridor = corridors[reference.corridorKey]!;
+
+    return DynamicTrafficPlan(
+      originId: originId,
+      destinationId: destinationId,
+      objective: objective,
+      scenario: scenario,
+      selectedGeometryIds: reference.selectedGeometryIds,
+      affectedGeometries: corridor.affectedGeometries,
+    );
+  }
+
+  Map<String, dynamic> summary() => {
+    'dataset_version': datasetVersion,
+    'scenarios': scenarioCount,
+    'corridors': corridorCount,
+    'od_references': odReferenceCount,
+    'selectable_geometries': selectableGeometryCount,
+    'state_ride_edges': geometryStateMapping.values.fold<int>(
+      0,
+      (sum, ids) => sum + ids.length,
+    ),
+  };
+}
+
+====================================
+FILE: lib\transport\services\graph_geometry_resolver.dart
+====================================
+import 'package:flutter/services.dart';
+
+import '../models/graph_edge.dart';
+import '../models/transport_edge_geometry.dart';
+import '../repositories/geometry_repository.dart';
+import '../repositories/graph_repository.dart';
+
+class GraphGeometryResolver {
+  static String? normalizeOptionalAttribute(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    return value;
+  }
+
+  final GraphRepository graphRepository;
+  final GeometryRepository geometryRepository;
+
+  final Map<String, TransportEdgeGeometry> edgeGeometries;
+
+  GraphGeometryResolver._({
+    required this.graphRepository,
+    required this.geometryRepository,
+    required Map<String, TransportEdgeGeometry> edgeGeometries,
+  }) : edgeGeometries = Map.unmodifiable(edgeGeometries);
+
+  static Future<GraphGeometryResolver> load({
+    required GraphRepository graphRepository,
+    AssetBundle? bundle,
+  }) async {
+    if (!graphRepository.supportsGeometry) {
+      throw StateError(
+        'Dataset does not support network geometry: '
+        '${graphRepository.datasetVersion}',
+      );
+    }
+
+    final filename = graphRepository.config.geometryAsset;
+
+    if (filename == null || filename.trim().isEmpty) {
+      throw StateError('Geometry asset is not configured');
+    }
+
+    final geometryRepository = await GeometryRepository.load(
+      bundle: bundle,
+      assetDirectory: graphRepository.assetDirectory,
+      assetFilename: filename,
+    );
+
+    return GraphGeometryResolver.fromRepositories(
+      graphRepository: graphRepository,
+      geometryRepository: geometryRepository,
+    );
+  }
+
+  factory GraphGeometryResolver.fromRepositories({
+    required GraphRepository graphRepository,
+    required GeometryRepository geometryRepository,
+  }) {
+    if (!graphRepository.supportsGeometry) {
+      throw StateError('Graph does not support geometry');
+    }
+
+    if (graphRepository.assetDirectory != geometryRepository.assetDirectory) {
+      throw StateError('Graph and geometry asset directories differ');
+    }
+
+    if (graphRepository.config.geometryAsset !=
+        geometryRepository.assetFilename) {
+      throw StateError('Geometry asset filename mismatch');
+    }
+
+    final mapping = <String, TransportEdgeGeometry>{};
+
+    for (final edge in graphRepository.edges.values) {
+      if (!edge.hasGeometryReference) {
+        throw StateError('Missing geometry reference: ${edge.id}');
+      }
+
+      final geometry = geometryRepository.requireGeometry(
+        edge.geometryReferenceId,
+      );
+
+      final source = graphRepository.nodes[edge.sourceNodeId];
+
+      final target = graphRepository.nodes[edge.targetNodeId];
+
+      if (source == null || target == null) {
+        throw StateError('Missing graph endpoint: ${edge.id}');
+      }
+
+      if (geometry.sourceNodeId != source.baseNodeId ||
+          geometry.targetNodeId != target.baseNodeId) {
+        throw StateError('Geometry endpoint mismatch: ${edge.id}');
+      }
+
+      if (geometry.edgeType != edge.edgeType) {
+        throw StateError('Geometry edge type mismatch: ${edge.id}');
+      }
+
+      if (normalizeOptionalAttribute(geometry.routeId) !=
+              normalizeOptionalAttribute(edge.routeId) ||
+          normalizeOptionalAttribute(geometry.direction) !=
+              normalizeOptionalAttribute(edge.direction)) {
+        throw StateError('Geometry route or direction mismatch: ${edge.id}');
+      }
+
+      const tolerance = 1e-6;
+
+      if ((geometry.sourceCoordinate.latitude - source.latitude).abs() >
+              tolerance ||
+          (geometry.sourceCoordinate.longitude - source.longitude).abs() >
+              tolerance ||
+          (geometry.targetCoordinate.latitude - target.latitude).abs() >
+              tolerance ||
+          (geometry.targetCoordinate.longitude - target.longitude).abs() >
+              tolerance) {
+        throw StateError('Geometry coordinate mismatch: ${edge.id}');
+      }
+
+      final graphDistanceM = edge.distanceKm * 1000;
+
+      if ((geometry.candidateDistanceM - graphDistanceM).abs() > 0.001) {
+        throw StateError('Geometry candidate distance mismatch: ${edge.id}');
+      }
+
+      mapping[edge.id] = geometry;
+    }
+
+    return GraphGeometryResolver._(
+      graphRepository: graphRepository,
+      geometryRepository: geometryRepository,
+      edgeGeometries: mapping,
+    );
+  }
+
+  String get datasetVersion => graphRepository.datasetVersion;
+
+  int get mappedEdgeCount => edgeGeometries.length;
+
+  int get uniqueGeometryCount =>
+      edgeGeometries.values.map((geometry) => geometry.edgeId).toSet().length;
+
+  int get sharedReferenceCount => mappedEdgeCount - uniqueGeometryCount;
+
+  bool containsEdge(String edgeId) => edgeGeometries.containsKey(edgeId);
+
+  TransportEdgeGeometry? getGeometryForEdgeId(String edgeId) =>
+      edgeGeometries[edgeId];
+
+  TransportEdgeGeometry requireGeometryForEdgeId(String edgeId) {
+    final geometry = getGeometryForEdgeId(edgeId);
+
+    if (geometry == null) {
+      throw StateError('No geometry mapped for graph edge: $edgeId');
+    }
+
+    return geometry;
+  }
+
+  TransportEdgeGeometry geometryForEdge(GraphEdge edge) {
+    final original = graphRepository.edges[edge.id];
+
+    if (original == null) {
+      throw StateError('Unknown graph edge: ${edge.id}');
+    }
+
+    // Traffic may modify costs, but not geometry identity.
+    if (original.sourceNodeId != edge.sourceNodeId ||
+        original.targetNodeId != edge.targetNodeId ||
+        original.geometryReferenceId != edge.geometryReferenceId) {
+      throw StateError('Graph edge identity mismatch: ${edge.id}');
+    }
+
+    return requireGeometryForEdgeId(edge.id);
+  }
+
+  List<TransportEdgeGeometry> geometriesForEdges(Iterable<GraphEdge> edges) =>
+      List.unmodifiable(edges.map(geometryForEdge));
+
+  List<TransportEdgeGeometry> geometriesForEdgeIds(Iterable<String> edgeIds) =>
+      List.unmodifiable(edgeIds.map(requireGeometryForEdgeId));
+
+  List<TransportEdgeGeometry> uniqueGeometriesForEdgeIds(
+    Iterable<String> edgeIds,
+  ) {
+    final result = <String, TransportEdgeGeometry>{};
+
+    for (final id in edgeIds) {
+      final geometry = requireGeometryForEdgeId(id);
+
+      result.putIfAbsent(geometry.edgeId, () => geometry);
+    }
+
+    return List.unmodifiable(result.values);
+  }
+
+  Map<String, dynamic> get summary => Map.unmodifiable({
+    'dataset_version': datasetVersion,
+    'graph_edge_count': graphRepository.edges.length,
+    'geometry_record_count': geometryRepository.count,
+    'mapped_edge_count': mappedEdgeCount,
+    'unique_geometry_count': uniqueGeometryCount,
+    'shared_reference_count': sharedReferenceCount,
+    'missing_reference_count': graphRepository.edges.length - mappedEdgeCount,
+    'unused_geometry_count': geometryRepository.count - uniqueGeometryCount,
+  });
+}
+
+=== DATASET V1.2.0 ASSETS ===
+asset_manifest.json | 1592 bytes
+dataset_metadata.json | 2687 bytes
+dynamic_traffic_config.json | 1743 bytes
+locations.json | 49303 bytes
+traffic_corridor_index.json | 2352176 bytes
+traffic_od_index.json | 2654378 bytes
+traffic_scenarios.json | 3856 bytes
+transport_config.json | 1957 bytes
+transport_edge_geometries.json | 8401184 bytes
+transport_graph_edges.json | 5155037 bytes
+transport_graph_nodes.json | 397020 bytes
+
+=== DATASET REFERENCES ===
+C:\Users\Heru\FlutterProjects\transit_route_optimizer\lib\preview_seramove.dart:45: controller = RouteSearchController(assetDirectory: 'assets/data_v1_2_0');
+C:\Users\Heru\FlutterProjects\transit_route_optimizer\lib\screens\seramove_screen.dart:19: assetDirectory: 'assets/data_v1_2_0',
+C:\Users\Heru\FlutterProjects\transit_route_optimizer\lib\transport\repositories\geometry_repository.dart:21: String assetDirectory = 'assets/data_v1_1_0',

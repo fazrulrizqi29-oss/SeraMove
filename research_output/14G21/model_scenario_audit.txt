@@ -1,0 +1,1884 @@
+﻿
+========================================
+FILE: lib\transport\models\rerouting_evaluation.dart
+========================================
+LINE COUNT: 132
+   1: import 'route_result.dart';
+   2: 
+   3: class ReroutingEvaluation {
+   4:   final RouteResult normalResult;
+   5:   final RouteResult actualResult;
+   6:   final double? timeWithoutRerouting;
+   7:   final bool normalPathBlocked;
+   8: 
+   9:   ReroutingEvaluation({
+  10:     required this.normalResult,
+  11:     required this.actualResult,
+  12:     required double? timeWithoutRerouting,
+  13:     required this.normalPathBlocked,
+  14:   }) : timeWithoutRerouting = normalPathBlocked ? null : timeWithoutRerouting;
+  15: 
+  16:   bool get found => actualResult.found;
+  17: 
+  18:   double? get normalTimeMinutes =>
+  19:       normalResult.found ? normalResult.timeMinutes : null;
+  20: 
+  21:   double? get actualTimeMinutes =>
+  22:       actualResult.found ? actualResult.timeMinutes : null;
+  23: 
+  24:   bool? get rerouted {
+  25:     if (!normalResult.found || !actualResult.found) {
+  26:       return null;
+  27:     }
+  28: 
+  29:     final normalEdges = normalResult.edges;
+  30:     final actualEdges = actualResult.edges;
+  31: 
+  32:     if (normalEdges.length != actualEdges.length) {
+  33:       return true;
+  34:     }
+  35: 
+  36:     for (var i = 0; i < normalEdges.length; i++) {
+  37:       if (normalEdges[i].id != actualEdges[i].id) {
+  38:         return true;
+  39:       }
+  40:     }
+  41: 
+  42:     return false;
+  43:   }
+  44: 
+  45:   double? get timeSavedMinutes {
+  46:     if (normalPathBlocked ||
+  47:         !actualResult.found ||
+  48:         timeWithoutRerouting == null) {
+  49:       return null;
+  50:     }
+  51: 
+  52:     return timeWithoutRerouting! - actualResult.timeMinutes;
+  53:   }
+  54: 
+  55:   double? get trafficDelayMinutes {
+  56:     if (!normalResult.found || !actualResult.found) {
+  57:       return null;
+  58:     }
+  59: 
+  60:     return actualResult.timeMinutes - normalResult.timeMinutes;
+  61:   }
+  62: 
+  63:   double? get timeSavedPercent {
+  64:     final saved = timeSavedMinutes;
+  65:     final baseline = timeWithoutRerouting;
+  66: 
+  67:     if (saved == null || baseline == null || baseline == 0) {
+  68:       return null;
+  69:     }
+  70: 
+  71:     return (saved / baseline) * 100;
+  72:   }
+  73: 
+  74:   double? get distanceChangeKm {
+  75:     if (!normalResult.found || !actualResult.found) {
+  76:       return null;
+  77:     }
+  78: 
+  79:     return actualResult.distanceKm - normalResult.distanceKm;
+  80:   }
+  81: 
+  82:   int? get fareChangeGeneral {
+  83:     if (!normalResult.found || !actualResult.found) {
+  84:       return null;
+  85:     }
+  86: 
+  87:     return actualResult.fareGeneralIdr - normalResult.fareGeneralIdr;
+  88:   }
+  89: 
+  90:   int? get fareChangeStudent {
+  91:     if (!normalResult.found || !actualResult.found) {
+  92:       return null;
+  93:     }
+  94: 
+  95:     return actualResult.fareStudentIdr - normalResult.fareStudentIdr;
+  96:   }
+  97: 
+  98:   String get status {
+  99:     if (!actualResult.found) {
+ 100:       return 'ROUTE_UNAVAILABLE';
+ 101:     }
+ 102: 
+ 103:     if (normalPathBlocked) {
+ 104:       return 'CLOSURE_ALTERNATIVE_FOUND';
+ 105:     }
+ 106: 
+ 107:     if (rerouted == true) {
+ 108:       return 'ROUTE_CHANGED';
+ 109:     }
+ 110: 
+ 111:     return 'ROUTE_UNCHANGED';
+ 112:   }
+ 113: 
+ 114:   Map<String, dynamic> toJson() => {
+ 115:     'algorithm': actualResult.algorithm,
+ 116:     'found': found,
+ 117:     'status': status,
+ 118:     'normal_path_blocked': normalPathBlocked,
+ 119:     'normal_time_minutes': normalTimeMinutes,
+ 120:     'actual_time_minutes': actualTimeMinutes,
+ 121:     'time_without_rerouting': timeWithoutRerouting,
+ 122:     'rerouted': rerouted,
+ 123:     'time_saved_minutes': timeSavedMinutes,
+ 124:     'traffic_delay_minutes': trafficDelayMinutes,
+ 125:     'time_saved_percent': timeSavedPercent,
+ 126:     'distance_change_km': distanceChangeKm,
+ 127:     'fare_change_general': fareChangeGeneral,
+ 128:     'fare_change_student': fareChangeStudent,
+ 129:     'normal_edge_ids': normalResult.edges.map((edge) => edge.id).toList(),
+ 130:     'actual_edge_ids': actualResult.edges.map((edge) => edge.id).toList(),
+ 131:   };
+ 132: }
+
+========================================
+FILE: lib\transport\models\route_result.dart
+========================================
+LINE COUNT: 84
+   1: import 'graph_edge.dart';
+   2: 
+   3: class RouteResult {
+   4:   final String algorithm;
+   5:   final OptimizationObjective objective;
+   6:   final String originId;
+   7:   final String destinationId;
+   8:   final bool found;
+   9:   final List<String> path;
+  10:   final List<GraphEdge> edges;
+  11:   final double totalCost;
+  12:   final int expandedNodes;
+  13:   final double executionTimeMs;
+  14:   final String? failureReason;
+  15: 
+  16:   RouteResult({
+  17:     required this.algorithm,
+  18:     required this.objective,
+  19:     required this.originId,
+  20:     required this.destinationId,
+  21:     required this.found,
+  22:     required List<String> path,
+  23:     required List<GraphEdge> edges,
+  24:     required this.totalCost,
+  25:     required this.expandedNodes,
+  26:     required this.executionTimeMs,
+  27:     this.failureReason,
+  28:   }) : path = List.unmodifiable(path),
+  29:        edges = List.unmodifiable(edges);
+  30: 
+  31:   double get distanceKm =>
+  32:       edges.fold<double>(0, (total, edge) => total + edge.distanceKm);
+  33: 
+  34:   double get timeMinutes =>
+  35:       edges.fold<double>(0, (total, edge) => total + edge.costTime);
+  36: 
+  37:   int get fareGeneralIdr =>
+  38:       edges.fold<int>(0, (total, edge) => total + edge.fareGeneralIdr);
+  39: 
+  40:   int get fareStudentIdr =>
+  41:       edges.fold<int>(0, (total, edge) => total + edge.fareStudentIdr);
+  42: 
+  43:   int get boardingCount =>
+  44:       edges.fold<int>(0, (total, edge) => total + edge.boardingCount);
+  45: 
+  46:   int get transferCount => boardingCount > 0 ? boardingCount - 1 : 0;
+  47: 
+  48:   double get walkingDistanceKm => edges
+  49:       .where((edge) => edge.isAccess || edge.isEgress || edge.isTransfer)
+  50:       .fold<double>(0, (total, edge) => total + edge.distanceKm);
+  51: 
+  52:   int get rideEdgeCount => edges.where((edge) => edge.isRide).length;
+  53: 
+  54:   List<String> get routeIds => List.unmodifiable(
+  55:     edges
+  56:         .where((edge) => edge.isBoarding)
+  57:         .map((edge) => edge.routeId)
+  58:         .whereType<String>()
+  59:         .where((id) => id.isNotEmpty),
+  60:   );
+  61: 
+  62:   Map<String, dynamic> toJson() => {
+  63:     'algorithm': algorithm,
+  64:     'objective': objective.name,
+  65:     'origin_id': originId,
+  66:     'destination_id': destinationId,
+  67:     'found': found,
+  68:     'path': path,
+  69:     'edge_ids': edges.map((edge) => edge.id).toList(),
+  70:     'route_ids': routeIds,
+  71:     'total_cost': found ? totalCost : null,
+  72:     'distance_km': distanceKm,
+  73:     'time_minutes': timeMinutes,
+  74:     'fare_general_idr': fareGeneralIdr,
+  75:     'fare_student_idr': fareStudentIdr,
+  76:     'walking_distance_km': walkingDistanceKm,
+  77:     'boarding_count': boardingCount,
+  78:     'transfer_count': transferCount,
+  79:     'ride_edge_count': rideEdgeCount,
+  80:     'expanded_nodes': expandedNodes,
+  81:     'execution_time_ms': executionTimeMs,
+  82:     'failure_reason': failureReason,
+  83:   };
+  84: }
+
+========================================
+FILE: lib\transport\models\dynamic_traffic_plan.dart
+========================================
+LINE COUNT: 207
+   1: import 'graph_edge.dart';
+   2: 
+   3: class DynamicTrafficScenario {
+   4:   final String id;
+   5:   final String name;
+   6:   final String scenarioKey;
+   7:   final double factor;
+   8:   final bool closed;
+   9: 
+  10:   const DynamicTrafficScenario({
+  11:     required this.id,
+  12:     required this.name,
+  13:     required this.scenarioKey,
+  14:     required this.factor,
+  15:     required this.closed,
+  16:   });
+  17: 
+  18:   factory DynamicTrafficScenario.fromJson(Map<String, dynamic> json) {
+  19:     final factor = (json['factor'] as num).toDouble();
+  20: 
+  21:     if (!factor.isFinite || factor < 1) {
+  22:       throw const FormatException('Invalid traffic factor');
+  23:     }
+  24: 
+  25:     return DynamicTrafficScenario(
+  26:       id: json['id'] as String,
+  27:       name: json['name'] as String,
+  28:       scenarioKey: json['scenario_key'] as String,
+  29:       factor: factor,
+  30:       closed: json['closed'] as bool,
+  31:     );
+  32:   }
+  33: 
+  34:   bool get isNormal => scenarioKey == 'NORMAL';
+  35: }
+  36: 
+  37: class TrafficAffectedGeometry {
+  38:   final String geometryId;
+  39:   final String routeId;
+  40:   final String direction;
+  41:   final double affectedRatio;
+  42:   final List<String> stateEdgeIds;
+  43: 
+  44:   TrafficAffectedGeometry({
+  45:     required this.geometryId,
+  46:     required this.routeId,
+  47:     required this.direction,
+  48:     required this.affectedRatio,
+  49:     required List<String> stateEdgeIds,
+  50:   }) : stateEdgeIds = List.unmodifiable(stateEdgeIds) {
+  51:     if (!affectedRatio.isFinite || affectedRatio <= 0 || affectedRatio > 1) {
+  52:       throw const FormatException('Invalid affected ratio');
+  53:     }
+  54: 
+  55:     if (this.stateEdgeIds.length != 2 ||
+  56:         this.stateEdgeIds.toSet().length != 2) {
+  57:       throw const FormatException('Invalid state edge mapping');
+  58:     }
+  59:   }
+  60: 
+  61:   factory TrafficAffectedGeometry.fromJson(Map<String, dynamic> json) {
+  62:     return TrafficAffectedGeometry(
+  63:       geometryId: json['geometry_id'] as String,
+  64:       routeId: json['route_id'] as String,
+  65:       direction: json['direction'] as String,
+  66:       affectedRatio: (json['affected_ratio'] as num).toDouble(),
+  67:       stateEdgeIds: List<String>.from(json['state_edge_ids'] as List),
+  68:     );
+  69:   }
+  70: }
+  71: 
+  72: class TrafficCorridor {
+  73:   final String key;
+  74:   final List<String> selectedGeometryIds;
+  75:   final List<TrafficAffectedGeometry> affectedGeometries;
+  76: 
+  77:   TrafficCorridor({
+  78:     required this.key,
+  79:     required List<String> selectedGeometryIds,
+  80:     required List<TrafficAffectedGeometry> affectedGeometries,
+  81:   }) : selectedGeometryIds = List.unmodifiable(selectedGeometryIds),
+  82:        affectedGeometries = List.unmodifiable(affectedGeometries);
+  83: 
+  84:   factory TrafficCorridor.fromJson(Map<String, dynamic> json) {
+  85:     return TrafficCorridor(
+  86:       key: json['corridor_key'] as String,
+  87:       selectedGeometryIds: List<String>.from(
+  88:         json['selected_geometry_ids'] as List,
+  89:       ),
+  90:       affectedGeometries: (json['affected_geometries'] as List)
+  91:           .map(
+  92:             (item) => TrafficAffectedGeometry.fromJson(
+  93:               Map<String, dynamic>.from(item as Map),
+  94:             ),
+  95:           )
+  96:           .toList(),
+  97:     );
+  98:   }
+  99: }
+ 100: 
+ 101: class TrafficOdReference {
+ 102:   final String originId;
+ 103:   final String destinationId;
+ 104:   final OptimizationObjective objective;
+ 105:   final String referenceAlgorithm;
+ 106:   final String corridorKey;
+ 107:   final List<String> selectedGeometryIds;
+ 108:   final double referenceCost;
+ 109: 
+ 110:   TrafficOdReference({
+ 111:     required this.originId,
+ 112:     required this.destinationId,
+ 113:     required this.objective,
+ 114:     required this.referenceAlgorithm,
+ 115:     required this.corridorKey,
+ 116:     required List<String> selectedGeometryIds,
+ 117:     required this.referenceCost,
+ 118:   }) : selectedGeometryIds = List.unmodifiable(selectedGeometryIds);
+ 119: 
+ 120:   factory TrafficOdReference.fromJson(Map<String, dynamic> json) {
+ 121:     return TrafficOdReference(
+ 122:       originId: json['origin_id'] as String,
+ 123:       destinationId: json['destination_id'] as String,
+ 124:       objective: OptimizationObjective.values.byName(
+ 125:         json['objective'] as String,
+ 126:       ),
+ 127:       referenceAlgorithm: json['reference_algorithm'] as String,
+ 128:       corridorKey: json['corridor_key'] as String,
+ 129:       selectedGeometryIds: List<String>.from(
+ 130:         json['selected_geometry_ids'] as List,
+ 131:       ),
+ 132:       referenceCost: (json['reference_cost'] as num).toDouble(),
+ 133:     );
+ 134:   }
+ 135: 
+ 136:   String get key => '$originId|$destinationId|${objective.name}';
+ 137: }
+ 138: 
+ 139: class DynamicTrafficPlan {
+ 140:   final String originId;
+ 141:   final String destinationId;
+ 142:   final OptimizationObjective objective;
+ 143:   final DynamicTrafficScenario scenario;
+ 144:   final List<String> selectedGeometryIds;
+ 145:   final List<TrafficAffectedGeometry> affectedGeometries;
+ 146:   final Map<String, double> affectedEdgeRatios;
+ 147: 
+ 148:   DynamicTrafficPlan({
+ 149:     required this.originId,
+ 150:     required this.destinationId,
+ 151:     required this.objective,
+ 152:     required this.scenario,
+ 153:     required List<String> selectedGeometryIds,
+ 154:     required List<TrafficAffectedGeometry> affectedGeometries,
+ 155:   }) : selectedGeometryIds = List.unmodifiable(selectedGeometryIds),
+ 156:        affectedGeometries = List.unmodifiable(affectedGeometries),
+ 157:        affectedEdgeRatios = Map.unmodifiable({
+ 158:          for (final geometry in affectedGeometries)
+ 159:            for (final edgeId in geometry.stateEdgeIds)
+ 160:              edgeId: geometry.affectedRatio,
+ 161:        }) {
+ 162:     if (scenario.isNormal &&
+ 163:         (this.selectedGeometryIds.isNotEmpty ||
+ 164:             this.affectedGeometries.isNotEmpty)) {
+ 165:       throw const FormatException('Normal scenario cannot affect edges');
+ 166:     }
+ 167:   }
+ 168: 
+ 169:   bool get isNormal => scenario.isNormal;
+ 170: 
+ 171:   bool get isClosure => scenario.closed;
+ 172: 
+ 173:   int get affectedEdgeCount => affectedEdgeRatios.length;
+ 174: 
+ 175:   int get affectedGeometryCount => affectedGeometries.length;
+ 176: 
+ 177:   Set<String> get affectedEdgeIds => Set.unmodifiable(affectedEdgeRatios.keys);
+ 178: 
+ 179:   Set<String> get affectedGeometryIds => Set.unmodifiable(
+ 180:     affectedGeometries.map((geometry) => geometry.geometryId),
+ 181:   );
+ 182: 
+ 183:   Set<String> get affectedRouteIds =>
+ 184:       Set.unmodifiable(affectedGeometries.map((geometry) => geometry.routeId));
+ 185: 
+ 186:   bool affectsEdge(String edgeId) => affectedEdgeRatios.containsKey(edgeId);
+ 187: 
+ 188:   double ratioForEdge(String edgeId) => affectedEdgeRatios[edgeId] ?? 0;
+ 189: 
+ 190:   bool closesEdge(String edgeId) => isClosure && affectsEdge(edgeId);
+ 191: 
+ 192:   double factorForEdge(String edgeId) {
+ 193:     return 1 + ratioForEdge(edgeId) * (scenario.factor - 1);
+ 194:   }
+ 195: 
+ 196:   double adjustedTime(GraphEdge edge) {
+ 197:     if (closesEdge(edge.id)) {
+ 198:       return double.infinity;
+ 199:     }
+ 200: 
+ 201:     if (!edge.isRide || !affectsEdge(edge.id)) {
+ 202:       return edge.costTime;
+ 203:     }
+ 204: 
+ 205:     return edge.normalTimeMinutes * factorForEdge(edge.id);
+ 206:   }
+ 207: }
+
+========================================
+FILE: lib\transport\models\graph_edge.dart
+========================================
+LINE COUNT: 122
+   1: enum OptimizationObjective { distance, time, fare }
+   2: 
+   3: class GraphEdge {
+   4:   final String id;
+   5:   final String sourceNodeId;
+   6:   final String targetNodeId;
+   7:   final String edgeType;
+   8:   final String? routeId;
+   9:   final String? direction;
+  10:   final double distanceKm;
+  11:   final double normalTimeMinutes;
+  12:   final int fareGeneralIdr;
+  13:   final int fareStudentIdr;
+  14:   final int boardingCount;
+  15:   final double congestionFactor;
+  16:   final String? sourceEdgeId;
+  17:   final String validationStatus;
+  18: 
+  19:   final String? originalEdgeId;
+  20:   final String? geometryEdgeId;
+  21:   final String? originalSourceNodeId;
+  22:   final String? originalTargetNodeId;
+  23:   final String? stateTransition;
+  24: 
+  25:   final double costDistance;
+  26:   final double costTime;
+  27:   final double costFare;
+  28: 
+  29:   const GraphEdge({
+  30:     required this.id,
+  31:     required this.sourceNodeId,
+  32:     required this.targetNodeId,
+  33:     required this.edgeType,
+  34:     required this.routeId,
+  35:     required this.direction,
+  36:     required this.distanceKm,
+  37:     required this.normalTimeMinutes,
+  38:     required this.fareGeneralIdr,
+  39:     required this.fareStudentIdr,
+  40:     required this.boardingCount,
+  41:     required this.congestionFactor,
+  42:     required this.sourceEdgeId,
+  43:     required this.validationStatus,
+  44:     this.originalEdgeId,
+  45:     this.geometryEdgeId,
+  46:     this.originalSourceNodeId,
+  47:     this.originalTargetNodeId,
+  48:     this.stateTransition,
+  49:     required this.costDistance,
+  50:     required this.costTime,
+  51:     required this.costFare,
+  52:   });
+  53: 
+  54:   factory GraphEdge.fromJson(Map<String, dynamic> json) {
+  55:     return GraphEdge(
+  56:       originalEdgeId: json['original_edge_id'] as String?,
+  57:       geometryEdgeId: json['geometry_edge_id'] as String?,
+  58:       originalSourceNodeId: json['original_source_node_id'] as String?,
+  59:       originalTargetNodeId: json['original_target_node_id'] as String?,
+  60:       stateTransition: json['state_transition'] as String?,
+  61:       id: json['edge_id'] as String,
+  62:       sourceNodeId: json['source_node_id'] as String,
+  63:       targetNodeId: json['target_node_id'] as String,
+  64:       edgeType: json['edge_type'] as String,
+  65:       routeId: json['route_id'] as String?,
+  66:       direction: json['direction'] as String?,
+  67:       distanceKm: (json['distance_km'] as num).toDouble(),
+  68:       normalTimeMinutes: (json['normal_time_minutes'] as num).toDouble(),
+  69:       fareGeneralIdr: (json['fare_general_idr'] as num).toInt(),
+  70:       fareStudentIdr: (json['fare_student_idr'] as num).toInt(),
+  71:       boardingCount: (json['boarding_count'] as num).toInt(),
+  72:       congestionFactor: (json['congestion_factor'] as num).toDouble(),
+  73:       sourceEdgeId: json['source_edge_id'] as String?,
+  74:       validationStatus: json['validation_status'] as String? ?? '',
+  75:       costDistance: (json['cost_distance'] as num).toDouble(),
+  76:       costTime: (json['cost_time'] as num).toDouble(),
+  77:       costFare: (json['cost_fare'] as num).toDouble(),
+  78:     );
+  79:   }
+  80: 
+  81:   bool get isRide => edgeType == 'ride';
+  82:   bool get isBoarding => edgeType == 'boarding';
+  83:   bool get isAlighting => edgeType == 'alighting';
+  84:   bool get isTransfer => edgeType == 'transfer';
+  85:   bool get isAccess => edgeType == 'access';
+  86:   bool get isEgress => edgeType == 'egress';
+  87: 
+  88:   double cost(OptimizationObjective objective) {
+  89:     switch (objective) {
+  90:       case OptimizationObjective.distance:
+  91:         return costDistance;
+  92:       case OptimizationObjective.time:
+  93:         return costTime;
+  94:       case OptimizationObjective.fare:
+  95:         return costFare;
+  96:     }
+  97:   }
+  98: 
+  99:   bool get hasStateTransition =>
+ 100:       stateTransition != null && stateTransition!.isNotEmpty;
+ 101: 
+ 102:   bool get hasGeometryReference =>
+ 103:       geometryEdgeId != null && geometryEdgeId!.isNotEmpty;
+ 104: 
+ 105:   String get baseEdgeId => originalEdgeId != null && originalEdgeId!.isNotEmpty
+ 106:       ? originalEdgeId!
+ 107:       : id;
+ 108: 
+ 109:   String get geometryReferenceId =>
+ 110:       hasGeometryReference ? geometryEdgeId! : baseEdgeId;
+ 111: 
+ 112:   bool get isFirstRide => isRide && stateTransition == 'FIRST_RIDE';
+ 113: 
+ 114:   bool get isContinueRide => isRide && stateTransition == 'CONTINUE_RIDE';
+ 115: 
+ 116:   bool get isBoardNew => isBoarding && stateTransition == 'BOARD_NEW';
+ 117: 
+ 118:   bool get isAlightAfterRide =>
+ 119:       isAlighting && stateTransition == 'ALIGHT_AFTER_RIDE';
+ 120: 
+ 121:   bool get isUnchanged => stateTransition == 'UNCHANGED';
+ 122: }
+
+========================================
+FILE: lib\transport\repositories\dynamic_traffic_repository.dart
+========================================
+LINE COUNT: 314
+   1: import 'dart:convert';
+   2: 
+   3: import 'package:flutter/services.dart';
+   4: 
+   5: import '../models/dynamic_traffic_plan.dart';
+   6: import '../models/graph_edge.dart';
+   7: import 'graph_repository.dart';
+   8: 
+   9: class DynamicTrafficRepository {
+  10:   final String assetDirectory;
+  11:   final String datasetVersion;
+  12:   final Map<String, DynamicTrafficScenario> scenarios;
+  13:   final Map<String, TrafficCorridor> corridors;
+  14:   final Map<String, TrafficOdReference> odReferences;
+  15:   final Map<String, List<String>> geometryStateMapping;
+  16: 
+  17:   DynamicTrafficRepository._({
+  18:     required this.assetDirectory,
+  19:     required this.datasetVersion,
+  20:     required Map<String, DynamicTrafficScenario> scenarios,
+  21:     required Map<String, TrafficCorridor> corridors,
+  22:     required Map<String, TrafficOdReference> odReferences,
+  23:     required Map<String, List<String>> geometryStateMapping,
+  24:   }) : scenarios = Map.unmodifiable(scenarios),
+  25:        corridors = Map.unmodifiable(corridors),
+  26:        odReferences = Map.unmodifiable(odReferences),
+  27:        geometryStateMapping = Map.unmodifiable({
+  28:          for (final entry in geometryStateMapping.entries)
+  29:            entry.key: List<String>.unmodifiable(entry.value),
+  30:        });
+  31: 
+  32:   static Future<DynamicTrafficRepository> load({
+  33:     required GraphRepository graphRepository,
+  34:     AssetBundle? bundle,
+  35:   }) async {
+  36:     final assets = bundle ?? rootBundle;
+  37:     final directory = graphRepository.assetDirectory;
+  38: 
+  39:     Future<Map<String, dynamic>> read(String filename) async {
+  40:       final content = await assets.loadString('$directory/$filename');
+  41: 
+  42:       return Map<String, dynamic>.from(jsonDecode(content) as Map);
+  43:     }
+  44: 
+  45:     final config = await read('dynamic_traffic_config.json');
+  46: 
+  47:     final corridorJson = await read('traffic_corridor_index.json');
+  48: 
+  49:     final odJson = await read('traffic_od_index.json');
+  50: 
+  51:     final version = graphRepository.datasetVersion;
+  52: 
+  53:     for (final data in [config, corridorJson, odJson]) {
+  54:       if (data['dataset_version'] != version) {
+  55:         throw const FormatException('Dynamic traffic version mismatch');
+  56:       }
+  57:     }
+  58: 
+  59:     if (config['real_time'] != false || config['enabled'] != true) {
+  60:       throw const FormatException('Invalid dynamic traffic configuration');
+  61:     }
+  62: 
+  63:     final scenarios = <String, DynamicTrafficScenario>{};
+  64: 
+  65:     for (final item in config['scenarios'] as List) {
+  66:       final scenario = DynamicTrafficScenario.fromJson(
+  67:         Map<String, dynamic>.from(item as Map),
+  68:       );
+  69: 
+  70:       if (scenarios.containsKey(scenario.id)) {
+  71:         throw const FormatException('Duplicate scenario ID');
+  72:       }
+  73: 
+  74:       scenarios[scenario.id] = scenario;
+  75:     }
+  76: 
+  77:     if (scenarios.length != 6 ||
+  78:         scenarios['S00']?.isNormal != true ||
+  79:         scenarios['S00']?.factor != 1 ||
+  80:         scenarios['S00']?.closed != false ||
+  81:         scenarios['S05']?.closed != true) {
+  82:       throw const FormatException('Invalid scenario definitions');
+  83:     }
+  84: 
+  85:     final mapping = <String, List<String>>{};
+  86: 
+  87:     final mappingJson = Map<String, dynamic>.from(
+  88:       corridorJson['geometry_state_mapping'] as Map,
+  89:     );
+  90: 
+  91:     final mappedEdgeIds = <String>{};
+  92: 
+  93:     for (final entry in mappingJson.entries) {
+  94:       final ids = List<String>.from(entry.value as List);
+  95: 
+  96:       if (ids.length != 2 || ids.toSet().length != 2) {
+  97:         throw const FormatException('Invalid geometry-state mapping');
+  98:       }
+  99: 
+ 100:       for (final id in ids) {
+ 101:         final edge = graphRepository.getEdge(id);
+ 102: 
+ 103:         if (edge == null ||
+ 104:             !edge.isRide ||
+ 105:             edge.geometryEdgeId != entry.key ||
+ 106:             !mappedEdgeIds.add(id)) {
+ 107:           throw FormatException('Invalid mapped edge: $id');
+ 108:         }
+ 109:       }
+ 110: 
+ 111:       mapping[entry.key] = ids;
+ 112:     }
+ 113: 
+ 114:     if (mapping.length != corridorJson['ride_geometry_count'] ||
+ 115:         mappedEdgeIds.length != corridorJson['state_ride_edge_count']) {
+ 116:       throw const FormatException('Geometry mapping count mismatch');
+ 117:     }
+ 118: 
+ 119:     final corridors = <String, TrafficCorridor>{};
+ 120: 
+ 121:     for (final item in corridorJson['corridors'] as List) {
+ 122:       final corridor = TrafficCorridor.fromJson(
+ 123:         Map<String, dynamic>.from(item as Map),
+ 124:       );
+ 125: 
+ 126:       final sortedSeeds = corridor.selectedGeometryIds.toSet().toList()..sort();
+ 127: 
+ 128:       if (sortedSeeds.isEmpty ||
+ 129:           sortedSeeds.length > 2 ||
+ 130:           sortedSeeds.length != corridor.selectedGeometryIds.length ||
+ 131:           sortedSeeds.join('|') != corridor.key ||
+ 132:           corridors.containsKey(corridor.key)) {
+ 133:         throw const FormatException('Invalid corridor key');
+ 134:       }
+ 135: 
+ 136:       final affectedIds = <String>{};
+ 137: 
+ 138:       for (final geometry in corridor.affectedGeometries) {
+ 139:         final expected = mapping[geometry.geometryId];
+ 140: 
+ 141:         if (expected == null ||
+ 142:             !expected.toSet().containsAll(geometry.stateEdgeIds) ||
+ 143:             !affectedIds.add(geometry.geometryId)) {
+ 144:           throw FormatException(
+ 145:             'Invalid affected geometry: '
+ 146:             '${geometry.geometryId}',
+ 147:           );
+ 148:         }
+ 149: 
+ 150:         for (final edgeId in geometry.stateEdgeIds) {
+ 151:           final edge = graphRepository.getEdge(edgeId)!;
+ 152: 
+ 153:           if (edge.routeId != geometry.routeId ||
+ 154:               edge.direction != geometry.direction) {
+ 155:             throw const FormatException('Affected geometry route mismatch');
+ 156:           }
+ 157:         }
+ 158:       }
+ 159: 
+ 160:       for (final seed in sortedSeeds) {
+ 161:         final matches = corridor.affectedGeometries.where(
+ 162:           (geometry) => geometry.geometryId == seed,
+ 163:         );
+ 164: 
+ 165:         if (matches.length != 1 || matches.single.affectedRatio != 1) {
+ 166:           throw const FormatException('Seed geometry must be fully affected');
+ 167:         }
+ 168:       }
+ 169: 
+ 170:       corridors[corridor.key] = corridor;
+ 171:     }
+ 172: 
+ 173:     if (corridors.length != corridorJson['combination_count']) {
+ 174:       throw const FormatException('Corridor count mismatch');
+ 175:     }
+ 176: 
+ 177:     for (final id in mapping.keys) {
+ 178:       if (!corridors.containsKey(id)) {
+ 179:         throw FormatException('Missing single-segment corridor: $id');
+ 180:       }
+ 181:     }
+ 182: 
+ 183:     final odReferences = <String, TrafficOdReference>{};
+ 184: 
+ 185:     for (final item in odJson['records'] as List) {
+ 186:       final reference = TrafficOdReference.fromJson(
+ 187:         Map<String, dynamic>.from(item as Map),
+ 188:       );
+ 189: 
+ 190:       final origin = graphRepository.getLocation(reference.originId);
+ 191: 
+ 192:       final destination = graphRepository.getLocation(reference.destinationId);
+ 193: 
+ 194:       final corridor = corridors[reference.corridorKey];
+ 195: 
+ 196:       if (origin == null ||
+ 197:           destination == null ||
+ 198:           !origin.transportCovered ||
+ 199:           !destination.transportCovered ||
+ 200:           reference.originId == reference.destinationId ||
+ 201:           reference.referenceAlgorithm != 'UCS' ||
+ 202:           !reference.referenceCost.isFinite ||
+ 203:           reference.referenceCost < 0 ||
+ 204:           corridor == null ||
+ 205:           odReferences.containsKey(reference.key)) {
+ 206:         throw FormatException('Invalid OD reference: ${reference.key}');
+ 207:       }
+ 208: 
+ 209:       final seeds = reference.selectedGeometryIds.toSet();
+ 210: 
+ 211:       if (seeds.length != reference.selectedGeometryIds.length ||
+ 212:           seeds.length != corridor.selectedGeometryIds.length ||
+ 213:           !seeds.containsAll(corridor.selectedGeometryIds)) {
+ 214:         throw const FormatException('OD seed mismatch');
+ 215:       }
+ 216: 
+ 217:       odReferences[reference.key] = reference;
+ 218:     }
+ 219: 
+ 220:     final covered = graphRepository.coveredLocations;
+ 221: 
+ 222:     final expectedCount =
+ 223:         covered.length *
+ 224:         (covered.length - 1) *
+ 225:         OptimizationObjective.values.length;
+ 226: 
+ 227:     if (odReferences.length != expectedCount ||
+ 228:         odReferences.length != odJson['record_count']) {
+ 229:       throw const FormatException('Incomplete OD reference index');
+ 230:     }
+ 231: 
+ 232:     return DynamicTrafficRepository._(
+ 233:       assetDirectory: directory,
+ 234:       datasetVersion: version,
+ 235:       scenarios: scenarios,
+ 236:       corridors: corridors,
+ 237:       odReferences: odReferences,
+ 238:       geometryStateMapping: mapping,
+ 239:     );
+ 240:   }
+ 241: 
+ 242:   int get scenarioCount => scenarios.length;
+ 243: 
+ 244:   int get corridorCount => corridors.length;
+ 245: 
+ 246:   int get odReferenceCount => odReferences.length;
+ 247: 
+ 248:   int get selectableGeometryCount => geometryStateMapping.length;
+ 249: 
+ 250:   TrafficOdReference? getReference({
+ 251:     required String originId,
+ 252:     required String destinationId,
+ 253:     required OptimizationObjective objective,
+ 254:   }) {
+ 255:     return odReferences['$originId|$destinationId|${objective.name}'];
+ 256:   }
+ 257: 
+ 258:   DynamicTrafficPlan createPlan({
+ 259:     required String originId,
+ 260:     required String destinationId,
+ 261:     required OptimizationObjective objective,
+ 262:     required String scenarioId,
+ 263:   }) {
+ 264:     final scenario = scenarios[scenarioId];
+ 265: 
+ 266:     if (scenario == null) {
+ 267:       throw ArgumentError('Unknown traffic scenario: $scenarioId');
+ 268:     }
+ 269: 
+ 270:     final reference = getReference(
+ 271:       originId: originId,
+ 272:       destinationId: destinationId,
+ 273:       objective: objective,
+ 274:     );
+ 275: 
+ 276:     if (reference == null) {
+ 277:       throw ArgumentError('Unsupported origin-destination pair');
+ 278:     }
+ 279: 
+ 280:     if (scenario.isNormal) {
+ 281:       return DynamicTrafficPlan(
+ 282:         originId: originId,
+ 283:         destinationId: destinationId,
+ 284:         objective: objective,
+ 285:         scenario: scenario,
+ 286:         selectedGeometryIds: const [],
+ 287:         affectedGeometries: const [],
+ 288:       );
+ 289:     }
+ 290: 
+ 291:     final corridor = corridors[reference.corridorKey]!;
+ 292: 
+ 293:     return DynamicTrafficPlan(
+ 294:       originId: originId,
+ 295:       destinationId: destinationId,
+ 296:       objective: objective,
+ 297:       scenario: scenario,
+ 298:       selectedGeometryIds: reference.selectedGeometryIds,
+ 299:       affectedGeometries: corridor.affectedGeometries,
+ 300:     );
+ 301:   }
+ 302: 
+ 303:   Map<String, dynamic> summary() => {
+ 304:     'dataset_version': datasetVersion,
+ 305:     'scenarios': scenarioCount,
+ 306:     'corridors': corridorCount,
+ 307:     'od_references': odReferenceCount,
+ 308:     'selectable_geometries': selectableGeometryCount,
+ 309:     'state_ride_edges': geometryStateMapping.values.fold<int>(
+ 310:       0,
+ 311:       (sum, ids) => sum + ids.length,
+ 312:     ),
+ 313:   };
+ 314: }
+
+========================================
+FILE: test\dynamic_traffic_engine_test.dart
+========================================
+LINE COUNT: 550
+   1: import 'package:flutter_test/flutter_test.dart';
+   2: 
+   3: import 'package:transit_route_optimizer/transport/algorithms/greedy_engine.dart';
+   4: import 'package:transit_route_optimizer/transport/algorithms/traffic_engine.dart';
+   5: import 'package:transit_route_optimizer/transport/algorithms/ucs_engine.dart';
+   6: import 'package:transit_route_optimizer/transport/algorithms/yen_engine.dart';
+   7: import 'package:transit_route_optimizer/transport/models/dynamic_traffic_plan.dart';
+   8: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+   9: import 'package:transit_route_optimizer/transport/repositories/dynamic_traffic_repository.dart';
+  10: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+  11: 
+  12: void main() {
+  13:   TestWidgetsFlutterBinding.ensureInitialized();
+  14: 
+  15:   late GraphRepository graph;
+  16:   late DynamicTrafficRepository dynamicTraffic;
+  17:   late TrafficEngine trafficEngine;
+  18: 
+  19:   setUpAll(() async {
+  20:     graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+  21:     dynamicTraffic = await DynamicTrafficRepository.load(
+  22:       graphRepository: graph,
+  23:     );
+  24:     trafficEngine = TrafficEngine(graph);
+  25:   });
+  26: 
+  27:   group('DynamicTrafficEngine adjustEdge and outgoingEdges', () {
+  28:     test('normal plan does not modify any edge', () {
+  29:       final plan = dynamicTraffic.createPlan(
+  30:         originId: 'N065',
+  31:         destinationId: 'N043',
+  32:         objective: OptimizationObjective.time,
+  33:         scenarioId: 'S00',
+  34:       );
+  35: 
+  36:       for (final edge in graph.edges.values) {
+  37:         final adjusted = trafficEngine.adjustEdge(edge, trafficPlan: plan);
+  38:         expect(adjusted, isNotNull);
+  39:         expect(adjusted!.id, edge.id);
+  40:         expect(adjusted.costTime, edge.costTime);
+  41:         expect(adjusted.costDistance, edge.costDistance);
+  42:         expect(adjusted.costFare, edge.costFare);
+  43:         expect(adjusted.congestionFactor, edge.congestionFactor);
+  44:       }
+  45:     });
+  46: 
+  47:     test('normal dynamic plan ignores static traffic scenario', () {
+  48:       final normalPlan = dynamicTraffic.createPlan(
+  49:         originId: 'N065',
+  50:         destinationId: 'N043',
+  51:         objective: OptimizationObjective.time,
+  52:         scenarioId: 'S00',
+  53:       );
+  54:       final staticClosure = graph.getScenario('S05')!;
+  55:       final staticHeavy = graph.getScenario('S03')!;
+  56: 
+  57:       for (final id in ['TR000616', 'FIRST_TR000616', 'TR000617']) {
+  58:         final edge = graph.getEdge(id)!;
+  59: 
+  60:         final underClosure = trafficEngine.adjustEdge(
+  61:           edge,
+  62:           scenario: staticClosure,
+  63:           trafficPlan: normalPlan,
+  64:         );
+  65:         expect(underClosure, isNotNull);
+  66:         expect(underClosure!.costTime, edge.costTime);
+  67:         expect(underClosure.congestionFactor, edge.congestionFactor);
+  68: 
+  69:         final underHeavy = trafficEngine.adjustEdge(
+  70:           edge,
+  71:           scenario: staticHeavy,
+  72:           trafficPlan: normalPlan,
+  73:         );
+  74:         expect(underHeavy, isNotNull);
+  75:         expect(underHeavy!.costTime, edge.costTime);
+  76:       }
+  77:     });
+  78: 
+  79:     test('dynamic plan takes priority over static scenario', () {
+  80:       final plan = dynamicTraffic.createPlan(
+  81:         originId: 'N065',
+  82:         destinationId: 'N043',
+  83:         objective: OptimizationObjective.time,
+  84:         scenarioId: 'S03',
+  85:       );
+  86:       final staticClosure = graph.getScenario('S05')!;
+  87:       final edge = graph.getEdge('TR000616')!;
+  88: 
+  89:       final adjusted = trafficEngine.adjustEdge(
+  90:         edge,
+  91:         scenario: staticClosure,
+  92:         trafficPlan: plan,
+  93:       );
+  94: 
+  95:       expect(adjusted, isNotNull);
+  96:       expect(adjusted!.costTime, closeTo(edge.normalTimeMinutes * 2.0, 1e-9));
+  97:       expect(adjusted.congestionFactor, closeTo(2.0, 1e-9));
+  98:     });
+  99: 
+ 100:     test('partial congestion uses proportional weighting formula', () {
+ 101:       final reference = dynamicTraffic.odReferences.values.firstWhere(
+ 102:         (ref) => dynamicTraffic.corridors[ref.corridorKey]!.affectedGeometries
+ 103:             .any((g) => g.affectedRatio < 1.0),
+ 104:       );
+ 105: 
+ 106:       final plan = dynamicTraffic.createPlan(
+ 107:         originId: reference.originId,
+ 108:         destinationId: reference.destinationId,
+ 109:         objective: reference.objective,
+ 110:         scenarioId: 'S03',
+ 111:       );
+ 112: 
+ 113:       final partial = plan.affectedGeometries.firstWhere(
+ 114:         (g) => g.affectedRatio < 1.0,
+ 115:       );
+ 116:       final edgeA = graph.getEdge(partial.stateEdgeIds[0])!;
+ 117:       final edgeB = graph.getEdge(partial.stateEdgeIds[1])!;
+ 118: 
+ 119:       final adjustedA = trafficEngine.adjustEdge(edgeA, trafficPlan: plan)!;
+ 120:       final adjustedB = trafficEngine.adjustEdge(edgeB, trafficPlan: plan)!;
+ 121: 
+ 122:       final expectedFactor =
+ 123:           1 + partial.affectedRatio * (plan.scenario.factor - 1);
+ 124:       expect(adjustedA.congestionFactor, closeTo(expectedFactor, 1e-9));
+ 125:       expect(adjustedB.congestionFactor, closeTo(expectedFactor, 1e-9));
+ 126:       expect(
+ 127:         adjustedA.costTime,
+ 128:         closeTo(edgeA.normalTimeMinutes * expectedFactor, 1e-9),
+ 129:       );
+ 130:       expect(
+ 131:         adjustedB.costTime,
+ 132:         closeTo(edgeB.normalTimeMinutes * expectedFactor, 1e-9),
+ 133:       );
+ 134:     });
+ 135: 
+ 136:     test('heavy traffic doubles time for edges with affectedRatio = 1', () {
+ 137:       final plan = dynamicTraffic.createPlan(
+ 138:         originId: 'N065',
+ 139:         destinationId: 'N043',
+ 140:         objective: OptimizationObjective.time,
+ 141:         scenarioId: 'S03',
+ 142:       );
+ 143: 
+ 144:       for (final id in [
+ 145:         'TR000616',
+ 146:         'FIRST_TR000616',
+ 147:         'TR000617',
+ 148:         'FIRST_TR000617',
+ 149:       ]) {
+ 150:         final edge = graph.getEdge(id)!;
+ 151:         final adjusted = trafficEngine.adjustEdge(edge, trafficPlan: plan)!;
+ 152:         expect(adjusted.costTime, closeTo(edge.normalTimeMinutes * 2.0, 1e-9));
+ 153:         expect(adjusted.congestionFactor, closeTo(2.0, 1e-9));
+ 154:       }
+ 155:     });
+ 156: 
+ 157:     test('distance, fare, and state-expanded metadata are preserved', () {
+ 158:       final plan = dynamicTraffic.createPlan(
+ 159:         originId: 'N065',
+ 160:         destinationId: 'N043',
+ 161:         objective: OptimizationObjective.time,
+ 162:         scenarioId: 'S04',
+ 163:       );
+ 164: 
+ 165:       final base = graph.getEdge('FIRST_TR000616')!;
+ 166:       final adjusted = trafficEngine.adjustEdge(base, trafficPlan: plan)!;
+ 167: 
+ 168:       expect(adjusted.id, base.id);
+ 169:       expect(adjusted.sourceNodeId, base.sourceNodeId);
+ 170:       expect(adjusted.targetNodeId, base.targetNodeId);
+ 171:       expect(adjusted.edgeType, base.edgeType);
+ 172:       expect(adjusted.routeId, base.routeId);
+ 173:       expect(adjusted.direction, base.direction);
+ 174:       expect(adjusted.distanceKm, base.distanceKm);
+ 175:       expect(adjusted.normalTimeMinutes, base.normalTimeMinutes);
+ 176:       expect(adjusted.fareGeneralIdr, base.fareGeneralIdr);
+ 177:       expect(adjusted.fareStudentIdr, base.fareStudentIdr);
+ 178:       expect(adjusted.boardingCount, base.boardingCount);
+ 179:       expect(adjusted.costDistance, base.costDistance);
+ 180:       expect(adjusted.costFare, base.costFare);
+ 181:       expect(adjusted.sourceEdgeId, base.sourceEdgeId);
+ 182:       expect(adjusted.originalEdgeId, base.originalEdgeId);
+ 183:       expect(adjusted.geometryEdgeId, base.geometryEdgeId);
+ 184:       expect(adjusted.originalSourceNodeId, base.originalSourceNodeId);
+ 185:       expect(adjusted.originalTargetNodeId, base.originalTargetNodeId);
+ 186:       expect(adjusted.stateTransition, base.stateTransition);
+ 187:       expect(adjusted.validationStatus, base.validationStatus);
+ 188:     });
+ 189: 
+ 190:     test('walking edges remain unaffected by dynamic traffic and closure', () {
+ 191:       final plan = dynamicTraffic.createPlan(
+ 192:         originId: 'N065',
+ 193:         destinationId: 'N043',
+ 194:         objective: OptimizationObjective.time,
+ 195:         scenarioId: 'S05',
+ 196:       );
+ 197: 
+ 198:       final walkingEdges = graph.edges.values.where((edge) => !edge.isRide);
+ 199:       expect(walkingEdges, isNotEmpty);
+ 200: 
+ 201:       for (final edge in walkingEdges) {
+ 202:         final adjusted = trafficEngine.adjustEdge(edge, trafficPlan: plan);
+ 203:         expect(adjusted, isNotNull);
+ 204:         expect(adjusted!.costTime, edge.costTime);
+ 205:         expect(adjusted.costDistance, edge.costDistance);
+ 206:         expect(adjusted.costFare, edge.costFare);
+ 207:       }
+ 208:     });
+ 209: 
+ 210:     test('closure removes all affected state edges from outgoingEdges', () {
+ 211:       final plan = dynamicTraffic.createPlan(
+ 212:         originId: 'N065',
+ 213:         destinationId: 'N043',
+ 214:         objective: OptimizationObjective.time,
+ 215:         scenarioId: 'S05',
+ 216:       );
+ 217: 
+ 218:       expect(plan.affectedEdgeIds, containsAll(['TR000616', 'FIRST_TR000616']));
+ 219:       expect(plan.affectedEdgeIds, containsAll(['TR000617', 'FIRST_TR000617']));
+ 220: 
+ 221:       for (final edgeId in plan.affectedEdgeIds) {
+ 222:         final edge = graph.getEdge(edgeId)!;
+ 223:         expect(trafficEngine.adjustEdge(edge, trafficPlan: plan), isNull);
+ 224: 
+ 225:         final outgoing = trafficEngine
+ 226:             .outgoingEdges(edge.sourceNodeId, trafficPlan: plan)
+ 227:             .map((item) => item.id)
+ 228:             .toSet();
+ 229:         expect(outgoing.contains(edgeId), isFalse);
+ 230:       }
+ 231:     });
+ 232: 
+ 233:     test('static scenario compatibility is preserved for v1.1.0', () async {
+ 234:       final v110 = await GraphRepository.load(
+ 235:         assetDirectory: 'assets/data_v1_1_0',
+ 236:       );
+ 237:       final engine = TrafficEngine(v110);
+ 238:       final heavy = v110.getScenario('S03')!;
+ 239:       final edge = v110.getEdge('TR000616')!;
+ 240: 
+ 241:       final adjusted = engine.adjustEdge(edge, scenario: heavy)!;
+ 242:       expect(adjusted.costTime, closeTo(edge.normalTimeMinutes * 2.0, 1e-9));
+ 243: 
+ 244:       final closed = engine.adjustEdge(edge, scenario: v110.getScenario('S05'));
+ 245:       expect(closed, isNull);
+ 246:     });
+ 247:   });
+ 248: 
+ 249:   group('UCS, Greedy, and Yen dynamic traffic integration', () {
+ 250:     test('reference OD normal time matches 16.766898 and seeds', () {
+ 251:       final normalPlan = dynamicTraffic.createPlan(
+ 252:         originId: 'N065',
+ 253:         destinationId: 'N043',
+ 254:         objective: OptimizationObjective.time,
+ 255:         scenarioId: 'S00',
+ 256:       );
+ 257:       final heavyPlan = dynamicTraffic.createPlan(
+ 258:         originId: 'N065',
+ 259:         destinationId: 'N043',
+ 260:         objective: OptimizationObjective.time,
+ 261:         scenarioId: 'S03',
+ 262:       );
+ 263: 
+ 264:       expect(heavyPlan.selectedGeometryIds.toSet(), {'TR000616', 'TR000617'});
+ 265: 
+ 266:       final ucs = UcsEngine(graph).search(
+ 267:         originId: 'N065',
+ 268:         destinationId: 'N043',
+ 269:         objective: OptimizationObjective.time,
+ 270:         trafficPlan: normalPlan,
+ 271:       );
+ 272: 
+ 273:       expect(ucs.found, isTrue);
+ 274:       expect(ucs.timeMinutes, closeTo(16.766898, 0.000001));
+ 275:       expect(ucs.totalCost, closeTo(16.766898, 0.000001));
+ 276:     });
+ 277: 
+ 278:     test('Reference closure is unreachable according to Python', () {
+ 279:       final closurePlan = dynamicTraffic.createPlan(
+ 280:         originId: 'N065',
+ 281:         destinationId: 'N043',
+ 282:         objective: OptimizationObjective.time,
+ 283:         scenarioId: 'S05',
+ 284:       );
+ 285: 
+ 286:       final ucs = UcsEngine(graph).search(
+ 287:         originId: 'N065',
+ 288:         destinationId: 'N043',
+ 289:         objective: OptimizationObjective.time,
+ 290:         trafficPlan: closurePlan,
+ 291:       );
+ 292:       final greedy = GreedyEngine(graph).search(
+ 293:         originId: 'N065',
+ 294:         destinationId: 'N043',
+ 295:         objective: OptimizationObjective.time,
+ 296:         trafficPlan: closurePlan,
+ 297:       );
+ 298:       final yen = YenEngine(graph).search(
+ 299:         originId: 'N065',
+ 300:         destinationId: 'N043',
+ 301:         objective: OptimizationObjective.time,
+ 302:         trafficPlan: closurePlan,
+ 303:         maxAlternatives: graph.config.maxAlternatives,
+ 304:         maxCandidates: graph.config.maxYenCandidates,
+ 305:       );
+ 306: 
+ 307:       expect(closurePlan.isClosure, isTrue);
+ 308:       expect(closurePlan.affectedEdgeCount, greaterThan(0));
+ 309:       expect(ucs.found, isFalse);
+ 310:       expect(greedy.found, isFalse);
+ 311:       expect(ucs.edges, isEmpty);
+ 312:       expect(greedy.edges, isEmpty);
+ 313:       expect(yen, isEmpty);
+ 314:     });
+ 315: 
+ 316:     test('Reachable closure matches Python and avoids closed edges', () {
+ 317:       final closurePlan = dynamicTraffic.createPlan(
+ 318:         originId: 'N002',
+ 319:         destinationId: 'N004',
+ 320:         objective: OptimizationObjective.time,
+ 321:         scenarioId: 'S05',
+ 322:       );
+ 323: 
+ 324:       final ucs = UcsEngine(graph).search(
+ 325:         originId: 'N002',
+ 326:         destinationId: 'N004',
+ 327:         objective: OptimizationObjective.time,
+ 328:         trafficPlan: closurePlan,
+ 329:       );
+ 330:       final greedy = GreedyEngine(graph).search(
+ 331:         originId: 'N002',
+ 332:         destinationId: 'N004',
+ 333:         objective: OptimizationObjective.time,
+ 334:         trafficPlan: closurePlan,
+ 335:       );
+ 336:       final yen = YenEngine(graph).search(
+ 337:         originId: 'N002',
+ 338:         destinationId: 'N004',
+ 339:         objective: OptimizationObjective.time,
+ 340:         trafficPlan: closurePlan,
+ 341:         maxAlternatives: graph.config.maxAlternatives,
+ 342:         maxCandidates: graph.config.maxYenCandidates,
+ 343:       );
+ 344: 
+ 345:       expect(ucs.found, isTrue);
+ 346:       expect(ucs.timeMinutes, closeTo(15.231399, 1e-6));
+ 347:       expect(greedy.found, isTrue);
+ 348:       expect(yen, isNotEmpty);
+ 349: 
+ 350:       for (final result in [ucs, greedy, ...yen]) {
+ 351:         expect(YenEngine.validJourney(result.edges), isTrue);
+ 352:         for (final edge in result.edges) {
+ 353:           expect(closurePlan.closesEdge(edge.id), isFalse);
+ 354:         }
+ 355:       }
+ 356: 
+ 357:       expect(yen.first.totalCost, closeTo(ucs.totalCost, 1e-6));
+ 358:       expect(yen.first.timeMinutes, closeTo(ucs.timeMinutes, 1e-6));
+ 359:     });
+ 360: 
+ 361:     test('Yen rank 1 matches UCS optimal cost under heavy congestion', () {
+ 362:       final heavyPlan = dynamicTraffic.createPlan(
+ 363:         originId: 'N065',
+ 364:         destinationId: 'N043',
+ 365:         objective: OptimizationObjective.time,
+ 366:         scenarioId: 'S03',
+ 367:       );
+ 368: 
+ 369:       final ucs = UcsEngine(graph).search(
+ 370:         originId: 'N065',
+ 371:         destinationId: 'N043',
+ 372:         objective: OptimizationObjective.time,
+ 373:         trafficPlan: heavyPlan,
+ 374:       );
+ 375:       final yen = YenEngine(graph).search(
+ 376:         originId: 'N065',
+ 377:         destinationId: 'N043',
+ 378:         objective: OptimizationObjective.time,
+ 379:         trafficPlan: heavyPlan,
+ 380:         maxAlternatives: graph.config.maxAlternatives,
+ 381:         maxCandidates: graph.config.maxYenCandidates,
+ 382:       );
+ 383: 
+ 384:       expect(ucs.found, isTrue);
+ 385:       expect(yen, isNotEmpty);
+ 386:       expect(yen.first.totalCost, closeTo(ucs.totalCost, 1e-6));
+ 387:       expect(yen.first.timeMinutes, closeTo(ucs.timeMinutes, 1e-6));
+ 388: 
+ 389:       for (final route in yen) {
+ 390:         expect(YenEngine.validJourney(route.edges), isTrue);
+ 391:         final recomputed = route.edges.fold<double>(
+ 392:           0,
+ 393:           (sum, edge) => sum + heavyPlan.adjustedTime(edge),
+ 394:         );
+ 395:         expect(route.totalCost, closeTo(recomputed, 1e-6));
+ 396:       }
+ 397:     });
+ 398: 
+ 399:     test('Greedy preserves heuristic behavior and returns valid cost', () {
+ 400:       final plan = dynamicTraffic.createPlan(
+ 401:         originId: 'N065',
+ 402:         destinationId: 'N043',
+ 403:         objective: OptimizationObjective.time,
+ 404:         scenarioId: 'S03',
+ 405:       );
+ 406: 
+ 407:       final ucs = UcsEngine(graph).search(
+ 408:         originId: 'N065',
+ 409:         destinationId: 'N043',
+ 410:         objective: OptimizationObjective.time,
+ 411:         trafficPlan: plan,
+ 412:       );
+ 413:       final greedy = GreedyEngine(graph).search(
+ 414:         originId: 'N065',
+ 415:         destinationId: 'N043',
+ 416:         objective: OptimizationObjective.time,
+ 417:         trafficPlan: plan,
+ 418:       );
+ 419: 
+ 420:       expect(greedy.found, isTrue);
+ 421:       expect(YenEngine.validJourney(greedy.edges), isTrue);
+ 422:       expect(greedy.totalCost, greaterThanOrEqualTo(ucs.totalCost - 1e-6));
+ 423:       final recomputed = greedy.edges.fold<double>(
+ 424:         0,
+ 425:         (sum, edge) => sum + plan.adjustedTime(edge),
+ 426:       );
+ 427:       expect(greedy.totalCost, closeTo(recomputed, 1e-6));
+ 428:     });
+ 429: 
+ 430:     test('base graph weights remain unchanged after repeated searches', () {
+ 431:       final baseline = {
+ 432:         for (final edge in graph.edges.values)
+ 433:           edge.id: (
+ 434:             edge.costTime,
+ 435:             edge.costDistance,
+ 436:             edge.costFare,
+ 437:             edge.congestionFactor,
+ 438:           ),
+ 439:       };
+ 440: 
+ 441:       for (final scenarioId in ['S00', 'S01', 'S02', 'S03', 'S04', 'S05']) {
+ 442:         final plan = dynamicTraffic.createPlan(
+ 443:           originId: 'N065',
+ 444:           destinationId: 'N043',
+ 445:           objective: OptimizationObjective.time,
+ 446:           scenarioId: scenarioId,
+ 447:         );
+ 448: 
+ 449:         UcsEngine(graph).search(
+ 450:           originId: 'N065',
+ 451:           destinationId: 'N043',
+ 452:           objective: OptimizationObjective.time,
+ 453:           trafficPlan: plan,
+ 454:         );
+ 455:         GreedyEngine(graph).search(
+ 456:           originId: 'N065',
+ 457:           destinationId: 'N043',
+ 458:           objective: OptimizationObjective.time,
+ 459:           trafficPlan: plan,
+ 460:         );
+ 461:         YenEngine(graph).search(
+ 462:           originId: 'N065',
+ 463:           destinationId: 'N043',
+ 464:           objective: OptimizationObjective.time,
+ 465:           trafficPlan: plan,
+ 466:         );
+ 467:       }
+ 468: 
+ 469:       for (final edge in graph.edges.values) {
+ 470:         expect((
+ 471:           edge.costTime,
+ 472:           edge.costDistance,
+ 473:           edge.costFare,
+ 474:           edge.congestionFactor,
+ 475:         ), baseline[edge.id]);
+ 476:       }
+ 477:     });
+ 478: 
+ 479:     test('closure of every ride edge for an OD yields unavailable route', () {
+ 480:       final normalPlan = dynamicTraffic.createPlan(
+ 481:         originId: 'N065',
+ 482:         destinationId: 'N043',
+ 483:         objective: OptimizationObjective.time,
+ 484:         scenarioId: 'S00',
+ 485:       );
+ 486:       final origin = graph.getLocation('N065')!;
+ 487:       final firstRideIds = graph
+ 488:           .outgoingEdges(origin.originNodeId)
+ 489:           .expand((access) => graph.outgoingEdges(access.targetNodeId))
+ 490:           .expand((boarding) => graph.outgoingEdges(boarding.targetNodeId))
+ 491:           .where((edge) => edge.isRide)
+ 492:           .toList();
+ 493: 
+ 494:       final affectedGeometries = <TrafficAffectedGeometry>[];
+ 495:       final seenGeom = <String>{};
+ 496:       for (final ride in firstRideIds) {
+ 497:         final geomId = ride.geometryReferenceId;
+ 498:         if (!seenGeom.add(geomId)) {
+ 499:           continue;
+ 500:         }
+ 501:         final stateIds = dynamicTraffic.geometryStateMapping[geomId]!;
+ 502:         affectedGeometries.add(
+ 503:           TrafficAffectedGeometry(
+ 504:             geometryId: geomId,
+ 505:             routeId: ride.routeId!,
+ 506:             direction: ride.direction!,
+ 507:             affectedRatio: 1.0,
+ 508:             stateEdgeIds: stateIds,
+ 509:           ),
+ 510:         );
+ 511:       }
+ 512: 
+ 513:       final fullBlockPlan = DynamicTrafficPlan(
+ 514:         originId: 'N065',
+ 515:         destinationId: 'N043',
+ 516:         objective: OptimizationObjective.time,
+ 517:         scenario: dynamicTraffic.scenarios['S05']!,
+ 518:         selectedGeometryIds: const [],
+ 519:         affectedGeometries: affectedGeometries,
+ 520:       );
+ 521: 
+ 522:       expect(normalPlan.isNormal, isTrue);
+ 523: 
+ 524:       final ucs = UcsEngine(graph).search(
+ 525:         originId: 'N065',
+ 526:         destinationId: 'N043',
+ 527:         objective: OptimizationObjective.time,
+ 528:         trafficPlan: fullBlockPlan,
+ 529:       );
+ 530:       final greedy = GreedyEngine(graph).search(
+ 531:         originId: 'N065',
+ 532:         destinationId: 'N043',
+ 533:         objective: OptimizationObjective.time,
+ 534:         trafficPlan: fullBlockPlan,
+ 535:       );
+ 536:       final yen = YenEngine(graph).search(
+ 537:         originId: 'N065',
+ 538:         destinationId: 'N043',
+ 539:         objective: OptimizationObjective.time,
+ 540:         trafficPlan: fullBlockPlan,
+ 541:       );
+ 542: 
+ 543:       expect(ucs.found, isFalse);
+ 544:       expect(ucs.failureReason, 'ROUTE_NOT_FOUND');
+ 545:       expect(greedy.found, isFalse);
+ 546:       expect(greedy.failureReason, 'ROUTE_NOT_FOUND');
+ 547:       expect(yen, isEmpty);
+ 548:     });
+ 549:   });
+ 550: }
+
+========================================
+FILE: test\dynamic_route_search_service_test.dart
+========================================
+LINE COUNT: 408
+   1: import 'package:flutter_test/flutter_test.dart';
+   2: 
+   3: import 'package:transit_route_optimizer/transport/controllers/route_search_controller.dart';
+   4: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+   5: import 'package:transit_route_optimizer/transport/models/rerouting_evaluation.dart';
+   6: import 'package:transit_route_optimizer/transport/models/route_result.dart';
+   7: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+   8: import 'package:transit_route_optimizer/transport/services/dynamic_route_search_service.dart';
+   9: 
+  10: void main() {
+  11:   TestWidgetsFlutterBinding.ensureInitialized();
+  12: 
+  13:   late GraphRepository graph;
+  14:   late DynamicRouteSearchService service;
+  15: 
+  16:   setUpAll(() async {
+  17:     graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+  18:     service = await DynamicRouteSearchService.load(graph);
+  19:   });
+  20: 
+  21:   group('DynamicRouteSearchService and ReroutingEvaluation', () {
+  22:     test('normal scenario produces no false rerouting', () {
+  23:       final outcome = service.search(
+  24:         originId: 'N065',
+  25:         destinationId: 'N043',
+  26:         objective: OptimizationObjective.time,
+  27:         scenarioId: 'S00',
+  28:       );
+  29: 
+  30:       expect(outcome.plan.isNormal, isTrue);
+  31:       expect(outcome.plan.affectedEdgeCount, 0);
+  32: 
+  33:       final ucs = outcome.ucs!;
+  34:       final greedy = outcome.greedy!;
+  35: 
+  36:       expect(ucs.found, isTrue);
+  37:       expect(ucs.normalTimeMinutes, closeTo(16.766898, 0.000001));
+  38:       expect(ucs.actualTimeMinutes, closeTo(16.766898, 0.000001));
+  39:       expect(ucs.normalPathBlocked, isFalse);
+  40:       expect(ucs.rerouted, isFalse);
+  41:       expect(ucs.timeSavedMinutes, closeTo(0.0, 1e-9));
+  42:       expect(ucs.trafficDelayMinutes, closeTo(0.0, 1e-9));
+  43:       expect(ucs.distanceChangeKm, closeTo(0.0, 1e-9));
+  44:       expect(ucs.fareChangeGeneral, 0);
+  45:       expect(ucs.fareChangeStudent, 0);
+  46:       expect(ucs.status, 'ROUTE_UNCHANGED');
+  47: 
+  48:       expect(greedy.found, isTrue);
+  49:       expect(greedy.normalPathBlocked, isFalse);
+  50:       expect(greedy.rerouted, isFalse);
+  51:       expect(greedy.timeSavedMinutes, closeTo(0.0, 1e-9));
+  52:       expect(greedy.trafficDelayMinutes, closeTo(0.0, 1e-9));
+  53:       expect(greedy.status, 'ROUTE_UNCHANGED');
+  54: 
+  55:       final json = ucs.toJson();
+  56:       expect(json['status'], 'ROUTE_UNCHANGED');
+  57:       expect(json['rerouted'], isFalse);
+  58:       expect(json['normal_path_blocked'], isFalse);
+  59:       expect(json['algorithm'], 'UCS');
+  60:     });
+  61: 
+  62:     test('algorithm mode does not alter selected congestion segments', () {
+  63:       final compareOutcome = service.search(
+  64:         originId: 'N065',
+  65:         destinationId: 'N043',
+  66:         objective: OptimizationObjective.time,
+  67:         scenarioId: 'S03',
+  68:         runUcs: true,
+  69:         runGreedy: true,
+  70:       );
+  71:       final ucsOnly = service.search(
+  72:         originId: 'N065',
+  73:         destinationId: 'N043',
+  74:         objective: OptimizationObjective.time,
+  75:         scenarioId: 'S03',
+  76:         runUcs: true,
+  77:         runGreedy: false,
+  78:       );
+  79:       final greedyOnly = service.search(
+  80:         originId: 'N065',
+  81:         destinationId: 'N043',
+  82:         objective: OptimizationObjective.time,
+  83:         scenarioId: 'S03',
+  84:         runUcs: false,
+  85:         runGreedy: true,
+  86:       );
+  87: 
+  88:       expect(
+  89:         ucsOnly.plan.selectedGeometryIds,
+  90:         compareOutcome.plan.selectedGeometryIds,
+  91:       );
+  92:       expect(
+  93:         greedyOnly.plan.selectedGeometryIds,
+  94:         compareOutcome.plan.selectedGeometryIds,
+  95:       );
+  96:       expect(
+  97:         ucsOnly.plan.affectedEdgeRatios,
+  98:         compareOutcome.plan.affectedEdgeRatios,
+  99:       );
+ 100:       expect(
+ 101:         greedyOnly.plan.affectedEdgeRatios,
+ 102:         compareOutcome.plan.affectedEdgeRatios,
+ 103:       );
+ 104:       expect(ucsOnly.greedy, isNull);
+ 105:       expect(greedyOnly.ucs, isNull);
+ 106:     });
+ 107: 
+ 108:     test('different OD pairs select different congestion corridors', () {
+ 109:       final refA = service.search(
+ 110:         originId: 'N065',
+ 111:         destinationId: 'N043',
+ 112:         objective: OptimizationObjective.time,
+ 113:         scenarioId: 'S03',
+ 114:         includeAlternatives: false,
+ 115:       );
+ 116: 
+ 117:       final otherRef = service.trafficRepository.odReferences.values.firstWhere(
+ 118:         (ref) =>
+ 119:             ref.objective == OptimizationObjective.time &&
+ 120:             ref.corridorKey !=
+ 121:                 service.trafficRepository
+ 122:                     .getReference(
+ 123:                       originId: 'N065',
+ 124:                       destinationId: 'N043',
+ 125:                       objective: OptimizationObjective.time,
+ 126:                     )!
+ 127:                     .corridorKey,
+ 128:       );
+ 129: 
+ 130:       final refB = service.search(
+ 131:         originId: otherRef.originId,
+ 132:         destinationId: otherRef.destinationId,
+ 133:         objective: OptimizationObjective.time,
+ 134:         scenarioId: 'S03',
+ 135:         includeAlternatives: false,
+ 136:       );
+ 137: 
+ 138:       expect(
+ 139:         refB.plan.selectedGeometryIds.toSet(),
+ 140:         isNot(equals(refA.plan.selectedGeometryIds.toSet())),
+ 141:       );
+ 142:     });
+ 143: 
+ 144:     test('Greedy uses its own normal baseline instead of UCS baseline', () {
+ 145:       final differentBaselineOd = service.trafficRepository.odReferences.values
+ 146:           .firstWhere((ref) {
+ 147:             if (ref.objective != OptimizationObjective.time) {
+ 148:               return false;
+ 149:             }
+ 150:             final testOutcome = service.search(
+ 151:               originId: ref.originId,
+ 152:               destinationId: ref.destinationId,
+ 153:               objective: OptimizationObjective.time,
+ 154:               scenarioId: 'S00',
+ 155:               includeAlternatives: false,
+ 156:             );
+ 157:             final ucsIds = testOutcome.ucs!.normalResult.edges
+ 158:                 .map((e) => e.id)
+ 159:                 .toList();
+ 160:             final greedyIds = testOutcome.greedy!.normalResult.edges
+ 161:                 .map((e) => e.id)
+ 162:                 .toList();
+ 163:             return ucsIds.join('|') != greedyIds.join('|');
+ 164:           });
+ 165: 
+ 166:       final outcome = service.search(
+ 167:         originId: differentBaselineOd.originId,
+ 168:         destinationId: differentBaselineOd.destinationId,
+ 169:         objective: OptimizationObjective.time,
+ 170:         scenarioId: 'S00',
+ 171:         includeAlternatives: false,
+ 172:       );
+ 173: 
+ 174:       expect(outcome.greedy!.normalResult.algorithm, 'Greedy');
+ 175:       expect(outcome.ucs!.normalResult.algorithm, 'UCS');
+ 176:       expect(outcome.greedy!.rerouted, isFalse);
+ 177:       expect(outcome.greedy!.status, 'ROUTE_UNCHANGED');
+ 178:       expect(
+ 179:         outcome.greedy!.normalResult.edges.map((e) => e.id).toList(),
+ 180:         isNot(
+ 181:           equals(outcome.ucs!.normalResult.edges.map((e) => e.id).toList()),
+ 182:         ),
+ 183:       );
+ 184:     });
+ 185: 
+ 186:     test('Unreachable reference closure retains correct evaluation', () {
+ 187:       final outcome = service.search(
+ 188:         originId: 'N065',
+ 189:         destinationId: 'N043',
+ 190:         objective: OptimizationObjective.time,
+ 191:         scenarioId: 'S05',
+ 192:       );
+ 193: 
+ 194:       expect(outcome.plan.isClosure, isTrue);
+ 195:       expect(outcome.plan.selectedGeometryIds.toSet(), {
+ 196:         'TR000616',
+ 197:         'TR000617',
+ 198:       });
+ 199: 
+ 200:       final ucs = outcome.ucs!;
+ 201:       expect(ucs.normalResult.found, isTrue);
+ 202:       expect(ucs.found, isFalse);
+ 203:       expect(ucs.normalPathBlocked, isTrue);
+ 204:       expect(ucs.normalTimeMinutes, closeTo(16.766898, 1e-6));
+ 205:       expect(ucs.actualTimeMinutes, isNull);
+ 206:       expect(ucs.timeWithoutRerouting, isNull);
+ 207:       expect(ucs.timeSavedMinutes, isNull);
+ 208:       expect(ucs.timeSavedPercent, isNull);
+ 209:       expect(ucs.trafficDelayMinutes, isNull);
+ 210:       expect(ucs.status, 'ROUTE_UNAVAILABLE');
+ 211:       expect(ucs.rerouted, isNull);
+ 212:       expect(ucs.actualResult.edges, isEmpty);
+ 213:       expect(outcome.greedy!.found, isFalse);
+ 214:       expect(outcome.alternatives, isEmpty);
+ 215:       expect(outcome.plan.affectedEdgeCount, greaterThan(0));
+ 216:     });
+ 217: 
+ 218:     test('Reachable closure has valid alternative and undefined savings', () {
+ 219:       final outcome = service.search(
+ 220:         originId: 'N002',
+ 221:         destinationId: 'N004',
+ 222:         objective: OptimizationObjective.time,
+ 223:         scenarioId: 'S05',
+ 224:       );
+ 225: 
+ 226:       expect(outcome.plan.isClosure, isTrue);
+ 227:       expect(outcome.plan.selectedGeometryIds, isNotEmpty);
+ 228: 
+ 229:       final ucs = outcome.ucs!;
+ 230:       expect(ucs.found, isTrue);
+ 231:       expect(ucs.actualTimeMinutes, closeTo(15.231399, 1e-6));
+ 232:       expect(ucs.normalPathBlocked, isTrue);
+ 233:       expect(ucs.timeWithoutRerouting, isNull);
+ 234:       expect(ucs.timeSavedMinutes, isNull);
+ 235:       expect(ucs.timeSavedPercent, isNull);
+ 236:       expect(ucs.status, 'CLOSURE_ALTERNATIVE_FOUND');
+ 237:       expect(ucs.rerouted, isTrue);
+ 238: 
+ 239:       for (final edge in ucs.actualResult.edges) {
+ 240:         expect(outcome.plan.closesEdge(edge.id), isFalse);
+ 241:       }
+ 242: 
+ 243:       expect(outcome.alternatives, isNotEmpty);
+ 244:       expect(
+ 245:         outcome.alternatives.first.totalCost,
+ 246:         closeTo(ucs.actualResult.totalCost, 1e-6),
+ 247:       );
+ 248:       for (final route in outcome.alternatives) {
+ 249:         for (final edge in route.edges) {
+ 250:           expect(outcome.plan.closesEdge(edge.id), isFalse);
+ 251:         }
+ 252:       }
+ 253:     });
+ 254: 
+ 255:     test('ReroutingEvaluation handles unavailable closure route correctly', () {
+ 256:       final normalOutcome = service.search(
+ 257:         originId: 'N065',
+ 258:         destinationId: 'N043',
+ 259:         objective: OptimizationObjective.time,
+ 260:         scenarioId: 'S00',
+ 261:         includeAlternatives: false,
+ 262:       );
+ 263: 
+ 264:       final unavailable = RouteResult(
+ 265:         algorithm: 'UCS',
+ 266:         objective: OptimizationObjective.time,
+ 267:         originId: 'N065',
+ 268:         destinationId: 'N043',
+ 269:         found: false,
+ 270:         path: const [],
+ 271:         edges: const [],
+ 272:         totalCost: double.infinity,
+ 273:         expandedNodes: 10,
+ 274:         executionTimeMs: 1.0,
+ 275:         failureReason: 'ROUTE_NOT_FOUND',
+ 276:       );
+ 277: 
+ 278:       final eval = ReroutingEvaluation(
+ 279:         normalResult: normalOutcome.ucs!.normalResult,
+ 280:         actualResult: unavailable,
+ 281:         timeWithoutRerouting: 20.0,
+ 282:         normalPathBlocked: true,
+ 283:       );
+ 284: 
+ 285:       expect(eval.found, isFalse);
+ 286:       expect(eval.status, 'ROUTE_UNAVAILABLE');
+ 287:       expect(eval.rerouted, isNull);
+ 288:       expect(eval.timeWithoutRerouting, isNull);
+ 289:       expect(eval.timeSavedMinutes, isNull);
+ 290:       expect(eval.timeSavedPercent, isNull);
+ 291:       expect(eval.trafficDelayMinutes, isNull);
+ 292:       expect(eval.distanceChangeKm, isNull);
+ 293:       expect(eval.fareChangeGeneral, isNull);
+ 294:       expect(eval.fareChangeStudent, isNull);
+ 295: 
+ 296:       final json = eval.toJson();
+ 297:       expect(json['status'], 'ROUTE_UNAVAILABLE');
+ 298:       expect(json['rerouted'], isNull);
+ 299:       expect(json['time_saved_minutes'], isNull);
+ 300:       expect(json['time_without_rerouting'], isNull);
+ 301:     });
+ 302:   });
+ 303: 
+ 304:   group('RouteSearchController v1.2.0 and legacy compatibility', () {
+ 305:     test(
+ 306:       'controller initializes dynamic traffic and computes Pareto for v1.2.0',
+ 307:       () async {
+ 308:         final controller = RouteSearchController(
+ 309:           assetDirectory: 'assets/data_v1_2_0',
+ 310:         );
+ 311:         addTearDown(controller.dispose);
+ 312: 
+ 313:         await controller.initialize();
+ 314: 
+ 315:         expect(controller.isReady, isTrue);
+ 316:         expect(controller.usesDynamicTraffic, isTrue);
+ 317:         expect(controller.error, isNull);
+ 318: 
+ 319:         controller.setOrigin('N065');
+ 320:         controller.setDestination('N043');
+ 321:         controller.setScenario('S03');
+ 322: 
+ 323:         await controller.search();
+ 324: 
+ 325:         expect(controller.error, isNull);
+ 326:         expect(controller.dynamicTrafficPlan, isNotNull);
+ 327:         expect(controller.affectedTrafficGeometryIds, isNotEmpty);
+ 328:         expect(controller.affectedTrafficRouteIds, isNotEmpty);
+ 329:         expect(controller.affectedTrafficEdgeCount, greaterThanOrEqualTo(4));
+ 330:         expect(controller.ucsRerouting, isNotNull);
+ 331:         expect(controller.greedyRerouting, isNotNull);
+ 332:         expect(controller.alternatives, isNotEmpty);
+ 333:         expect(controller.paretoResult, isNotNull);
+ 334:         expect(controller.recommendedRoutes, isNotEmpty);
+ 335:         expect(
+ 336:           controller.alternatives.first.totalCost,
+ 337:           closeTo(controller.ucsResult!.totalCost, 1e-6),
+ 338:         );
+ 339:       },
+ 340:     );
+ 341: 
+ 342:     test('controller clears stale traffic plan on input changes', () async {
+ 343:       final controller = RouteSearchController(
+ 344:         assetDirectory: 'assets/data_v1_2_0',
+ 345:       );
+ 346:       addTearDown(controller.dispose);
+ 347: 
+ 348:       await controller.initialize();
+ 349:       controller.setOrigin('N065');
+ 350:       controller.setDestination('N043');
+ 351:       controller.setScenario('S03');
+ 352:       await controller.search();
+ 353: 
+ 354:       expect(controller.dynamicTrafficPlan, isNotNull);
+ 355:       expect(controller.affectedTrafficEdgeCount, greaterThan(0));
+ 356: 
+ 357:       controller.setScenario('S05');
+ 358:       expect(controller.dynamicTrafficPlan, isNull);
+ 359:       expect(controller.ucsRerouting, isNull);
+ 360:       expect(controller.greedyRerouting, isNull);
+ 361:       expect(controller.affectedTrafficGeometryIds, isEmpty);
+ 362:       expect(controller.affectedTrafficRouteIds, isEmpty);
+ 363:       expect(controller.affectedTrafficEdgeCount, 0);
+ 364: 
+ 365:       await controller.search();
+ 366:       expect(controller.dynamicTrafficPlan, isNotNull);
+ 367:       controller.setPassengerType(PassengerType.student);
+ 368:       expect(controller.dynamicTrafficPlan, isNotNull);
+ 369:       expect(controller.ucsResult, isNotNull);
+ 370: 
+ 371:       controller.setMode(SearchMode.ucs);
+ 372:       expect(controller.dynamicTrafficPlan, isNull);
+ 373:       expect(controller.ucsRerouting, isNull);
+ 374:     });
+ 375: 
+ 376:     test(
+ 377:       'controller keeps legacy v1.0.0 and v1.1.0 behavior unchanged',
+ 378:       () async {
+ 379:         final v100 = RouteSearchController();
+ 380:         final v110 = RouteSearchController(
+ 381:           assetDirectory: 'assets/data_v1_1_0',
+ 382:         );
+ 383:         addTearDown(v100.dispose);
+ 384:         addTearDown(v110.dispose);
+ 385: 
+ 386:         await v100.initialize();
+ 387:         await v110.initialize();
+ 388: 
+ 389:         expect(v100.usesDynamicTraffic, isFalse);
+ 390:         expect(v100.dynamicTrafficPlan, isNull);
+ 391:         expect(v110.usesDynamicTraffic, isFalse);
+ 392:         expect(v110.dynamicTrafficPlan, isNull);
+ 393: 
+ 394:         v100.setOrigin('N065');
+ 395:         v100.setDestination('N043');
+ 396:         await v100.search();
+ 397:         expect(v100.ucsResult!.timeMinutes, closeTo(11.4894, 0.0001));
+ 398:         expect(v100.recommendedRoutes.first.routeIds, ['03']);
+ 399: 
+ 400:         v110.setOrigin('N065');
+ 401:         v110.setDestination('N043');
+ 402:         await v110.search();
+ 403:         expect(v110.ucsResult!.timeMinutes, closeTo(16.766898, 0.000001));
+ 404:         expect(v110.recommendedRoutes, isNotEmpty);
+ 405:       },
+ 406:     );
+ 407:   });
+ 408: }
+
+========================================
+PYTHON FIXTURE DISTRIBUTION
+========================================
+
+FIXTURE: dynamic_traffic_time_results_v120.json
+SCENARIOS:
+NORMAL: 5940
+LIGHT: 5940
+MEDIUM: 5940
+HEAVY: 5940
+SEVERE: 5940
+CLOSURE: 5940
+ALGORITHMS:
+UCS: 17820
+Greedy: 17820
+OBJECTIVES:
+time: 35640
+
+FIXTURE: distance_fare_regression_results_v120.json
+SCENARIOS:
+NORMAL: 11880
+HEAVY: 11880
+CLOSURE: 11880
+ALGORITHMS:
+UCS: 17820
+Greedy: 17820
+OBJECTIVES:
+distance: 17820
+fare: 17820
+
+14G.21 AUDIT COMPLETE

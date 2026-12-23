@@ -1,0 +1,8 @@
+﻿"filename","size_bytes","sha256","checksum_valid","size_valid"
+"dataset_metadata.json","2751","c677ce4e77f599224256661e39352b3753aaee3d11046daa10a3c86a9a14bcf9","True","True"
+"locations.json","47163","632f5f89b15fb7fb3afe22b0f556d7900dfb64f64053b5dae43710526912ba98","True","True"
+"traffic_scenarios.json","3856","641f64dfd448aee382bc38d65d2ce8e42278dd3fdfb6c2b812f7f4d4ebcd3414","True","True"
+"transport_config.json","1527","2db08fa667d19848fc4eef2ca3bface5bb0af232a43aeb9b4f888fdf7d808c41","True","True"
+"transport_edge_geometries.json","8401184","f8846674d80a48b1f9d4f549f6e3e1bffa0a47585fa5134cf648e443a008b3df","True","True"
+"transport_graph_edges.json","5155037","6b57b6af25d99519e1e4ffe511797ad8b3912c0f389299b469421d80c4045a98","True","True"
+"transport_graph_nodes.json","397076","3b0d58c9bddfb02da21eb8da2121f47a34f211737d3562eaea2f93dae42da139","True","True"

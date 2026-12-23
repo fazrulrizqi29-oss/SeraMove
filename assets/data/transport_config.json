@@ -1,0 +1,33 @@
+{
+  "dataset_version": "1.0.0",
+  "graph_type": "directed",
+  "walking_speed_kmh": 4.0,
+  "walking_distance_factor": 1.3,
+  "boarding_time_minutes": 3.0,
+  "alighting_time_minutes": 0.5,
+  "fare_general_idr": 5000,
+  "fare_student_idr": 3500,
+  "max_primary_recommendations": 3,
+  "short_ride_diagnostic_km": 0.1,
+  "near_duplicate_diagnostic_m": 10,
+  "optimization_objectives": [
+    "distance",
+    "time",
+    "fare"
+  ],
+  "algorithms": [
+    "UCS",
+    "Greedy Best-First Search"
+  ],
+  "alternative_method": "Yen",
+  "recommendation_filter": "Pareto Dominance",
+  "traffic_mode": "simulation",
+  "fare_model": "per_boarding",
+  "edge_source_field": "source_node_id",
+  "edge_target_field": "target_node_id",
+  "weight_fields": {
+    "distance": "cost_distance",
+    "time": "cost_time",
+    "fare": "cost_fare"
+  }
+}

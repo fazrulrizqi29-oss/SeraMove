@@ -1,0 +1,386 @@
+{
+  "stage": "Flutter 13G",
+  "dataset_version": "1.1.0",
+  "scenarios": 4,
+  "alternatives": 12,
+  "recommended": 4,
+  "backup": 8,
+  "results": [
+    {
+      "scenario_id": "S00",
+      "rank": 1,
+      "route_ids": [
+        "03"
+      ],
+      "route_signature": "03:inbound",
+      "distance_km": 3.101123194076999,
+      "time_minutes": 16.766897571154992,
+      "fare_general_idr": 5000,
+      "fare_student_idr": 3500,
+      "transfers": 0,
+      "valid_journey": true,
+      "recommended": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S00",
+      "rank": 2,
+      "route_ids": [
+        "04",
+        "02"
+      ],
+      "route_signature": "04:inbound|02:inbound",
+      "distance_km": 4.028723668457343,
+      "time_minutes": 25.450300936860156,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002984",
+        "TR000133",
+        "FIRST_TR000577",
+        "TR000578",
+        "TR000579",
+        "TR000580",
+        "TR000581",
+        "TR000144",
+        "TR000918"
+      ]
+    },
+    {
+      "scenario_id": "S00",
+      "rank": 3,
+      "route_ids": [
+        "04",
+        "01"
+      ],
+      "route_signature": "04:inbound|01:inbound",
+      "distance_km": 4.968415518457344,
+      "time_minutes": 26.745739986860155,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002976",
+        "TR000031",
+        "FIRST_TR000528",
+        "TR000529",
+        "TR000530",
+        "TR000531",
+        "TR000532",
+        "TR000533",
+        "TR000044",
+        "TR000802"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "rank": 1,
+      "route_ids": [
+        "03"
+      ],
+      "route_signature": "03:inbound",
+      "distance_km": 3.101123194076999,
+      "time_minutes": 20.936293431154994,
+      "fare_general_idr": 5000,
+      "fare_student_idr": 3500,
+      "transfers": 0,
+      "valid_journey": true,
+      "recommended": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "rank": 2,
+      "route_ids": [
+        "04",
+        "02"
+      ],
+      "route_signature": "04:inbound|02:inbound",
+      "distance_km": 4.028723668457343,
+      "time_minutes": 25.450300936860156,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002984",
+        "TR000133",
+        "FIRST_TR000577",
+        "TR000578",
+        "TR000579",
+        "TR000580",
+        "TR000581",
+        "TR000144",
+        "TR000918"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "rank": 3,
+      "route_ids": [
+        "04",
+        "01"
+      ],
+      "route_signature": "04:inbound|01:inbound",
+      "distance_km": 4.968415518457344,
+      "time_minutes": 26.745739986860155,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002976",
+        "TR000031",
+        "FIRST_TR000528",
+        "TR000529",
+        "TR000530",
+        "TR000531",
+        "TR000532",
+        "TR000533",
+        "TR000044",
+        "TR000802"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "rank": 1,
+      "route_ids": [
+        "03"
+      ],
+      "route_signature": "03:inbound",
+      "distance_km": 3.101123194076999,
+      "time_minutes": 25.105689291154995,
+      "fare_general_idr": 5000,
+      "fare_student_idr": 3500,
+      "transfers": 0,
+      "valid_journey": true,
+      "recommended": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "rank": 2,
+      "route_ids": [
+        "04",
+        "02"
+      ],
+      "route_signature": "04:inbound|02:inbound",
+      "distance_km": 4.028723668457343,
+      "time_minutes": 25.450300936860156,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002984",
+        "TR000133",
+        "FIRST_TR000577",
+        "TR000578",
+        "TR000579",
+        "TR000580",
+        "TR000581",
+        "TR000144",
+        "TR000918"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "rank": 3,
+      "route_ids": [
+        "04",
+        "01"
+      ],
+      "route_signature": "04:inbound|01:inbound",
+      "distance_km": 4.968415518457344,
+      "time_minutes": 26.745739986860155,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002976",
+        "TR000031",
+        "FIRST_TR000528",
+        "TR000529",
+        "TR000530",
+        "TR000531",
+        "TR000532",
+        "TR000533",
+        "TR000044",
+        "TR000802"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "rank": 1,
+      "route_ids": [
+        "04",
+        "02"
+      ],
+      "route_signature": "04:inbound|02:inbound",
+      "distance_km": 4.028723668457343,
+      "time_minutes": 25.450300936860156,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": true,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002984",
+        "TR000133",
+        "FIRST_TR000577",
+        "TR000578",
+        "TR000579",
+        "TR000580",
+        "TR000581",
+        "TR000144",
+        "TR000918"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "rank": 2,
+      "route_ids": [
+        "04",
+        "01"
+      ],
+      "route_signature": "04:inbound|01:inbound",
+      "distance_km": 4.968415518457344,
+      "time_minutes": 26.745739986860155,
+      "fare_general_idr": 10000,
+      "fare_student_idr": 7000,
+      "transfers": 1,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002976",
+        "TR000031",
+        "FIRST_TR000528",
+        "TR000529",
+        "TR000530",
+        "TR000531",
+        "TR000532",
+        "TR000533",
+        "TR000044",
+        "TR000802"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "rank": 3,
+      "route_ids": [
+        "04",
+        "02",
+        "01"
+      ],
+      "route_signature": "04:inbound|02:inbound|01:inbound",
+      "distance_km": 4.029117968457344,
+      "time_minutes": 28.944762526860156,
+      "fare_general_idr": 15000,
+      "fare_student_idr": 10500,
+      "transfers": 2,
+      "valid_journey": true,
+      "recommended": false,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002984",
+        "TR000133",
+        "FIRST_TR000577",
+        "TR000578",
+        "TR000579",
+        "TR000140",
+        "TR002361",
+        "TR000039",
+        "FIRST_TR000532",
+        "TR000533",
+        "TR000044",
+        "TR000802"
+      ]
+    }
+  ],
+  "pareto_scope": "generated_yen_candidates",
+  "traffic_mode": "simulation"
+}

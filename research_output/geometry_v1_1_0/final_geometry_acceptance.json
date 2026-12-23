@@ -1,0 +1,182 @@
+{
+  "stage": "Flutter 13D.7A",
+  "dataset_version": "1.1.0",
+  "generated_at": "2026-12-19T22:14:37.566036",
+  "expected_checks": 20,
+  "executed_checks": 20,
+  "passed_checks": 20,
+  "failed_checks": 0,
+  "geometry_acceptance_passed": true,
+  "approved_for_algorithm_validation": true,
+  "graph_nodes": 1168,
+  "graph_edges": 4634,
+  "geometry_records": 4400,
+  "network_coordinates": 36530,
+  "checks": [
+    {
+      "id": "G01",
+      "name": "Dataset version",
+      "actual": "1.1.0",
+      "expected": "1.1.0",
+      "passed": true
+    },
+    {
+      "id": "G02",
+      "name": "State expanded graph",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "G03",
+      "name": "Graph node count",
+      "actual": 1168,
+      "expected": 1168,
+      "passed": true
+    },
+    {
+      "id": "G04",
+      "name": "Graph edge count",
+      "actual": 4634,
+      "expected": 4634,
+      "passed": true
+    },
+    {
+      "id": "G05",
+      "name": "Geometry record count",
+      "actual": 4400,
+      "expected": 4400,
+      "passed": true
+    },
+    {
+      "id": "G06",
+      "name": "LineString count",
+      "actual": 3085,
+      "expected": 3085,
+      "passed": true
+    },
+    {
+      "id": "G07",
+      "name": "Point count",
+      "actual": 1315,
+      "expected": 1315,
+      "passed": true
+    },
+    {
+      "id": "G08",
+      "name": "Network coordinate count",
+      "actual": 36530,
+      "expected": 36530,
+      "passed": true
+    },
+    {
+      "id": "G09",
+      "name": "Mapped graph edges",
+      "actual": 4634,
+      "expected": 4634,
+      "passed": true
+    },
+    {
+      "id": "G10",
+      "name": "Unique geometry references",
+      "actual": 4400,
+      "expected": 4400,
+      "passed": true
+    },
+    {
+      "id": "G11",
+      "name": "Shared geometry references",
+      "actual": 234,
+      "expected": 234,
+      "passed": true
+    },
+    {
+      "id": "G12",
+      "name": "Missing geometry references",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "G13",
+      "name": "Unused geometry records",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "G14",
+      "name": "Invalid geometry records",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "G15",
+      "name": "Significant snap connectors",
+      "actual": 444,
+      "expected": 444,
+      "passed": true
+    },
+    {
+      "id": "G16",
+      "name": "Long snap connectors",
+      "actual": 158,
+      "expected": 158,
+      "passed": true
+    },
+    {
+      "id": "G17",
+      "name": "Covered locations",
+      "actual": 55,
+      "expected": 55,
+      "passed": true
+    },
+    {
+      "id": "G18",
+      "name": "Uncovered locations",
+      "actual": 17,
+      "expected": 17,
+      "passed": true
+    },
+    {
+      "id": "G19",
+      "name": "Reference route final acceptance",
+      "passed": true,
+      "actual": {
+        "found": true,
+        "routes": [
+          "03"
+        ],
+        "distance_km": 3.101123194076999,
+        "time_minutes": 16.766897571154992,
+        "fare_general_idr": 5000,
+        "fare_student_idr": 3500,
+        "transfers": 0,
+        "ride_segments": 2,
+        "walking_segments": 2,
+        "connector_segments": 2,
+        "route_coordinates": 126
+      }
+    },
+    {
+      "id": "G20",
+      "name": "Legacy and closure compatibility",
+      "passed": true,
+      "actual": {
+        "legacy_version": "1.0.0",
+        "legacy_nodes": 912,
+        "legacy_edges": 4408,
+        "closure_state_edges": 4,
+        "closure_geometry_segments": 2
+      }
+    }
+  ],
+  "limitations": [
+    "Field validation has not been established.",
+    "Snap connectors remain unverified.",
+    "Traffic scenarios are simulated.",
+    "Flutter map integration is pending.",
+    "Full Python-Dart parity is pending."
+  ]
+}

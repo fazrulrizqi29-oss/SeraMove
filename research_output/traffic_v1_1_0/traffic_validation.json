@@ -1,0 +1,283 @@
+{
+  "stage": "Flutter 13F",
+  "dataset_version": "1.1.0",
+  "cases": 12,
+  "valid_journeys": 12,
+  "ucs_optimal": 6,
+  "greedy_optimal": 5,
+  "traffic_mode": "simulation",
+  "results": [
+    {
+      "scenario_id": "S00",
+      "algorithm": "UCS",
+      "time_minutes": 16.766897571154992,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S00",
+      "algorithm": "Greedy",
+      "time_minutes": 16.766897571154992,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S01",
+      "algorithm": "UCS",
+      "time_minutes": 18.017716329154993,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S01",
+      "algorithm": "Greedy",
+      "time_minutes": 18.017716329154993,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "algorithm": "UCS",
+      "time_minutes": 18.851595501154993,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "algorithm": "Greedy",
+      "time_minutes": 18.851595501154993,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "algorithm": "UCS",
+      "time_minutes": 20.936293431154994,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "algorithm": "Greedy",
+      "time_minutes": 20.936293431154994,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "algorithm": "UCS",
+      "time_minutes": 25.105689291154995,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "algorithm": "Greedy",
+      "time_minutes": 25.105689291154995,
+      "distance_km": 3.101123194076999,
+      "fare_general_idr": 5000,
+      "routes": [
+        "03"
+      ],
+      "transfers": 0,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR000993",
+        "TR000215",
+        "FIRST_TR000616",
+        "TR000617",
+        "TR000220",
+        "TR000998"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "algorithm": "UCS",
+      "time_minutes": 25.450300936860156,
+      "distance_km": 4.028723668457343,
+      "fare_general_idr": 10000,
+      "routes": [
+        "04",
+        "02"
+      ],
+      "transfers": 1,
+      "optimal": true,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000248",
+        "TR002984",
+        "TR000133",
+        "FIRST_TR000577",
+        "TR000578",
+        "TR000579",
+        "TR000580",
+        "TR000581",
+        "TR000144",
+        "TR000918"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "algorithm": "Greedy",
+      "time_minutes": 30.30481582413356,
+      "distance_km": 4.360305564942237,
+      "fare_general_idr": 10000,
+      "routes": [
+        "04",
+        "02"
+      ],
+      "transfers": 1,
+      "optimal": false,
+      "valid_journey": true,
+      "edge_ids": [
+        "TR001023",
+        "TR000241",
+        "FIRST_TR000627",
+        "TR000628",
+        "TR000629",
+        "TR000630",
+        "TR000631",
+        "TR000252",
+        "TR003036",
+        "TR000137",
+        "FIRST_TR000579",
+        "TR000580",
+        "TR000581",
+        "TR000144",
+        "TR000918"
+      ]
+    }
+  ]
+}

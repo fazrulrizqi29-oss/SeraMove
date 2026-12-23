@@ -1,0 +1,9 @@
+[
+{"filename":"dataset_metadata.json","size_bytes":2751,"sha256":"c677ce4e77f599224256661e39352b3753aaee3d11046daa10a3c86a9a14bcf9"},
+{"filename":"locations.json","size_bytes":47163,"sha256":"632f5f89b15fb7fb3afe22b0f556d7900dfb64f64053b5dae43710526912ba98"},
+{"filename":"traffic_scenarios.json","size_bytes":3856,"sha256":"641f64dfd448aee382bc38d65d2ce8e42278dd3fdfb6c2b812f7f4d4ebcd3414"},
+{"filename":"transport_config.json","size_bytes":1527,"sha256":"2db08fa667d19848fc4eef2ca3bface5bb0af232a43aeb9b4f888fdf7d808c41"},
+{"filename":"transport_edge_geometries.json","size_bytes":8401184,"sha256":"f8846674d80a48b1f9d4f549f6e3e1bffa0a47585fa5134cf648e443a008b3df"},
+{"filename":"transport_graph_edges.json","size_bytes":5155037,"sha256":"6b57b6af25d99519e1e4ffe511797ad8b3912c0f389299b469421d80c4045a98"},
+{"filename":"transport_graph_nodes.json","size_bytes":397076,"sha256":"3b0d58c9bddfb02da21eb8da2121f47a34f211737d3562eaea2f93dae42da139"}
+]

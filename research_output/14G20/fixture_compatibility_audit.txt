@@ -1,0 +1,321 @@
+﻿
+====================================
+FIXTURE: dynamic_traffic_time_results_v120.json
+====================================
+ROOT TYPE: System.Object[]
+ROW COUNT: 35640
+FIRST ROW:
+{
+    "origin_id":  "N002",
+    "destination_id":  "N003",
+    "origin":  "Simpang Ciceri",
+    "destination":  "Karangantu",
+    "scenario":  "NORMAL",
+    "algorithm":  "UCS",
+    "objective":  "time",
+    "selected_geometries":  "",
+    "affected_geometries":  "0",
+    "affected_state_edges":  "0",
+    "affected_routes":  "",
+    "affected_route_count":  "0",
+    "normal_routes":  "04 -\u003e 11",
+    "normal_time":  "27.168814",
+    "time_without_rerouting":  "27.168814463233037",
+    "normal_path_blocked":  "False",
+    "rerouted":  "False",
+    "closure_violation":  "False",
+    "time_saved":  "0.0",
+    "runtime_ms":  "23.90793099993971",
+    "found":  "True",
+    "valid_journey":  "True",
+    "distance_km":  "10.79036",
+    "time_minutes":  "27.168814",
+    "fare_general":  "10000.0",
+    "fare_student":  "7000.0",
+    "transfers":  "1.0",
+    "routes":  "04 -\u003e 11",
+    "optimal":  "True",
+    "optimality_gap_percent":  "0.0"
+}
+LAST ROW:
+{
+    "origin_id":  "N076",
+    "destination_id":  "N075",
+    "origin":  "Simpang Kebon Jahe",
+    "destination":  "KP3B Palima",
+    "scenario":  "CLOSURE",
+    "algorithm":  "Greedy",
+    "objective":  "time",
+    "selected_geometries":  "TR000727, TR000660",
+    "affected_geometries":  "13",
+    "affected_state_edges":  "26",
+    "affected_routes":  "04, 05, 06, 09, 10",
+    "affected_route_count":  "5",
+    "normal_routes":  "05 -\u003e 09 -\u003e 10",
+    "normal_time":  "39.781634",
+    "time_without_rerouting":  "",
+    "normal_path_blocked":  "True",
+    "rerouted":  "",
+    "closure_violation":  "False",
+    "time_saved":  "",
+    "runtime_ms":  "0.18918500018116902",
+    "found":  "False",
+    "valid_journey":  "",
+    "distance_km":  "",
+    "time_minutes":  "",
+    "fare_general":  "",
+    "fare_student":  "",
+    "transfers":  "",
+    "routes":  "",
+    "optimal":  "",
+    "optimality_gap_percent":  ""
+}
+
+====================================
+FIXTURE: distance_fare_regression_results_v120.json
+====================================
+ROOT TYPE: System.Object[]
+ROW COUNT: 35640
+FIRST ROW:
+{
+    "origin_id":  "N002",
+    "destination_id":  "N003",
+    "objective":  "distance",
+    "scenario":  "NORMAL",
+    "algorithm":  "UCS",
+    "found":  "True",
+    "valid_journey":  "True",
+    "cost":  "10.790254751561262",
+    "baseline_cost":  "10.790254751561262",
+    "rerouted":  "False",
+    "routes":  "05 -\u003e 04 -\u003e 11",
+    "distance_km":  "10.790255",
+    "time_minutes":  "31.205713",
+    "fare_general":  "15000.0",
+    "fare_student":  "10500.0",
+    "affected_state_edges":  "0",
+    "closure_violation":  "False",
+    "optimal":  "True"
+}
+LAST ROW:
+{
+    "origin_id":  "N076",
+    "destination_id":  "N075",
+    "objective":  "fare",
+    "scenario":  "CLOSURE",
+    "algorithm":  "Greedy",
+    "found":  "False",
+    "valid_journey":  "",
+    "cost":  "",
+    "baseline_cost":  "10000.0",
+    "rerouted":  "",
+    "routes":  "",
+    "distance_km":  "",
+    "time_minutes":  "",
+    "fare_general":  "",
+    "fare_student":  "",
+    "affected_state_edges":  "26",
+    "closure_violation":  "False",
+    "optimal":  ""
+}
+
+====================================
+FIXTURE: traffic_acceptance_checklist_v120.json
+====================================
+ROOT TYPE: System.Object[]
+ROW COUNT: 11
+FIRST ROW:
+{
+    "check":  "All OD pairs tested",
+    "status":  "PASS"
+}
+LAST ROW:
+{
+    "check":  "No validation errors",
+    "status":  "PASS"
+}
+
+====================================
+FIXTURE: traffic_segment_coverage_v120.json
+====================================
+ROOT TYPE: System.Object[]
+ROW COUNT: 234
+FIRST ROW:
+{
+    "geometry_id":  "TR000513",
+    "route_id":  "01",
+    "direction":  "inbound",
+    "selected_count":  "2",
+    "affected_count":  "20"
+}
+LAST ROW:
+{
+    "geometry_id":  "TR000746",
+    "route_id":  "11",
+    "direction":  "outbound",
+    "selected_count":  "3",
+    "affected_count":  "30"
+}
+
+====================================
+EXISTING TEST STRUCTURE
+====================================
+
+FILE: test\python_dart_parity_v110_test.dart
+LINE COUNT: 556
+--- IMPORTS AND TEST GROUPS ---
+1: import 'dart:convert';
+2: import 'dart:io';
+4: import 'package:flutter_test/flutter_test.dart';
+6: import 'package:transit_route_optimizer/transport/algorithms/ucs_engine.dart';
+7: import 'package:transit_route_optimizer/transport/algorithms/greedy_engine.dart';
+8: import 'package:transit_route_optimizer/transport/algorithms/yen_engine.dart';
+9: import 'package:transit_route_optimizer/transport/algorithms/pareto_filter.dart';
+10: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+11: import 'package:transit_route_optimizer/transport/models/route_result.dart';
+12: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+70: .map((match) => '${match.group(1)}:${match.group(2)!.toLowerCase()}')
+94: setUpAll(() async {
+95: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+358: test('Multi OD ${row['test_id']}', () {
+370: test('Traffic ${row['test_id']}', () {
+397: test('Yen ${row['alternative_id']}', () {
+431: test('Pareto ${row['alternative_id']}', () {
+480: tearDownAll(() {
+
+FILE: test\dynamic_traffic_engine_test.dart
+LINE COUNT: 550
+--- IMPORTS AND TEST GROUPS ---
+1: import 'package:flutter_test/flutter_test.dart';
+3: import 'package:transit_route_optimizer/transport/algorithms/greedy_engine.dart';
+4: import 'package:transit_route_optimizer/transport/algorithms/traffic_engine.dart';
+5: import 'package:transit_route_optimizer/transport/algorithms/ucs_engine.dart';
+6: import 'package:transit_route_optimizer/transport/algorithms/yen_engine.dart';
+7: import 'package:transit_route_optimizer/transport/models/dynamic_traffic_plan.dart';
+8: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+9: import 'package:transit_route_optimizer/transport/repositories/dynamic_traffic_repository.dart';
+10: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+19: setUpAll(() async {
+20: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+27: group('DynamicTrafficEngine adjustEdge and outgoingEdges', () {
+28: test('normal plan does not modify any edge', () {
+47: test('normal dynamic plan ignores static traffic scenario', () {
+79: test('dynamic plan takes priority over static scenario', () {
+100: test('partial congestion uses proportional weighting formula', () {
+136: test('heavy traffic doubles time for edges with affectedRatio = 1', () {
+157: test('distance, fare, and state-expanded metadata are preserved', () {
+190: test('walking edges remain unaffected by dynamic traffic and closure', () {
+210: test('closure removes all affected state edges from outgoingEdges', () {
+233: test('static scenario compatibility is preserved for v1.1.0', () async {
+234: final v110 = await GraphRepository.load(
+249: group('UCS, Greedy, and Yen dynamic traffic integration', () {
+250: test('reference OD normal time matches 16.766898 and seeds', () {
+278: test('Reference closure is unreachable according to Python', () {
+316: test('Reachable closure matches Python and avoids closed edges', () {
+361: test('Yen rank 1 matches UCS optimal cost under heavy congestion', () {
+399: test('Greedy preserves heuristic behavior and returns valid cost', () {
+430: test('base graph weights remain unchanged after repeated searches', () {
+479: test('closure of every ride edge for an OD yields unavailable route', () {
+
+FILE: test\dynamic_route_search_service_test.dart
+LINE COUNT: 408
+--- IMPORTS AND TEST GROUPS ---
+1: import 'package:flutter_test/flutter_test.dart';
+3: import 'package:transit_route_optimizer/transport/controllers/route_search_controller.dart';
+4: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+5: import 'package:transit_route_optimizer/transport/models/rerouting_evaluation.dart';
+6: import 'package:transit_route_optimizer/transport/models/route_result.dart';
+7: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+8: import 'package:transit_route_optimizer/transport/services/dynamic_route_search_service.dart';
+14: late DynamicRouteSearchService service;
+16: setUpAll(() async {
+17: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+18: service = await DynamicRouteSearchService.load(graph);
+21: group('DynamicRouteSearchService and ReroutingEvaluation', () {
+22: test('normal scenario produces no false rerouting', () {
+62: test('algorithm mode does not alter selected congestion segments', () {
+108: test('different OD pairs select different congestion corridors', () {
+144: test('Greedy uses its own normal baseline instead of UCS baseline', () {
+186: test('Unreachable reference closure retains correct evaluation', () {
+218: test('Reachable closure has valid alternative and undefined savings', () {
+255: test('ReroutingEvaluation handles unavailable closure route correctly', () {
+304: group('RouteSearchController v1.2.0 and legacy compatibility', () {
+305: test(
+342: test('controller clears stale traffic plan on input changes', () async {
+376: test(
+
+FILE: test\python_dart_parity_test.dart
+LINE COUNT: 322
+--- IMPORTS AND TEST GROUPS ---
+1: import 'dart:convert';
+2: import 'dart:io';
+4: import 'package:flutter/foundation.dart';
+5: import 'package:flutter_test/flutter_test.dart';
+7: import 'package:transit_route_optimizer/transport/algorithms/ucs_engine.dart';
+8: import 'package:transit_route_optimizer/transport/algorithms/greedy_engine.dart';
+9: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+10: import 'package:transit_route_optimizer/transport/models/route_result.dart';
+11: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+31: setUpAll(() async {
+32: repository = await GraphRepository.load();
+37: test('01 - Reference dataset integrity', () {
+67: test('$pairId - $algorithm - ${objective.name}', () {
+211: tearDownAll(() {
+
+====================================
+V1.2.0 ASSET MANIFEST
+====================================
+[
+  {
+    "filename": "dataset_metadata.json",
+    "size_bytes": 2687,
+    "sha256": "bdeba2d75f8f296c9b75788e8ab416b11c9ef4f7f2edaaa86856b407aab875cc"
+  },
+  {
+    "filename": "dynamic_traffic_config.json",
+    "size_bytes": 1743,
+    "sha256": "3b9ff7c707eff56265d6a9435dfa83a5c307008822cbb8498416355f69c95c1c"
+  },
+  {
+    "filename": "locations.json",
+    "size_bytes": 49303,
+    "sha256": "31a4e287ac1de970f93c29392f382341ad46bae39cf5bfe7d682b9e771152525"
+  },
+  {
+    "filename": "traffic_corridor_index.json",
+    "size_bytes": 2352176,
+    "sha256": "980d0432760149a20ba4d160aa523e629ac8983eb9425cfa0ece1933c45e8024"
+  },
+  {
+    "filename": "traffic_od_index.json",
+    "size_bytes": 2654378,
+    "sha256": "6fdaabfc44ea48173f0afc9f92f5e32a7cebd8e13775a6d1cbe7aeca878cfcf7"
+  },
+  {
+    "filename": "traffic_scenarios.json",
+    "size_bytes": 3856,
+    "sha256": "641f64dfd448aee382bc38d65d2ce8e42278dd3fdfb6c2b812f7f4d4ebcd3414"
+  },
+  {
+    "filename": "transport_config.json",
+    "size_bytes": 1957,
+    "sha256": "9051c0a86727ddc80d2c197af11580f87132ee9aca200cee7ecd3b6595c86431"
+  },
+  {
+    "filename": "transport_edge_geometries.json",
+    "size_bytes": 8401184,
+    "sha256": "f8846674d80a48b1f9d4f549f6e3e1bffa0a47585fa5134cf648e443a008b3df"
+  },
+  {
+    "filename": "transport_graph_edges.json",
+    "size_bytes": 5155037,
+    "sha256": "6b57b6af25d99519e1e4ffe511797ad8b3912c0f389299b469421d80c4045a98"
+  },
+  {
+    "filename": "transport_graph_nodes.json",
+    "size_bytes": 397020,
+    "sha256": "9c4515c3153a3d8a9683b2228da507402d118c3f0f2a8e5a8fa0c9882c4e9a2d"
+  }
+]
+
+14G.20 AUDIT COMPLETE

@@ -1,0 +1,19 @@
+{
+    "stage":  "Flutter 13D",
+    "dataset_version":  "1.1.0",
+    "completed_at":  "2026-12-19T03:41:19.8213280+07:00",
+    "asset_checksums_passed":  true,
+    "geometry_acceptance_passed":  true,
+    "flutter_analyze_passed":  true,
+    "full_regression_passed":  true,
+    "acceptance_checks":  20,
+    "passed_checks":  20,
+    "graph_nodes":  1168,
+    "graph_edges":  4634,
+    "geometry_records":  4400,
+    "network_coordinates":  36530,
+    "approved_for_next_stage":  true,
+    "next_stage":  "Flutter 13E",
+    "production_dataset_switched":  false,
+    "field_verified":  false
+}

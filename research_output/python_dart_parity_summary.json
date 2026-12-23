@@ -1,0 +1,81 @@
+{
+  "expected_tests": 120,
+  "completed_tests": 120,
+  "cost_matches": 120,
+  "cost_differences": 0,
+  "status": "FULL_COST_PARITY",
+  "summary": [
+    {
+      "algorithm": "UCS",
+      "objective": "distance",
+      "total_tests": 20,
+      "cost_matches": 20,
+      "route_matches": 20,
+      "python_optimal": 20,
+      "dart_optimal": 20,
+      "dart_optimal_percent": 100.0,
+      "average_expanded_nodes": 410.0,
+      "average_runtime_ms": 1.1692500000000001
+    },
+    {
+      "algorithm": "UCS",
+      "objective": "time",
+      "total_tests": 20,
+      "cost_matches": 20,
+      "route_matches": 20,
+      "python_optimal": 20,
+      "dart_optimal": 20,
+      "dart_optimal_percent": 100.0,
+      "average_expanded_nodes": 353.8,
+      "average_runtime_ms": 0.9888999999999999
+    },
+    {
+      "algorithm": "UCS",
+      "objective": "fare",
+      "total_tests": 20,
+      "cost_matches": 20,
+      "route_matches": 20,
+      "python_optimal": 20,
+      "dart_optimal": 20,
+      "dart_optimal_percent": 100.0,
+      "average_expanded_nodes": 347.55,
+      "average_runtime_ms": 0.8938499999999999
+    },
+    {
+      "algorithm": "Greedy",
+      "objective": "distance",
+      "total_tests": 20,
+      "cost_matches": 20,
+      "route_matches": 20,
+      "python_optimal": 4,
+      "dart_optimal": 4,
+      "dart_optimal_percent": 20.0,
+      "average_expanded_nodes": 40.15,
+      "average_runtime_ms": 0.08260000000000002
+    },
+    {
+      "algorithm": "Greedy",
+      "objective": "time",
+      "total_tests": 20,
+      "cost_matches": 20,
+      "route_matches": 20,
+      "python_optimal": 4,
+      "dart_optimal": 4,
+      "dart_optimal_percent": 20.0,
+      "average_expanded_nodes": 40.15,
+      "average_runtime_ms": 0.09605
+    },
+    {
+      "algorithm": "Greedy",
+      "objective": "fare",
+      "total_tests": 20,
+      "cost_matches": 20,
+      "route_matches": 20,
+      "python_optimal": 20,
+      "dart_optimal": 20,
+      "dart_optimal_percent": 100.0,
+      "average_expanded_nodes": 142.2,
+      "average_runtime_ms": 0.49034999999999995
+    }
+  ]
+}

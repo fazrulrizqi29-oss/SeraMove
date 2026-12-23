@@ -1,0 +1,1640 @@
+﻿[
+    {
+        "geometry_id":  "TR000513",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000514",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "65",
+        "affected_count":  "1765"
+    },
+    {
+        "geometry_id":  "TR000515",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "13",
+        "affected_count":  "890"
+    },
+    {
+        "geometry_id":  "TR000516",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "8",
+        "affected_count":  "40"
+    },
+    {
+        "geometry_id":  "TR000517",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "12",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000518",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "5",
+        "affected_count":  "215"
+    },
+    {
+        "geometry_id":  "TR000519",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000520",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "78",
+        "affected_count":  "1335"
+    },
+    {
+        "geometry_id":  "TR000521",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000522",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "7",
+        "affected_count":  "70"
+    },
+    {
+        "geometry_id":  "TR000523",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "37",
+        "affected_count":  "730"
+    },
+    {
+        "geometry_id":  "TR000524",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "15",
+        "affected_count":  "85"
+    },
+    {
+        "geometry_id":  "TR000525",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "9",
+        "affected_count":  "45"
+    },
+    {
+        "geometry_id":  "TR000526",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "108",
+        "affected_count":  "3445"
+    },
+    {
+        "geometry_id":  "TR000527",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "40"
+    },
+    {
+        "geometry_id":  "TR000528",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "10"
+    },
+    {
+        "geometry_id":  "TR000529",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "140"
+    },
+    {
+        "geometry_id":  "TR000530",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "250"
+    },
+    {
+        "geometry_id":  "TR000531",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "7",
+        "affected_count":  "545"
+    },
+    {
+        "geometry_id":  "TR000532",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "10"
+    },
+    {
+        "geometry_id":  "TR000533",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "11",
+        "affected_count":  "925"
+    },
+    {
+        "geometry_id":  "TR000534",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "1",
+        "affected_count":  "5"
+    },
+    {
+        "geometry_id":  "TR000535",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "245"
+    },
+    {
+        "geometry_id":  "TR000536",
+        "route_id":  "01",
+        "direction":  "inbound",
+        "selected_count":  "21",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000537",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "16",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000538",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "45"
+    },
+    {
+        "geometry_id":  "TR000539",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000540",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "7",
+        "affected_count":  "900"
+    },
+    {
+        "geometry_id":  "TR000541",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "35"
+    },
+    {
+        "geometry_id":  "TR000542",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "9",
+        "affected_count":  "330"
+    },
+    {
+        "geometry_id":  "TR000543",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "140"
+    },
+    {
+        "geometry_id":  "TR000544",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "250"
+    },
+    {
+        "geometry_id":  "TR000545",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "13",
+        "affected_count":  "260"
+    },
+    {
+        "geometry_id":  "TR000546",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "1",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000547",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "68",
+        "affected_count":  "1010"
+    },
+    {
+        "geometry_id":  "TR000548",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000549",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "4",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000550",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000551",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "18",
+        "affected_count":  "205"
+    },
+    {
+        "geometry_id":  "TR000552",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000553",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "9",
+        "affected_count":  "75"
+    },
+    {
+        "geometry_id":  "TR000554",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "955"
+    },
+    {
+        "geometry_id":  "TR000555",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000556",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000557",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000558",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000559",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000560",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "11",
+        "affected_count":  "1065"
+    },
+    {
+        "geometry_id":  "TR000561",
+        "route_id":  "01",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000562",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000563",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "40",
+        "affected_count":  "1765"
+    },
+    {
+        "geometry_id":  "TR000564",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "21",
+        "affected_count":  "890"
+    },
+    {
+        "geometry_id":  "TR000565",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000566",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "14",
+        "affected_count":  "70"
+    },
+    {
+        "geometry_id":  "TR000567",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "28",
+        "affected_count":  "215"
+    },
+    {
+        "geometry_id":  "TR000568",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "7",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000569",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "99",
+        "affected_count":  "1335"
+    },
+    {
+        "geometry_id":  "TR000570",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000571",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "7",
+        "affected_count":  "70"
+    },
+    {
+        "geometry_id":  "TR000572",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "34",
+        "affected_count":  "730"
+    },
+    {
+        "geometry_id":  "TR000573",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "85"
+    },
+    {
+        "geometry_id":  "TR000574",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "45"
+    },
+    {
+        "geometry_id":  "TR000575",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "245",
+        "affected_count":  "3445"
+    },
+    {
+        "geometry_id":  "TR000576",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "1",
+        "affected_count":  "40"
+    },
+    {
+        "geometry_id":  "TR000577",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "1",
+        "affected_count":  "5"
+    },
+    {
+        "geometry_id":  "TR000578",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "9",
+        "affected_count":  "80"
+    },
+    {
+        "geometry_id":  "TR000579",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "16",
+        "affected_count":  "300"
+    },
+    {
+        "geometry_id":  "TR000580",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "10"
+    },
+    {
+        "geometry_id":  "TR000581",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "108",
+        "affected_count":  "925"
+    },
+    {
+        "geometry_id":  "TR000582",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000583",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "5",
+        "affected_count":  "245"
+    },
+    {
+        "geometry_id":  "TR000584",
+        "route_id":  "02",
+        "direction":  "inbound",
+        "selected_count":  "138",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000585",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "149",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000586",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "4",
+        "affected_count":  "45"
+    },
+    {
+        "geometry_id":  "TR000587",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "1",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000588",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "59",
+        "affected_count":  "900"
+    },
+    {
+        "geometry_id":  "TR000589",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "7",
+        "affected_count":  "35"
+    },
+    {
+        "geometry_id":  "TR000590",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "28",
+        "affected_count":  "300"
+    },
+    {
+        "geometry_id":  "TR000591",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "9",
+        "affected_count":  "90"
+    },
+    {
+        "geometry_id":  "TR000592",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "1",
+        "affected_count":  "5"
+    },
+    {
+        "geometry_id":  "TR000593",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "40"
+    },
+    {
+        "geometry_id":  "TR000594",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "336",
+        "affected_count":  "3445"
+    },
+    {
+        "geometry_id":  "TR000595",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "9",
+        "affected_count":  "45"
+    },
+    {
+        "geometry_id":  "TR000596",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000597",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "19",
+        "affected_count":  "95"
+    },
+    {
+        "geometry_id":  "TR000598",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "76",
+        "affected_count":  "730"
+    },
+    {
+        "geometry_id":  "TR000599",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "5",
+        "affected_count":  "25"
+    },
+    {
+        "geometry_id":  "TR000600",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000601",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "255",
+        "affected_count":  "1275"
+    },
+    {
+        "geometry_id":  "TR000602",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "42",
+        "affected_count":  "660"
+    },
+    {
+        "geometry_id":  "TR000603",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "19",
+        "affected_count":  "95"
+    },
+    {
+        "geometry_id":  "TR000604",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "7",
+        "affected_count":  "35"
+    },
+    {
+        "geometry_id":  "TR000605",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "18",
+        "affected_count":  "90"
+    },
+    {
+        "geometry_id":  "TR000606",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "6",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000607",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000608",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "8",
+        "affected_count":  "40"
+    },
+    {
+        "geometry_id":  "TR000609",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "13",
+        "affected_count":  "65"
+    },
+    {
+        "geometry_id":  "TR000610",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "25",
+        "affected_count":  "125"
+    },
+    {
+        "geometry_id":  "TR000611",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "82",
+        "affected_count":  "1065"
+    },
+    {
+        "geometry_id":  "TR000612",
+        "route_id":  "02",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000613",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000614",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "1065"
+    },
+    {
+        "geometry_id":  "TR000615",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "16",
+        "affected_count":  "2470"
+    },
+    {
+        "geometry_id":  "TR000616",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "41",
+        "affected_count":  "2465"
+    },
+    {
+        "geometry_id":  "TR000617",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "55"
+    },
+    {
+        "geometry_id":  "TR000618",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "65"
+    },
+    {
+        "geometry_id":  "TR000619",
+        "route_id":  "03",
+        "direction":  "inbound",
+        "selected_count":  "31",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000620",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "25",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000621",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "5",
+        "affected_count":  "645"
+    },
+    {
+        "geometry_id":  "TR000622",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "10"
+    },
+    {
+        "geometry_id":  "TR000623",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "34",
+        "affected_count":  "2165"
+    },
+    {
+        "geometry_id":  "TR000624",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "2855"
+    },
+    {
+        "geometry_id":  "TR000625",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "4",
+        "affected_count":  "1065"
+    },
+    {
+        "geometry_id":  "TR000626",
+        "route_id":  "03",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000627",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "33",
+        "affected_count":  "2590"
+    },
+    {
+        "geometry_id":  "TR000628",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "54",
+        "affected_count":  "1010"
+    },
+    {
+        "geometry_id":  "TR000629",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000630",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000631",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "4",
+        "affected_count":  "140"
+    },
+    {
+        "geometry_id":  "TR000632",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "11",
+        "affected_count":  "250"
+    },
+    {
+        "geometry_id":  "TR000633",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "42",
+        "affected_count":  "2980"
+    },
+    {
+        "geometry_id":  "TR000634",
+        "route_id":  "04",
+        "direction":  "inbound",
+        "selected_count":  "40",
+        "affected_count":  "5080"
+    },
+    {
+        "geometry_id":  "TR000635",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000636",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "51",
+        "affected_count":  "3965"
+    },
+    {
+        "geometry_id":  "TR000637",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "386",
+        "affected_count":  "2980"
+    },
+    {
+        "geometry_id":  "TR000638",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "12",
+        "affected_count":  "250"
+    },
+    {
+        "geometry_id":  "TR000639",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "4",
+        "affected_count":  "140"
+    },
+    {
+        "geometry_id":  "TR000640",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "10"
+    },
+    {
+        "geometry_id":  "TR000641",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000642",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "36",
+        "affected_count":  "1010"
+    },
+    {
+        "geometry_id":  "TR000643",
+        "route_id":  "04",
+        "direction":  "outbound",
+        "selected_count":  "154",
+        "affected_count":  "1990"
+    },
+    {
+        "geometry_id":  "TR000644",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "92",
+        "affected_count":  "2870"
+    },
+    {
+        "geometry_id":  "TR000645",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "1",
+        "affected_count":  "5"
+    },
+    {
+        "geometry_id":  "TR000646",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "75"
+    },
+    {
+        "geometry_id":  "TR000647",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "58",
+        "affected_count":  "335"
+    },
+    {
+        "geometry_id":  "TR000648",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "135",
+        "affected_count":  "1315"
+    },
+    {
+        "geometry_id":  "TR000649",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "10"
+    },
+    {
+        "geometry_id":  "TR000650",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "5",
+        "affected_count":  "25"
+    },
+    {
+        "geometry_id":  "TR000651",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "10",
+        "affected_count":  "215"
+    },
+    {
+        "geometry_id":  "TR000652",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "1",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000653",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "90",
+        "affected_count":  "1545"
+    },
+    {
+        "geometry_id":  "TR000654",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "34",
+        "affected_count":  "170"
+    },
+    {
+        "geometry_id":  "TR000655",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "5",
+        "affected_count":  "25"
+    },
+    {
+        "geometry_id":  "TR000656",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000657",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "75",
+        "affected_count":  "375"
+    },
+    {
+        "geometry_id":  "TR000658",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "98",
+        "affected_count":  "490"
+    },
+    {
+        "geometry_id":  "TR000659",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000660",
+        "route_id":  "05",
+        "direction":  "inbound",
+        "selected_count":  "362",
+        "affected_count":  "2980"
+    },
+    {
+        "geometry_id":  "TR000661",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "8",
+        "affected_count":  "2980"
+    },
+    {
+        "geometry_id":  "TR000662",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "1",
+        "affected_count":  "250"
+    },
+    {
+        "geometry_id":  "TR000663",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "140"
+    },
+    {
+        "geometry_id":  "TR000664",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000665",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000666",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "47",
+        "affected_count":  "1010"
+    },
+    {
+        "geometry_id":  "TR000667",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000668",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000669",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000670",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "23",
+        "affected_count":  "205"
+    },
+    {
+        "geometry_id":  "TR000671",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000672",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "1",
+        "affected_count":  "75"
+    },
+    {
+        "geometry_id":  "TR000673",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "6",
+        "affected_count":  "335"
+    },
+    {
+        "geometry_id":  "TR000674",
+        "route_id":  "05",
+        "direction":  "outbound",
+        "selected_count":  "8",
+        "affected_count":  "2470"
+    },
+    {
+        "geometry_id":  "TR000675",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "2870"
+    },
+    {
+        "geometry_id":  "TR000676",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000677",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "75"
+    },
+    {
+        "geometry_id":  "TR000678",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "335"
+    },
+    {
+        "geometry_id":  "TR000679",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "7",
+        "affected_count":  "1315"
+    },
+    {
+        "geometry_id":  "TR000680",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000681",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000682",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "215"
+    },
+    {
+        "geometry_id":  "TR000683",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000684",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "1545"
+    },
+    {
+        "geometry_id":  "TR000685",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "170"
+    },
+    {
+        "geometry_id":  "TR000686",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "25"
+    },
+    {
+        "geometry_id":  "TR000687",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000688",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "375"
+    },
+    {
+        "geometry_id":  "TR000689",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "490"
+    },
+    {
+        "geometry_id":  "TR000690",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000691",
+        "route_id":  "06",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "2980"
+    },
+    {
+        "geometry_id":  "TR000692",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "28",
+        "affected_count":  "2980"
+    },
+    {
+        "geometry_id":  "TR000693",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "250"
+    },
+    {
+        "geometry_id":  "TR000694",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "140"
+    },
+    {
+        "geometry_id":  "TR000695",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000696",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000697",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "1010"
+    },
+    {
+        "geometry_id":  "TR000698",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000699",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000700",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000701",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "205"
+    },
+    {
+        "geometry_id":  "TR000702",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "0"
+    },
+    {
+        "geometry_id":  "TR000703",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "75"
+    },
+    {
+        "geometry_id":  "TR000704",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "335"
+    },
+    {
+        "geometry_id":  "TR000705",
+        "route_id":  "06",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "2470"
+    },
+    {
+        "geometry_id":  "TR000706",
+        "route_id":  "07",
+        "direction":  "inbound",
+        "selected_count":  "15",
+        "affected_count":  "2855"
+    },
+    {
+        "geometry_id":  "TR000707",
+        "route_id":  "07",
+        "direction":  "inbound",
+        "selected_count":  "10",
+        "affected_count":  "1465"
+    },
+    {
+        "geometry_id":  "TR000708",
+        "route_id":  "07",
+        "direction":  "inbound",
+        "selected_count":  "28",
+        "affected_count":  "1065"
+    },
+    {
+        "geometry_id":  "TR000709",
+        "route_id":  "07",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000710",
+        "route_id":  "07",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000711",
+        "route_id":  "07",
+        "direction":  "outbound",
+        "selected_count":  "20",
+        "affected_count":  "1065"
+    },
+    {
+        "geometry_id":  "TR000712",
+        "route_id":  "07",
+        "direction":  "outbound",
+        "selected_count":  "4",
+        "affected_count":  "1465"
+    },
+    {
+        "geometry_id":  "TR000713",
+        "route_id":  "07",
+        "direction":  "outbound",
+        "selected_count":  "20",
+        "affected_count":  "2470"
+    },
+    {
+        "geometry_id":  "TR000714",
+        "route_id":  "08",
+        "direction":  "inbound",
+        "selected_count":  "1",
+        "affected_count":  "335"
+    },
+    {
+        "geometry_id":  "TR000715",
+        "route_id":  "08",
+        "direction":  "inbound",
+        "selected_count":  "25",
+        "affected_count":  "2470"
+    },
+    {
+        "geometry_id":  "TR000716",
+        "route_id":  "08",
+        "direction":  "inbound",
+        "selected_count":  "54",
+        "affected_count":  "2425"
+    },
+    {
+        "geometry_id":  "TR000717",
+        "route_id":  "08",
+        "direction":  "outbound",
+        "selected_count":  "54",
+        "affected_count":  "2215"
+    },
+    {
+        "geometry_id":  "TR000718",
+        "route_id":  "08",
+        "direction":  "outbound",
+        "selected_count":  "34",
+        "affected_count":  "2855"
+    },
+    {
+        "geometry_id":  "TR000719",
+        "route_id":  "08",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "475"
+    },
+    {
+        "geometry_id":  "TR000720",
+        "route_id":  "08",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "15"
+    },
+    {
+        "geometry_id":  "TR000721",
+        "route_id":  "08",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "75"
+    },
+    {
+        "geometry_id":  "TR000722",
+        "route_id":  "09",
+        "direction":  "inbound",
+        "selected_count":  "10",
+        "affected_count":  "3965"
+    },
+    {
+        "geometry_id":  "TR000723",
+        "route_id":  "09",
+        "direction":  "inbound",
+        "selected_count":  "0",
+        "affected_count":  "2610"
+    },
+    {
+        "geometry_id":  "TR000724",
+        "route_id":  "09",
+        "direction":  "outbound",
+        "selected_count":  "0",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000725",
+        "route_id":  "09",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "1495"
+    },
+    {
+        "geometry_id":  "TR000726",
+        "route_id":  "09",
+        "direction":  "outbound",
+        "selected_count":  "1",
+        "affected_count":  "3965"
+    },
+    {
+        "geometry_id":  "TR000727",
+        "route_id":  "10",
+        "direction":  "inbound",
+        "selected_count":  "60",
+        "affected_count":  "3015"
+    },
+    {
+        "geometry_id":  "TR000728",
+        "route_id":  "10",
+        "direction":  "inbound",
+        "selected_count":  "6",
+        "affected_count":  "260"
+    },
+    {
+        "geometry_id":  "TR000729",
+        "route_id":  "10",
+        "direction":  "inbound",
+        "selected_count":  "2",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000730",
+        "route_id":  "10",
+        "direction":  "inbound",
+        "selected_count":  "7",
+        "affected_count":  "70"
+    },
+    {
+        "geometry_id":  "TR000731",
+        "route_id":  "10",
+        "direction":  "inbound",
+        "selected_count":  "111",
+        "affected_count":  "2610"
+    },
+    {
+        "geometry_id":  "TR000732",
+        "route_id":  "10",
+        "direction":  "outbound",
+        "selected_count":  "35",
+        "affected_count":  "2205"
+    },
+    {
+        "geometry_id":  "TR000733",
+        "route_id":  "10",
+        "direction":  "outbound",
+        "selected_count":  "86",
+        "affected_count":  "1495"
+    },
+    {
+        "geometry_id":  "TR000734",
+        "route_id":  "10",
+        "direction":  "outbound",
+        "selected_count":  "7",
+        "affected_count":  "70"
+    },
+    {
+        "geometry_id":  "TR000735",
+        "route_id":  "10",
+        "direction":  "outbound",
+        "selected_count":  "2",
+        "affected_count":  "20"
+    },
+    {
+        "geometry_id":  "TR000736",
+        "route_id":  "10",
+        "direction":  "outbound",
+        "selected_count":  "8",
+        "affected_count":  "340"
+    },
+    {
+        "geometry_id":  "TR000737",
+        "route_id":  "10",
+        "direction":  "outbound",
+        "selected_count":  "46",
+        "affected_count":  "3005"
+    },
+    {
+        "geometry_id":  "TR000738",
+        "route_id":  "11",
+        "direction":  "inbound",
+        "selected_count":  "3",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000739",
+        "route_id":  "11",
+        "direction":  "inbound",
+        "selected_count":  "3",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000740",
+        "route_id":  "11",
+        "direction":  "inbound",
+        "selected_count":  "6",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000741",
+        "route_id":  "11",
+        "direction":  "inbound",
+        "selected_count":  "204",
+        "affected_count":  "2040"
+    },
+    {
+        "geometry_id":  "TR000742",
+        "route_id":  "11",
+        "direction":  "inbound",
+        "selected_count":  "72",
+        "affected_count":  "2470"
+    },
+    {
+        "geometry_id":  "TR000743",
+        "route_id":  "11",
+        "direction":  "outbound",
+        "selected_count":  "204",
+        "affected_count":  "2935"
+    },
+    {
+        "geometry_id":  "TR000744",
+        "route_id":  "11",
+        "direction":  "outbound",
+        "selected_count":  "6",
+        "affected_count":  "60"
+    },
+    {
+        "geometry_id":  "TR000745",
+        "route_id":  "11",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "30"
+    },
+    {
+        "geometry_id":  "TR000746",
+        "route_id":  "11",
+        "direction":  "outbound",
+        "selected_count":  "3",
+        "affected_count":  "30"
+    }
+]

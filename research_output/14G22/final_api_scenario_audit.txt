@@ -1,0 +1,1134 @@
+﻿
+========================================
+FILE: assets\data_v1_2_0\dynamic_traffic_config.json
+========================================
+   1: {
+   2:   "dataset_version": "1.2.0",
+   3:   "traffic_mode": "dynamic_simulation",
+   4:   "source": "synthetic_simulation",
+   5:   "real_time": false,
+   6:   "enabled": true,
+   7:   "selection_mode": "od_objective_reference_index",
+   8:   "reference_algorithm": "UCS",
+   9:   "selection_policy": "longest_normal_ride_time",
+  10:   "maximum_selected_segments": 2,
+  11:   "corridor_index_asset": "traffic_corridor_index.json",
+  12:   "od_index_asset": "traffic_od_index.json",
+  13:   "affected_edge_type": "ride",
+  14:   "affected_ratio_range": [
+  15:     0.0,
+  16:     1.0
+  17:   ],
+  18:   "time_weight_formula": "normal_time * (1 + ratio * (factor - 1))",
+  19:   "distance_weight_changed": false,
+  20:   "fare_weight_changed": false,
+  21:   "closure_policy": "remove_entire_affected_state_edge",
+  22:   "normal_scenario_has_affected_edges": false,
+  23:   "rerouting_reference": "each_algorithm_normal_path",
+  24:   "manual_single_segment_supported": true,
+  25:   "arbitrary_manual_pair_supported": false,
+  26:   "scenarios": [
+  27:     {
+  28:       "id": "S00",
+  29:       "name": "Normal",
+  30:       "scenario_key": "NORMAL",
+  31:       "factor": 1.0,
+  32:       "closed": false
+  33:     },
+  34:     {
+  35:       "id": "S01",
+  36:       "name": "Kemacetan Ringan",
+  37:       "scenario_key": "LIGHT",
+  38:       "factor": 1.3,
+  39:       "closed": false
+  40:     },
+  41:     {
+  42:       "id": "S02",
+  43:       "name": "Kemacetan Sedang",
+  44:       "scenario_key": "MEDIUM",
+  45:       "factor": 1.5,
+  46:       "closed": false
+  47:     },
+  48:     {
+  49:       "id": "S03",
+  50:       "name": "Kemacetan Berat",
+  51:       "scenario_key": "HEAVY",
+  52:       "factor": 2.0,
+  53:       "closed": false
+  54:     },
+  55:     {
+  56:       "id": "S04",
+  57:       "name": "Kemacetan Sangat Berat",
+  58:       "scenario_key": "SEVERE",
+  59:       "factor": 3.0,
+  60:       "closed": false
+  61:     },
+  62:     {
+  63:       "id": "S05",
+  64:       "name": "Penutupan Jalan",
+  65:       "scenario_key": "CLOSURE",
+  66:       "factor": 1.0,
+  67:       "closed": true
+  68:     }
+  69:   ]
+  70: }
+
+========================================
+FILE: lib\transport\services\dynamic_route_search_service.dart
+========================================
+   1: import '../algorithms/greedy_engine.dart';
+   2: import '../algorithms/traffic_engine.dart';
+   3: import '../algorithms/ucs_engine.dart';
+   4: import '../algorithms/yen_engine.dart';
+   5: import '../models/dynamic_traffic_plan.dart';
+   6: import '../models/graph_edge.dart';
+   7: import '../models/rerouting_evaluation.dart';
+   8: import '../models/route_result.dart';
+   9: import '../repositories/dynamic_traffic_repository.dart';
+  10: import '../repositories/graph_repository.dart';
+  11: 
+  12: class DynamicSearchOutcome {
+  13:   final DynamicTrafficPlan plan;
+  14:   final ReroutingEvaluation? ucs;
+  15:   final ReroutingEvaluation? greedy;
+  16:   final List<RouteResult> alternatives;
+  17: 
+  18:   DynamicSearchOutcome({
+  19:     required this.plan,
+  20:     required this.ucs,
+  21:     required this.greedy,
+  22:     required List<RouteResult> alternatives,
+  23:   }) : alternatives = List.unmodifiable(alternatives);
+  24: }
+  25: 
+  26: class DynamicRouteSearchService {
+  27:   final GraphRepository graphRepository;
+  28:   final DynamicTrafficRepository trafficRepository;
+  29: 
+  30:   const DynamicRouteSearchService({
+  31:     required this.graphRepository,
+  32:     required this.trafficRepository,
+  33:   });
+  34: 
+  35:   static Future<DynamicRouteSearchService> load(GraphRepository graph) async {
+  36:     final trafficRepository = await DynamicTrafficRepository.load(
+  37:       graphRepository: graph,
+  38:     );
+  39: 
+  40:     return DynamicRouteSearchService(
+  41:       graphRepository: graph,
+  42:       trafficRepository: trafficRepository,
+  43:     );
+  44:   }
+  45: 
+  46:   ({double? timeWithoutRerouting, bool blocked}) _evaluateNormalPath(
+  47:     RouteResult normalResult,
+  48:     DynamicTrafficPlan plan,
+  49:   ) {
+  50:     if (!normalResult.found) {
+  51:       return (timeWithoutRerouting: null, blocked: false);
+  52:     }
+  53: 
+  54:     final traffic = TrafficEngine(graphRepository);
+  55:     var totalTime = 0.0;
+  56: 
+  57:     for (final edge in normalResult.edges) {
+  58:       final adjusted = traffic.adjustEdge(edge, trafficPlan: plan);
+  59: 
+  60:       if (adjusted == null) {
+  61:         return (timeWithoutRerouting: null, blocked: true);
+  62:       }
+  63: 
+  64:       totalTime += adjusted.costTime;
+  65:     }
+  66: 
+  67:     return (timeWithoutRerouting: totalTime, blocked: false);
+  68:   }
+  69: 
+  70:   ReroutingEvaluation _buildEvaluation({
+  71:     required RouteResult normalResult,
+  72:     required RouteResult actualResult,
+  73:     required DynamicTrafficPlan plan,
+  74:   }) {
+  75:     final evaluation = _evaluateNormalPath(normalResult, plan);
+  76: 
+  77:     return ReroutingEvaluation(
+  78:       normalResult: normalResult,
+  79:       actualResult: actualResult,
+  80:       timeWithoutRerouting: evaluation.timeWithoutRerouting,
+  81:       normalPathBlocked: evaluation.blocked,
+  82:     );
+  83:   }
+  84: 
+  85:   DynamicSearchOutcome search({
+  86:     required String originId,
+  87:     required String destinationId,
+  88:     OptimizationObjective objective = OptimizationObjective.time,
+  89:     String scenarioId = 'S00',
+  90:     bool runUcs = true,
+  91:     bool runGreedy = true,
+  92:     bool includeAlternatives = true,
+  93:   }) {
+  94:     final plan = trafficRepository.createPlan(
+  95:       originId: originId,
+  96:       destinationId: destinationId,
+  97:       objective: objective,
+  98:       scenarioId: scenarioId,
+  99:     );
+ 100: 
+ 101:     final normalPlan = trafficRepository.createPlan(
+ 102:       originId: originId,
+ 103:       destinationId: destinationId,
+ 104:       objective: objective,
+ 105:       scenarioId: 'S00',
+ 106:     );
+ 107: 
+ 108:     ReroutingEvaluation? ucsEvaluation;
+ 109:     ReroutingEvaluation? greedyEvaluation;
+ 110: 
+ 111:     if (runUcs) {
+ 112:       final ucsEngine = UcsEngine(graphRepository);
+ 113: 
+ 114:       final ucsNormal = ucsEngine.search(
+ 115:         originId: originId,
+ 116:         destinationId: destinationId,
+ 117:         objective: objective,
+ 118:         trafficPlan: normalPlan,
+ 119:       );
+ 120: 
+ 121:       final ucsActual = ucsEngine.search(
+ 122:         originId: originId,
+ 123:         destinationId: destinationId,
+ 124:         objective: objective,
+ 125:         trafficPlan: plan,
+ 126:       );
+ 127: 
+ 128:       ucsEvaluation = _buildEvaluation(
+ 129:         normalResult: ucsNormal,
+ 130:         actualResult: ucsActual,
+ 131:         plan: plan,
+ 132:       );
+ 133:     }
+ 134: 
+ 135:     if (runGreedy) {
+ 136:       final greedyEngine = GreedyEngine(graphRepository);
+ 137: 
+ 138:       final greedyNormal = greedyEngine.search(
+ 139:         originId: originId,
+ 140:         destinationId: destinationId,
+ 141:         objective: objective,
+ 142:         trafficPlan: normalPlan,
+ 143:       );
+ 144: 
+ 145:       final greedyActual = greedyEngine.search(
+ 146:         originId: originId,
+ 147:         destinationId: destinationId,
+ 148:         objective: objective,
+ 149:         trafficPlan: plan,
+ 150:       );
+ 151: 
+ 152:       greedyEvaluation = _buildEvaluation(
+ 153:         normalResult: greedyNormal,
+ 154:         actualResult: greedyActual,
+ 155:         plan: plan,
+ 156:       );
+ 157:     }
+ 158: 
+ 159:     final anyFound =
+ 160:         ucsEvaluation?.found == true || greedyEvaluation?.found == true;
+ 161: 
+ 162:     final alternatives = includeAlternatives && anyFound
+ 163:         ? YenEngine(graphRepository).search(
+ 164:             originId: originId,
+ 165:             destinationId: destinationId,
+ 166:             objective: objective,
+ 167:             trafficPlan: plan,
+ 168:             maxAlternatives: graphRepository.config.maxAlternatives,
+ 169:             maxCandidates: graphRepository.config.maxYenCandidates,
+ 170:           )
+ 171:         : const <RouteResult>[];
+ 172: 
+ 173:     return DynamicSearchOutcome(
+ 174:       plan: plan,
+ 175:       ucs: ucsEvaluation,
+ 176:       greedy: greedyEvaluation,
+ 177:       alternatives: alternatives,
+ 178:     );
+ 179:   }
+ 180: }
+
+========================================
+FILE: lib\transport\algorithms\uc s_engine.dart
+========================================
+FILE NOT FOUND
+
+========================================
+FILE: lib\transport\algorithms\ucs_engine.dart
+========================================
+   1: import '../models/dynamic_traffic_plan.dart';
+   2: import '../models/graph_edge.dart';
+   3: import '../models/traffic_scenario.dart';
+   4: import 'traffic_engine.dart';
+   5: import '../models/route_result.dart';
+   6: import '../repositories/graph_repository.dart';
+   7: import 'min_priority_queue.dart';
+   8: 
+   9: class UcsEngine {
+  10:   final GraphRepository repository;
+  11: 
+  12:   const UcsEngine(this.repository);
+  13: 
+  14:   RouteResult search({
+  15:     required String originId,
+  16:     required String destinationId,
+  17:     OptimizationObjective objective = OptimizationObjective.distance,
+  18:     TrafficScenario? scenario,
+  19:     DynamicTrafficPlan? trafficPlan,
+  20:   }) {
+  21:     final stopwatch = Stopwatch()..start();
+  22: 
+  23:     var expandedNodes = 0;
+  24: 
+  25:     RouteResult failure(String reason) {
+  26:       stopwatch.stop();
+  27: 
+  28:       return RouteResult(
+  29:         algorithm: 'UCS',
+  30:         objective: objective,
+  31:         originId: originId,
+  32:         destinationId: destinationId,
+  33:         found: false,
+  34:         path: const [],
+  35:         edges: const [],
+  36:         totalCost: double.infinity,
+  37:         expandedNodes: expandedNodes,
+  38:         executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+  39:         failureReason: reason,
+  40:       );
+  41:     }
+  42: 
+  43:     final origin = repository.getLocation(originId);
+  44:     final destination = repository.getLocation(destinationId);
+  45: 
+  46:     if (origin == null || destination == null) {
+  47:       return failure('LOCATION_NOT_FOUND');
+  48:     }
+  49: 
+  50:     if (originId == destinationId) {
+  51:       return failure('SAME_ORIGIN_DESTINATION');
+  52:     }
+  53: 
+  54:     if (!origin.transportCovered || !destination.transportCovered) {
+  55:       return failure('LOCATION_NOT_COVERED');
+  56:     }
+  57: 
+  58:     final start = origin.originNodeId;
+  59:     final goal = destination.destinationNodeId;
+  60: 
+  61:     final traffic = TrafficEngine(repository);
+  62:     final frontier = MinPriorityQueue<String>();
+  63: 
+  64:     final bestCost = <String, double>{start: 0};
+  65: 
+  66:     final previousEdge = <String, GraphEdge>{};
+  67:     final settled = <String>{};
+  68: 
+  69:     frontier.add(start, 0);
+  70: 
+  71:     while (frontier.isNotEmpty) {
+  72:       final entry = frontier.removeMin();
+  73: 
+  74:       final current = entry.value;
+  75:       final currentCost = entry.priority;
+  76: 
+  77:       if (currentCost > (bestCost[current] ?? double.infinity)) {
+  78:         continue;
+  79:       }
+  80: 
+  81:       if (!settled.add(current)) {
+  82:         continue;
+  83:       }
+  84: 
+  85:       expandedNodes++;
+  86: 
+  87:       if (current == goal) {
+  88:         final reversedEdges = <GraphEdge>[];
+  89: 
+  90:         var cursor = goal;
+  91: 
+  92:         while (cursor != start) {
+  93:           final edge = previousEdge[cursor];
+  94: 
+  95:           if (edge == null) {
+  96:             return failure('PATH_RECONSTRUCTION_FAILED');
+  97:           }
+  98: 
+  99:           reversedEdges.add(edge);
+ 100:           cursor = edge.sourceNodeId;
+ 101:         }
+ 102: 
+ 103:         final pathEdges = reversedEdges.reversed.toList();
+ 104: 
+ 105:         final path = <String>[
+ 106:           start,
+ 107:           ...pathEdges.map((edge) => edge.targetNodeId),
+ 108:         ];
+ 109: 
+ 110:         stopwatch.stop();
+ 111: 
+ 112:         return RouteResult(
+ 113:           algorithm: 'UCS',
+ 114:           objective: objective,
+ 115:           originId: originId,
+ 116:           destinationId: destinationId,
+ 117:           found: true,
+ 118:           path: path,
+ 119:           edges: pathEdges,
+ 120:           totalCost: currentCost,
+ 121:           expandedNodes: expandedNodes,
+ 122:           executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+ 123:         );
+ 124:       }
+ 125: 
+ 126:       for (final edge in traffic.outgoingEdges(
+ 127:         current,
+ 128:         scenario: scenario,
+ 129:         trafficPlan: trafficPlan,
+ 130:       )) {
+ 131:         final next = edge.targetNodeId;
+ 132: 
+ 133:         if (settled.contains(next)) {
+ 134:           continue;
+ 135:         }
+ 136: 
+ 137:         final newCost = currentCost + edge.cost(objective);
+ 138: 
+ 139:         final oldCost = bestCost[next] ?? double.infinity;
+ 140: 
+ 141:         if (newCost < oldCost) {
+ 142:           bestCost[next] = newCost;
+ 143:           previousEdge[next] = edge;
+ 144: 
+ 145:           frontier.add(next, newCost);
+ 146:         }
+ 147:       }
+ 148:     }
+ 149: 
+ 150:     return failure('ROUTE_NOT_FOUND');
+ 151:   }
+ 152: }
+
+========================================
+FILE: lib\transport\algorithms\greedy_engine.dart
+========================================
+   1: import '../models/dynamic_traffic_plan.dart';
+   2: import '../models/graph_edge.dart';
+   3: import '../models/traffic_scenario.dart';
+   4: import 'traffic_engine.dart';
+   5: import '../models/route_result.dart';
+   6: import '../repositories/graph_repository.dart';
+   7: 
+   8: import 'min_priority_queue.dart';
+   9: import 'transport_heuristic.dart';
+  10: 
+  11: class GreedyEngine {
+  12:   final GraphRepository repository;
+  13: 
+  14:   const GreedyEngine(this.repository);
+  15: 
+  16:   RouteResult search({
+  17:     required String originId,
+  18:     required String destinationId,
+  19:     OptimizationObjective objective = OptimizationObjective.distance,
+  20:     TrafficScenario? scenario,
+  21:     DynamicTrafficPlan? trafficPlan,
+  22:   }) {
+  23:     final stopwatch = Stopwatch()..start();
+  24: 
+  25:     var expandedNodes = 0;
+  26: 
+  27:     RouteResult failure(String reason) {
+  28:       stopwatch.stop();
+  29: 
+  30:       return RouteResult(
+  31:         algorithm: 'Greedy',
+  32:         objective: objective,
+  33:         originId: originId,
+  34:         destinationId: destinationId,
+  35:         found: false,
+  36:         path: const [],
+  37:         edges: const [],
+  38:         totalCost: double.infinity,
+  39:         expandedNodes: expandedNodes,
+  40:         executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+  41:         failureReason: reason,
+  42:       );
+  43:     }
+  44: 
+  45:     final origin = repository.getLocation(originId);
+  46:     final destination = repository.getLocation(destinationId);
+  47: 
+  48:     if (origin == null || destination == null) {
+  49:       return failure('LOCATION_NOT_FOUND');
+  50:     }
+  51: 
+  52:     if (originId == destinationId) {
+  53:       return failure('SAME_ORIGIN_DESTINATION');
+  54:     }
+  55: 
+  56:     if (!origin.transportCovered || !destination.transportCovered) {
+  57:       return failure('LOCATION_NOT_COVERED');
+  58:     }
+  59: 
+  60:     final start = origin.originNodeId;
+  61:     final goal = destination.destinationNodeId;
+  62: 
+  63:     final traffic = TrafficEngine(repository);
+  64:     final heuristic = TransportHeuristic(repository);
+  65: 
+  66:     final frontier = MinPriorityQueue<String>();
+  67: 
+  68:     final discovered = <String>{start};
+  69:     final expanded = <String>{};
+  70: 
+  71:     final previousEdge = <String, GraphEdge>{};
+  72: 
+  73:     frontier.add(start, heuristic.estimate(start, goal, objective));
+  74: 
+  75:     while (frontier.isNotEmpty) {
+  76:       final entry = frontier.removeMin();
+  77:       final current = entry.value;
+  78: 
+  79:       if (!expanded.add(current)) {
+  80:         continue;
+  81:       }
+  82: 
+  83:       expandedNodes++;
+  84: 
+  85:       if (current == goal) {
+  86:         final reversedEdges = <GraphEdge>[];
+  87: 
+  88:         var cursor = goal;
+  89: 
+  90:         while (cursor != start) {
+  91:           final edge = previousEdge[cursor];
+  92: 
+  93:           if (edge == null) {
+  94:             return failure('PATH_RECONSTRUCTION_FAILED');
+  95:           }
+  96: 
+  97:           reversedEdges.add(edge);
+  98:           cursor = edge.sourceNodeId;
+  99:         }
+ 100: 
+ 101:         final pathEdges = reversedEdges.reversed.toList();
+ 102: 
+ 103:         final path = <String>[
+ 104:           start,
+ 105:           ...pathEdges.map((edge) => edge.targetNodeId),
+ 106:         ];
+ 107: 
+ 108:         final totalCost = pathEdges.fold<double>(
+ 109:           0,
+ 110:           (total, edge) => total + edge.cost(objective),
+ 111:         );
+ 112: 
+ 113:         stopwatch.stop();
+ 114: 
+ 115:         return RouteResult(
+ 116:           algorithm: 'Greedy',
+ 117:           objective: objective,
+ 118:           originId: originId,
+ 119:           destinationId: destinationId,
+ 120:           found: true,
+ 121:           path: path,
+ 122:           edges: pathEdges,
+ 123:           totalCost: totalCost,
+ 124:           expandedNodes: expandedNodes,
+ 125:           executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+ 126:         );
+ 127:       }
+ 128: 
+ 129:       for (final edge in traffic.outgoingEdges(
+ 130:         current,
+ 131:         scenario: scenario,
+ 132:         trafficPlan: trafficPlan,
+ 133:       )) {
+ 134:         final next = edge.targetNodeId;
+ 135: 
+ 136:         if (!discovered.add(next)) {
+ 137:           continue;
+ 138:         }
+ 139: 
+ 140:         previousEdge[next] = edge;
+ 141: 
+ 142:         frontier.add(next, heuristic.estimate(next, goal, objective));
+ 143:       }
+ 144:     }
+ 145: 
+ 146:     return failure('ROUTE_NOT_FOUND');
+ 147:   }
+ 148: }
+
+========================================
+FILE: test\python_dart_parity_v110_test.dart
+========================================
+   1: import 'dart:convert';
+   2: import 'dart:io';
+   3: 
+   4: import 'package:flutter_test/flutter_test.dart';
+   5: 
+   6: import 'package:transit_route_optimizer/transport/algorithms/ucs_engine.dart';
+   7: import 'package:transit_route_optimizer/transport/algorithms/greedy_engine.dart';
+   8: import 'package:transit_route_optimizer/transport/algorithms/yen_engine.dart';
+   9: import 'package:transit_route_optimizer/transport/algorithms/pareto_filter.dart';
+  10: import 'package:transit_route_optimizer/transport/models/graph_edge.dart';
+  11: import 'package:transit_route_optimizer/transport/models/route_result.dart';
+  12: import 'package:transit_route_optimizer/transport/repositories/graph_repository.dart';
+  13: 
+  14: const tolerance = 1e-6;
+  15: 
+  16: const fixtureDirectory = 'test/fixtures/python_reference_v110';
+  17: 
+  18: List<Map<String, dynamic>> readReference(String name) {
+  19:   final file = File('$fixtureDirectory/${name}_v110.json');
+  20: 
+  21:   return (jsonDecode(file.readAsStringSync()) as List)
+  22:       .map((row) => Map<String, dynamic>.from(row as Map))
+  23:       .toList();
+  24: }
+  25: 
+  26: bool boolean(dynamic value) {
+  27:   return value.toString().trim().toLowerCase() == 'true';
+  28: }
+  29: 
+  30: double number(dynamic value) {
+  31:   return double.parse(value.toString());
+  32: }
+  33: 
+  34: bool equalNumber(double actual, dynamic expected) {
+  35:   return (actual - number(expected)).abs() <= tolerance;
+  36: }
+  37: 
+  38: OptimizationObjective objectiveOf(dynamic value) {
+  39:   return OptimizationObjective.values.firstWhere(
+  40:     (objective) => objective.name == value.toString(),
+  41:   );
+  42: }
+  43: 
+  44: String routeSignature(RouteResult route) {
+  45:   return route.edges
+  46:       .where((edge) => edge.isBoarding)
+  47:       .map((edge) => '${edge.routeId}:${edge.direction}')
+  48:       .join('|');
+  49: }
+  50: 
+  51: String normalizeRouteSignature(String value) {
+  52:   final pattern = RegExp(
+  53:     r'(\d+)\s*:\s*(inbound|outbound)',
+  54:     caseSensitive: false,
+  55:   );
+  56: 
+  57:   final matches = pattern.allMatches(value).toList();
+  58: 
+  59:   if (matches.isEmpty) {
+  60:     throw FormatException('Invalid route signature: $value');
+  61:   }
+  62: 
+  63:   final remainder = value.replaceAll(pattern, '');
+  64: 
+  65:   if (!RegExp(r'^[\s|,;>\-→]*$').hasMatch(remainder)) {
+  66:     throw FormatException('Unsupported signature format: $value');
+  67:   }
+  68: 
+  69:   return matches
+  70:       .map((match) => '${match.group(1)}:${match.group(2)!.toLowerCase()}')
+  71:       .join('|');
+  72: }
+  73: 
+  74: void main() {
+  75:   TestWidgetsFlutterBinding.ensureInitialized();
+  76: 
+  77:   late GraphRepository graph;
+  78:   late UcsEngine ucs;
+  79:   late GreedyEngine greedy;
+  80:   late YenEngine yen;
+  81:   late ParetoFilter pareto;
+  82: 
+  83:   final multiRows = readReference('state_multi_od_results');
+  84: 
+  85:   final trafficRows = readReference('state_traffic_results');
+  86: 
+  87:   final alternativeRows = readReference('state_alternative_results');
+  88: 
+  89:   final filteredRows = readReference('state_alternative_filtered');
+  90: 
+  91:   final alternativeCache = <String, List<RouteResult>>{};
+  92:   final audit = <Map<String, dynamic>>[];
+  93: 
+  94:   setUpAll(() async {
+  95:     graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+  96: 
+  97:     ucs = UcsEngine(graph);
+  98:     greedy = GreedyEngine(graph);
+  99:     yen = YenEngine(graph);
+ 100:     pareto = ParetoFilter();
+ 101:   });
+ 102: 
+ 103:   bool validJourney(RouteResult route) {
+ 104:     if (!route.found || route.edges.isEmpty) {
+ 105:       return false;
+ 106:     }
+ 107: 
+ 108:     final origin = graph.locations[route.originId]!;
+ 109:     final destination = graph.locations[route.destinationId]!;
+ 110: 
+ 111:     if (route.edges.first.sourceNodeId != origin.originNodeId ||
+ 112:         route.edges.last.targetNodeId != destination.destinationNodeId) {
+ 113:       return false;
+ 114:     }
+ 115: 
+ 116:     var onboard = false;
+ 117:     var rides = 0;
+ 118:     var boardings = 0;
+ 119:     var alightings = 0;
+ 120: 
+ 121:     String? activeRoute;
+ 122:     String? activeDirection;
+ 123: 
+ 124:     for (var i = 0; i < route.edges.length; i++) {
+ 125:       final edge = route.edges[i];
+ 126: 
+ 127:       if (!graph.edges.containsKey(edge.id)) {
+ 128:         return false;
+ 129:       }
+ 130: 
+ 131:       if (!edge.hasGeometryReference) {
+ 132:         return false;
+ 133:       }
+ 134: 
+ 135:       if (i > 0 && route.edges[i - 1].targetNodeId != edge.sourceNodeId) {
+ 136:         return false;
+ 137:       }
+ 138: 
+ 139:       if (edge.isBoarding) {
+ 140:         if (onboard || !edge.isBoardNew) {
+ 141:           return false;
+ 142:         }
+ 143: 
+ 144:         onboard = true;
+ 145:         rides = 0;
+ 146:         boardings++;
+ 147: 
+ 148:         activeRoute = edge.routeId;
+ 149:         activeDirection = edge.direction;
+ 150:       } else if (edge.isRide) {
+ 151:         if (!onboard ||
+ 152:             edge.routeId != activeRoute ||
+ 153:             edge.direction != activeDirection) {
+ 154:           return false;
+ 155:         }
+ 156: 
+ 157:         if (rides == 0 && !edge.isFirstRide) {
+ 158:           return false;
+ 159:         }
+ 160: 
+ 161:         if (rides > 0 && !edge.isContinueRide) {
+ 162:           return false;
+ 163:         }
+ 164: 
+ 165:         rides++;
+ 166:       } else if (edge.isAlighting) {
+ 167:         if (!onboard ||
+ 168:             rides == 0 ||
+ 169:             !edge.isAlightAfterRide ||
+ 170:             edge.routeId != activeRoute ||
+ 171:             edge.direction != activeDirection) {
+ 172:           return false;
+ 173:         }
+ 174: 
+ 175:         onboard = false;
+ 176:         alightings++;
+ 177:       } else if (onboard) {
+ 178:         return false;
+ 179:       }
+ 180:     }
+ 181: 
+ 182:     return !onboard &&
+ 183:         boardings > 0 &&
+ 184:         boardings == alightings &&
+ 185:         route.rideEdgeCount > 0 &&
+ 186:         route.boardingCount == boardings &&
+ 187:         route.transferCount == boardings - 1;
+ 188:   }
+ 189: 
+ 190:   RouteResult runAlgorithm(Map<String, dynamic> row, {bool traffic = false}) {
+ 191:     final origin = traffic ? 'N065' : row['origin_id'].toString();
+ 192: 
+ 193:     final destination = traffic ? 'N043' : row['destination_id'].toString();
+ 194: 
+ 195:     final objective = objectiveOf(row['objective']);
+ 196: 
+ 197:     final scenario = traffic
+ 198:         ? graph.trafficScenarios[row['scenario_id']]
+ 199:         : null;
+ 200: 
+ 201:     final algorithm = row['algorithm'].toString().toLowerCase();
+ 202: 
+ 203:     if (algorithm == 'ucs') {
+ 204:       return ucs.search(
+ 205:         originId: origin,
+ 206:         destinationId: destination,
+ 207:         objective: objective,
+ 208:         scenario: scenario,
+ 209:       );
+ 210:     }
+ 211: 
+ 212:     if (algorithm != 'greedy') {
+ 213:       throw StateError('Unknown algorithm: $algorithm');
+ 214:     }
+ 215: 
+ 216:     return greedy.search(
+ 217:       originId: origin,
+ 218:       destinationId: destination,
+ 219:       objective: objective,
+ 220:       scenario: scenario,
+ 221:     );
+ 222:   }
+ 223: 
+ 224:   Map<String, dynamic> compareResult(
+ 225:     Map<String, dynamic> row,
+ 226:     RouteResult actual,
+ 227:     String category,
+ 228:   ) {
+ 229:     final expectedFound = row.containsKey('found')
+ 230:         ? boolean(row['found'])
+ 231:         : true;
+ 232: 
+ 233:     final foundMatch = actual.found == expectedFound;
+ 234: 
+ 235:     final entry = <String, dynamic>{
+ 236:       'id': row['test_id'] ?? row['alternative_id'],
+ 237:       'category': category,
+ 238:       'algorithm': row['algorithm'] ?? 'Yen',
+ 239:       'objective': row['objective'],
+ 240:       'python_found': expectedFound,
+ 241:       'dart_found': actual.found,
+ 242:       'found_match': foundMatch,
+ 243:       'valid_journey': null,
+ 244:       'cost_match': null,
+ 245:       'optimality_match': null,
+ 246:       'route_match': null,
+ 247:       'metric_match': null,
+ 248:     };
+ 249: 
+ 250:     if (actual.found && expectedFound) {
+ 251:       final valid = validJourney(actual);
+ 252: 
+ 253:       final costMatch = equalNumber(actual.totalCost, row['total_cost']);
+ 254: 
+ 255:       final routeMatch =
+ 256:           actual.routeIds.join(' -> ') == row['route'].toString();
+ 257: 
+ 258:       final metricChecks = <String, bool>{
+ 259:         'distance': equalNumber(actual.distanceKm, row['distance_km']),
+ 260:         'time': equalNumber(actual.timeMinutes, row['time_minutes']),
+ 261:         'fare_general': equalNumber(
+ 262:           actual.fareGeneralIdr.toDouble(),
+ 263:           row['fare_general_idr'],
+ 264:         ),
+ 265:         'fare_student': equalNumber(
+ 266:           actual.fareStudentIdr.toDouble(),
+ 267:           row['fare_student_idr'],
+ 268:         ),
+ 269:         'walking_distance': equalNumber(
+ 270:           actual.walkingDistanceKm,
+ 271:           row['walking_distance_km'],
+ 272:         ),
+ 273:         'boardings': equalNumber(
+ 274:           actual.boardingCount.toDouble(),
+ 275:           row['boarding_count'],
+ 276:         ),
+ 277:         'transfers': equalNumber(
+ 278:           actual.transferCount.toDouble(),
+ 279:           row['transfer_count'],
+ 280:         ),
+ 281:         'ride_edges': equalNumber(
+ 282:           actual.rideEdgeCount.toDouble(),
+ 283:           row['ride_edge_count'],
+ 284:         ),
+ 285:       };
+ 286: 
+ 287:       entry.addAll({
+ 288:         'valid_journey': valid,
+ 289:         'cost_match': costMatch,
+ 290:         'route_match': routeMatch,
+ 291:         'metric_match': metricChecks.values.every((value) => value),
+ 292:         'metric_checks': metricChecks,
+ 293:         'python_cost': number(row['total_cost']),
+ 294:         'dart_cost': actual.totalCost,
+ 295:         'cost_difference': actual.totalCost - number(row['total_cost']),
+ 296:         'python_route': row['route'],
+ 297:         'dart_route': actual.routeIds.join(' -> '),
+ 298:         'dart_distance_km': actual.distanceKm,
+ 299:         'dart_time_minutes': actual.timeMinutes,
+ 300:         'dart_fare_general_idr': actual.fareGeneralIdr,
+ 301:         'dart_fare_student_idr': actual.fareStudentIdr,
+ 302:         'dart_transfer_count': actual.transferCount,
+ 303:         'dart_expanded_nodes': actual.expandedNodes,
+ 304:         'dart_execution_time_ms': actual.executionTimeMs,
+ 305:         'dart_edge_ids': actual.edges.map((edge) => edge.id).toList(),
+ 306:       });
+ 307: 
+ 308:       if (row.containsKey('optimal_cost')) {
+ 309:         final optimal = equalNumber(actual.totalCost, row['optimal_cost']);
+ 310: 
+ 311:         entry['dart_optimal'] = optimal;
+ 312:         entry['python_optimal'] = boolean(row['is_optimal']);
+ 313: 
+ 314:         entry['optimality_match'] = optimal == boolean(row['is_optimal']);
+ 315:       }
+ 316: 
+ 317:       if (row.containsKey('route_signature')) {
+ 318:         entry['python_signature'] = row['route_signature'];
+ 319:         entry['dart_signature'] = routeSignature(actual);
+ 320:         entry['signature_match'] =
+ 321:             normalizeRouteSignature(routeSignature(actual)) ==
+ 322:             normalizeRouteSignature(row['route_signature'].toString());
+ 323:       }
+ 324:     }
+ 325: 
+ 326:     entry['core_pass'] =
+ 327:         foundMatch &&
+ 328:         (!expectedFound
+ 329:             ? actual.edges.isEmpty
+ 330:             : entry['valid_journey'] == true &&
+ 331:                   entry['cost_match'] == true &&
+ 332:                   entry['optimality_match'] != false);
+ 333: 
+ 334:     audit.add(entry);
+ 335: 
+ 336:     return entry;
+ 337:   }
+ 338: 
+ 339:   List<RouteResult> alternativesFor(Map<String, dynamic> row) {
+ 340:     final scenarioId = row['scenario_id'].toString();
+ 341: 
+ 342:     return alternativeCache.putIfAbsent(
+ 343:       scenarioId,
+ 344:       () => yen.search(
+ 345:         originId: row['origin_id'].toString(),
+ 346:         destinationId: row['destination_id'].toString(),
+ 347:         objective: objectiveOf(row['objective']),
+ 348:         scenario: graph.trafficScenarios[scenarioId],
+ 349:         maxAlternatives: 3,
+ 350:         maxCandidates: 300,
+ 351:       ),
+ 352:     );
+ 353:   }
+ 354: 
+ 355:   // A - Multi-OD: 120 tests.
+ 356: 
+ 357:   for (final row in multiRows) {
+ 358:     test('Multi OD ${row['test_id']}', () {
+ 359:       final actual = runAlgorithm(row);
+ 360: 
+ 361:       final result = compareResult(row, actual, 'multi_od');
+ 362: 
+ 363:       expect(result['core_pass'], isTrue, reason: jsonEncode(result));
+ 364:     });
+ 365:   }
+ 366: 
+ 367:   // B - Traffic: 12 tests.
+ 368: 
+ 369:   for (final row in trafficRows) {
+ 370:     test('Traffic ${row['test_id']}', () {
+ 371:       final actual = runAlgorithm(row, traffic: true);
+ 372: 
+ 373:       final result = compareResult(row, actual, 'traffic');
+ 374: 
+ 375:       final scenario = graph.trafficScenarios[row['scenario_id']]!;
+ 376: 
+ 377:       final closureValid =
+ 378:           !scenario.closed ||
+ 379:           actual.edges.every(
+ 380:             (edge) => !scenario.effectiveAffectedEdgeIds.contains(edge.id),
+ 381:           );
+ 382: 
+ 383:       result['closure_valid'] = closureValid;
+ 384: 
+ 385:       result['core_pass'] = result['core_pass'] == true && closureValid;
+ 386: 
+ 387:       expect(result['core_pass'], isTrue, reason: jsonEncode(result));
+ 388: 
+ 389:       expect(result['route_match'], isTrue);
+ 390:       expect(result['metric_match'], isTrue);
+ 391:     });
+ 392:   }
+ 393: 
+ 394:   // C - Yen alternatives: 12 tests.
+ 395: 
+ 396:   for (final row in alternativeRows) {
+ 397:     test('Yen ${row['alternative_id']}', () {
+ 398:       final routes = alternativesFor(row);
+ 399: 
+ 400:       expect(routes.length, 3);
+ 401: 
+ 402:       final rank = number(row['alternative_rank']).toInt();
+ 403: 
+ 404:       final actual = routes[rank - 1];
+ 405: 
+ 406:       final result = compareResult(row, actual, 'yen');
+ 407: 
+ 408:       final scenario = graph.trafficScenarios[row['scenario_id']]!;
+ 409: 
+ 410:       final closureValid =
+ 411:           !scenario.closed ||
+ 412:           actual.edges.every(
+ 413:             (edge) => !scenario.effectiveAffectedEdgeIds.contains(edge.id),
+ 414:           );
+ 415: 
+ 416:       result['closure_valid'] = closureValid;
+ 417: 
+ 418:       result['core_pass'] =
+ 419:           result['core_pass'] == true &&
+ 420:           closureValid &&
+ 421:           result['signature_match'] == true &&
+ 422:           result['metric_match'] == true;
+ 423: 
+ 424:       expect(result['core_pass'], isTrue, reason: jsonEncode(result));
+ 425:     });
+ 426:   }
+ 427: 
+ 428:   // D - Pareto recommendations: 12 tests.
+ 429: 
+ 430:   for (final row in filteredRows) {
+ 431:     test('Pareto ${row['alternative_id']}', () {
+ 432:       final routes = alternativesFor(row);
+ 433: 
+ 434:       final rank = number(row['alternative_rank']).toInt();
+ 435: 
+ 436:       final actual = routes[rank - 1];
+ 437: 
+ 438:       final filtered = pareto.filter(routes, maxRecommendations: 3);
+ 439: 
+ 440:       final expectedRecommended =
+ 441:           row['recommendation_status'] == 'REKOMENDASI_UTAMA';
+ 442: 
+ 443:       final actualRecommended = filtered.recommended.contains(actual);
+ 444: 
+ 445:       final actualBackup = filtered.backup.contains(actual);
+ 446: 
+ 447:       final recommendationMatch =
+ 448:           expectedRecommended == actualRecommended &&
+ 449:           actualRecommended != actualBackup;
+ 450: 
+ 451:       final decision = filtered.decisions.firstWhere(
+ 452:         (item) => identical(item.route, actual),
+ 453:       );
+ 454: 
+ 455:       final dominanceMatch = decision.dominated == boolean(row['dominated']);
+ 456: 
+ 457:       final redundancyMatch = decision.redundant == boolean(row['redundant']);
+ 458: 
+ 459:       final pass = recommendationMatch && dominanceMatch && redundancyMatch;
+ 460: 
+ 461:       final entry = <String, dynamic>{
+ 462:         'id': row['alternative_id'],
+ 463:         'category': 'pareto',
+ 464:         'python_status': row['recommendation_status'],
+ 465:         'dart_recommended': actualRecommended,
+ 466:         'recommendation_match': recommendationMatch,
+ 467:         'dominance_match': dominanceMatch,
+ 468:         'redundancy_match': redundancyMatch,
+ 469:         'core_pass': pass,
+ 470:       };
+ 471: 
+ 472:       audit.add(entry);
+ 473: 
+ 474:       expect(pass, isTrue, reason: jsonEncode(entry));
+ 475:     });
+ 476:   }
+ 477: 
+ 478:   // E - Export actual parity report.
+ 479: 
+ 480:   tearDownAll(() {
+ 481:     final algorithmRows = audit
+ 482:         .where((row) => row['category'] == 'multi_od')
+ 483:         .toList();
+ 484: 
+ 485:     final reachable = algorithmRows
+ 486:         .where((row) => row['dart_found'] == true)
+ 487:         .toList();
+ 488: 
+ 489:     final ucsRows = reachable
+ 490:         .where((row) => row['algorithm'].toString().toUpperCase() == 'UCS')
+ 491:         .toList();
+ 492: 
+ 493:     final greedyRows = reachable
+ 494:         .where((row) => row['algorithm'].toString().toLowerCase() == 'greedy')
+ 495:         .toList();
+ 496: 
+ 497:     final corePassed = audit.where((row) => row['core_pass'] == true).length;
+ 498: 
+ 499:     final summary = {
+ 500:       'dataset_version': '1.1.0',
+ 501:       'graph_structure': 'state_expanded',
+ 502:       'expected_cases': 156,
+ 503:       'executed_cases': audit.length,
+ 504:       'core_passed': corePassed,
+ 505:       'core_failed': audit.length - corePassed,
+ 506:       'multi_od_cases': algorithmRows.length,
+ 507:       'multi_od_reachable': reachable.length,
+ 508:       'multi_od_unreachable': algorithmRows.length - reachable.length,
+ 509:       'multi_od_valid_journeys': reachable
+ 510:           .where((row) => row['valid_journey'] == true)
+ 511:           .length,
+ 512:       'multi_od_cost_matches': reachable
+ 513:           .where((row) => row['cost_match'] == true)
+ 514:           .length,
+ 515:       'multi_od_route_matches': reachable
+ 516:           .where((row) => row['route_match'] == true)
+ 517:           .length,
+ 518:       'multi_od_metric_matches': reachable
+ 519:           .where((row) => row['metric_match'] == true)
+ 520:           .length,
+ 521:       'ucs_reachable': ucsRows.length,
+ 522:       'ucs_optimal': ucsRows.where((row) => row['dart_optimal'] == true).length,
+ 523:       'greedy_reachable': greedyRows.length,
+ 524:       'greedy_optimal': greedyRows
+ 525:           .where((row) => row['dart_optimal'] == true)
+ 526:           .length,
+ 527:       'traffic_cases': audit
+ 528:           .where((row) => row['category'] == 'traffic')
+ 529:           .length,
+ 530:       'yen_cases': audit.where((row) => row['category'] == 'yen').length,
+ 531:       'pareto_cases': audit.where((row) => row['category'] == 'pareto').length,
+ 532:       'cost_tolerance': tolerance,
+ 533:       'results': audit,
+ 534:     };
+ 535: 
+ 536:     final directory = Directory('research_output/python_dart_parity_v1_1_0');
+ 537: 
+ 538:     directory.createSync(recursive: true);
+ 539: 
+ 540:     File('${directory.path}/parity_summary.json')
+ 541:         .writeAsStringSync(const JsonEncoder.withIndent('  ').convert(summary));
+ 542: 
+ 543:     final differences = audit
+ 544:         .where(
+ 545:           (row) =>
+ 546:               row['core_pass'] != true ||
+ 547:               row['route_match'] == false ||
+ 548:               row['metric_match'] == false,
+ 549:         )
+ 550:         .toList();
+ 551: 
+ 552:     File('${directory.path}/parity_differences.json').writeAsStringSync(
+ 553:       const JsonEncoder.withIndent('  ').convert(differences),
+ 554:     );
+ 555:   });
+ 556: }
+
+========================================
+14G.22 AUDIT COMPLETE

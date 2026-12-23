@@ -1,0 +1,1269 @@
+﻿SeraMove Flutter 14G.6 Source Audit
+Generated: 2026-12-19 13:44:40
+Project: C:\Users\Heru\FlutterProjects\transit_route_optimizer
+
+
+==================================================
+FILE: lib\transport\controllers\route_search_controller.dart
+==================================================
+STATUS: FOUND
+LINES: 436
+
+import 'package:flutter/foundation.dart';
+
+import '../algorithms/ucs_engine.dart';
+import '../algorithms/greedy_engine.dart';
+import '../algorithms/yen_engine.dart';
+import '../algorithms/pareto_filter.dart';
+
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import '../models/rerouting_evaluation.dart';
+import '../models/route_result.dart';
+import '../models/transit_location.dart';
+import '../models/traffic_scenario.dart';
+
+import '../repositories/graph_repository.dart';
+import '../services/dynamic_route_search_service.dart';
+import '../services/route_geometry_service.dart';
+
+enum SearchMode { ucs, greedy, compare }
+
+enum PassengerType { general, student }
+
+class RouteSearchController extends ChangeNotifier {
+  final String assetDirectory;
+
+  RouteSearchController({this.assetDirectory = 'assets/data'});
+
+  GraphRepository? _repository;
+  RouteGeometryService? _geometryService;
+  DynamicRouteSearchService? _dynamicSearchService;
+  DynamicSearchOutcome? _dynamicOutcome;
+
+  RouteGeometryService? get geometryService => _geometryService;
+
+  bool _disposed = false;
+  bool _loading = false;
+  bool _searching = false;
+
+  String? _error;
+
+  String? _originId;
+  String? _destinationId;
+
+  String _scenarioId = 'S00';
+
+  OptimizationObjective _objective = OptimizationObjective.time;
+
+  SearchMode _mode = SearchMode.compare;
+
+  PassengerType _passengerType = PassengerType.general;
+
+  RouteResult? _ucsResult;
+  RouteResult? _greedyResult;
+
+  List<RouteResult> _alternatives = const [];
+
+  ParetoResult? _paretoResult;
+
+  GraphRepository? get repository => _repository;
+
+  bool get isReady => _repository != null;
+
+  bool get isLoading => _loading;
+
+  bool get isSearching => _searching;
+
+  String? get error => _error;
+
+  String? get originId => _originId;
+
+  String? get destinationId => _destinationId;
+
+  String get scenarioId => _scenarioId;
+
+  OptimizationObjective get objective => _objective;
+
+  SearchMode get mode => _mode;
+
+  PassengerType get passengerType => _passengerType;
+
+  RouteResult? get ucsResult => _ucsResult;
+
+  RouteResult? get greedyResult => _greedyResult;
+
+  List<RouteResult> get alternatives => _alternatives;
+
+  ParetoResult? get paretoResult => _paretoResult;
+
+  bool get usesDynamicTraffic => _dynamicSearchService != null;
+
+  DynamicTrafficPlan? get dynamicTrafficPlan => _dynamicOutcome?.plan;
+
+  ReroutingEvaluation? get ucsRerouting => _dynamicOutcome?.ucs;
+
+  ReroutingEvaluation? get greedyRerouting => _dynamicOutcome?.greedy;
+
+  Set<String> get affectedTrafficGeometryIds =>
+      _dynamicOutcome?.plan.affectedGeometryIds ?? const <String>{};
+
+  Set<String> get affectedTrafficRouteIds =>
+      _dynamicOutcome?.plan.affectedRouteIds ?? const <String>{};
+
+  int get affectedTrafficEdgeCount =>
+      _dynamicOutcome?.plan.affectedEdgeCount ?? 0;
+
+  List<RouteResult> get recommendedRoutes =>
+      _paretoResult?.recommended ?? const [];
+
+  List<RouteResult> get backupRoutes => _paretoResult?.backup ?? const [];
+
+  List<TransitLocation> get locations {
+    final values = _repository?.coveredLocations ?? const [];
+
+    final sorted = <TransitLocation>[...values];
+
+    sorted.sort((a, b) => a.name.compareTo(b.name));
+
+    return List.unmodifiable(sorted);
+  }
+
+  List<TransitLocation> get uncoveredLocations =>
+      _repository?.uncoveredLocations ?? const [];
+
+  List<TrafficScenario> get scenarios {
+    final values =
+        _repository?.trafficScenarios.values.toList() ?? <TrafficScenario>[];
+
+    values.sort((a, b) => a.id.compareTo(b.id));
+
+    return List.unmodifiable(values);
+  }
+
+  TrafficScenario? get selectedScenario =>
+      _repository?.getScenario(_scenarioId);
+
+  TransitLocation? get selectedOrigin =>
+      _repository?.getLocation(_originId ?? '');
+
+  TransitLocation? get selectedDestination =>
+      _repository?.getLocation(_destinationId ?? '');
+
+  bool get canSearch =>
+      isReady &&
+      !_loading &&
+      !_searching &&
+      selectedOrigin?.transportCovered == true &&
+      selectedDestination?.transportCovered == true &&
+      _originId != _destinationId;
+
+  void _notify() {
+    if (!_disposed) {
+      notifyListeners();
+    }
+  }
+
+  Future<void> initialize() async {
+    if (_disposed || _loading || isReady) {
+      return;
+    }
+
+    _loading = true;
+    _error = null;
+
+    _notify();
+
+    try {
+      final data = await GraphRepository.load(assetDirectory: assetDirectory);
+
+      final geometry = await RouteGeometryService.load(data);
+
+      DynamicRouteSearchService? dynamicSearch;
+
+      if (data.datasetVersion == '1.2.0') {
+        dynamicSearch = await DynamicRouteSearchService.load(data);
+      }
+
+      if (_disposed) {
+        return;
+      }
+
+      _repository = data;
+      _geometryService = geometry;
+      _dynamicSearchService = dynamicSearch;
+    } catch (error) {
+      _error = 'DATASET_LOAD_FAILED: $error';
+    } finally {
+      _loading = false;
+      _notify();
+    }
+  }
+
+  void _clearResults() {
+    _ucsResult = null;
+    _greedyResult = null;
+    _alternatives = const [];
+    _paretoResult = null;
+    _dynamicOutcome = null;
+    _error = null;
+  }
+
+  void setOrigin(String? id) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    if (id != null && _repository?.getLocation(id)?.transportCovered != true) {
+      throw ArgumentError('Origin is not covered: $id');
+    }
+
+    _originId = id;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setDestination(String? id) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    if (id != null && _repository?.getLocation(id)?.transportCovered != true) {
+      throw ArgumentError('Destination is not covered: $id');
+    }
+
+    _destinationId = id;
+
+    _clearResults();
+    _notify();
+  }
+
+  void swapLocations() {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    final previousOrigin = _originId;
+
+    _originId = _destinationId;
+    _destinationId = previousOrigin;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setObjective(OptimizationObjective value) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _objective = value;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setMode(SearchMode value) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _mode = value;
+
+    _clearResults();
+    _notify();
+  }
+
+  void setPassengerType(PassengerType value) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _passengerType = value;
+
+    _notify();
+  }
+
+  void setScenario(String id) {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    if (_repository?.getScenario(id) == null) {
+      throw ArgumentError('Unknown traffic scenario: $id');
+    }
+
+    _scenarioId = id;
+
+    _clearResults();
+    _notify();
+  }
+
+  int displayedFare(RouteResult route) {
+    return _passengerType == PassengerType.student
+        ? route.fareStudentIdr
+        : route.fareGeneralIdr;
+  }
+
+  Future<void> search({bool includeAlternatives = true}) async {
+    if (_disposed || _searching) {
+      return;
+    }
+
+    if (!canSearch) {
+      _error = 'INVALID_SEARCH_INPUT';
+
+      _notify();
+
+      return;
+    }
+
+    final data = _repository!;
+
+    final origin = _originId!;
+    final destination = _destinationId!;
+
+    final scenario = selectedScenario;
+
+    _clearResults();
+
+    _searching = true;
+
+    _notify();
+
+    try {
+      await Future<void>.delayed(Duration.zero);
+
+      if (_disposed) {
+        return;
+      }
+
+      final dynamicSearch = _dynamicSearchService;
+
+      if (dynamicSearch != null) {
+        final outcome = dynamicSearch.search(
+          originId: origin,
+          destinationId: destination,
+          objective: _objective,
+          scenarioId: _scenarioId,
+          runUcs: _mode == SearchMode.ucs || _mode == SearchMode.compare,
+          runGreedy: _mode == SearchMode.greedy || _mode == SearchMode.compare,
+          includeAlternatives: includeAlternatives,
+        );
+
+        _dynamicOutcome = outcome;
+        _ucsResult = outcome.ucs?.actualResult;
+        _greedyResult = outcome.greedy?.actualResult;
+
+        if (includeAlternatives) {
+          _alternatives = outcome.alternatives;
+        }
+      } else {
+        if (_mode == SearchMode.ucs || _mode == SearchMode.compare) {
+          _ucsResult = UcsEngine(data).search(
+            originId: origin,
+            destinationId: destination,
+            objective: _objective,
+            scenario: scenario,
+          );
+        }
+
+        if (_mode == SearchMode.greedy || _mode == SearchMode.compare) {
+          _greedyResult = GreedyEngine(data).search(
+            originId: origin,
+            destinationId: destination,
+            objective: _objective,
+            scenario: scenario,
+          );
+        }
+      }
+
+      final found = _ucsResult?.found == true || _greedyResult?.found == true;
+
+      if (!found) {
+        _error = 'ROUTE_NOT_FOUND';
+        return;
+      }
+
+      if (includeAlternatives) {
+        if (dynamicSearch == null) {
+          _alternatives = YenEngine(data).search(
+            originId: origin,
+            destinationId: destination,
+            objective: _objective,
+            scenario: scenario,
+            maxAlternatives: data.config.maxAlternatives,
+            maxCandidates: data.config.maxYenCandidates,
+          );
+        }
+
+        _paretoResult =
+            ParetoFilter(
+              nearDuplicateMeters: data.config.nearDuplicateDiagnosticM,
+            ).filter(
+              _alternatives,
+              maxRecommendations: data.config.maxPrimaryRecommendations,
+            );
+      }
+    } catch (error) {
+      _clearResults();
+
+      _error = 'SEARCH_FAILED: $error';
+    } finally {
+      _searching = false;
+
+      _notify();
+    }
+  }
+
+  void reset() {
+    if (_searching || _disposed) {
+      return;
+    }
+
+    _originId = null;
+    _destinationId = null;
+
+    _scenarioId = 'S00';
+
+    _objective = OptimizationObjective.time;
+
+    _mode = SearchMode.compare;
+
+    _passengerType = PassengerType.general;
+
+    _clearResults();
+
+    _notify();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+
+    super.dispose();
+  }
+}
+
+==================================================
+FILE: lib\transport\services\dynamic_route_search_service.dart
+==================================================
+STATUS: FOUND
+LINES: 180
+
+import '../algorithms/greedy_engine.dart';
+import '../algorithms/traffic_engine.dart';
+import '../algorithms/ucs_engine.dart';
+import '../algorithms/yen_engine.dart';
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import '../models/rerouting_evaluation.dart';
+import '../models/route_result.dart';
+import '../repositories/dynamic_traffic_repository.dart';
+import '../repositories/graph_repository.dart';
+
+class DynamicSearchOutcome {
+  final DynamicTrafficPlan plan;
+  final ReroutingEvaluation? ucs;
+  final ReroutingEvaluation? greedy;
+  final List<RouteResult> alternatives;
+
+  DynamicSearchOutcome({
+    required this.plan,
+    required this.ucs,
+    required this.greedy,
+    required List<RouteResult> alternatives,
+  }) : alternatives = List.unmodifiable(alternatives);
+}
+
+class DynamicRouteSearchService {
+  final GraphRepository graphRepository;
+  final DynamicTrafficRepository trafficRepository;
+
+  const DynamicRouteSearchService({
+    required this.graphRepository,
+    required this.trafficRepository,
+  });
+
+  static Future<DynamicRouteSearchService> load(GraphRepository graph) async {
+    final trafficRepository = await DynamicTrafficRepository.load(
+      graphRepository: graph,
+    );
+
+    return DynamicRouteSearchService(
+      graphRepository: graph,
+      trafficRepository: trafficRepository,
+    );
+  }
+
+  ({double? timeWithoutRerouting, bool blocked}) _evaluateNormalPath(
+    RouteResult normalResult,
+    DynamicTrafficPlan plan,
+  ) {
+    if (!normalResult.found) {
+      return (timeWithoutRerouting: null, blocked: false);
+    }
+
+    final traffic = TrafficEngine(graphRepository);
+    var totalTime = 0.0;
+
+    for (final edge in normalResult.edges) {
+      final adjusted = traffic.adjustEdge(edge, trafficPlan: plan);
+
+      if (adjusted == null) {
+        return (timeWithoutRerouting: null, blocked: true);
+      }
+
+      totalTime += adjusted.costTime;
+    }
+
+    return (timeWithoutRerouting: totalTime, blocked: false);
+  }
+
+  ReroutingEvaluation _buildEvaluation({
+    required RouteResult normalResult,
+    required RouteResult actualResult,
+    required DynamicTrafficPlan plan,
+  }) {
+    final evaluation = _evaluateNormalPath(normalResult, plan);
+
+    return ReroutingEvaluation(
+      normalResult: normalResult,
+      actualResult: actualResult,
+      timeWithoutRerouting: evaluation.timeWithoutRerouting,
+      normalPathBlocked: evaluation.blocked,
+    );
+  }
+
+  DynamicSearchOutcome search({
+    required String originId,
+    required String destinationId,
+    OptimizationObjective objective = OptimizationObjective.time,
+    String scenarioId = 'S00',
+    bool runUcs = true,
+    bool runGreedy = true,
+    bool includeAlternatives = true,
+  }) {
+    final plan = trafficRepository.createPlan(
+      originId: originId,
+      destinationId: destinationId,
+      objective: objective,
+      scenarioId: scenarioId,
+    );
+
+    final normalPlan = trafficRepository.createPlan(
+      originId: originId,
+      destinationId: destinationId,
+      objective: objective,
+      scenarioId: 'S00',
+    );
+
+    ReroutingEvaluation? ucsEvaluation;
+    ReroutingEvaluation? greedyEvaluation;
+
+    if (runUcs) {
+      final ucsEngine = UcsEngine(graphRepository);
+
+      final ucsNormal = ucsEngine.search(
+        originId: originId,
+        destinationId: destinationId,
+        objective: objective,
+        trafficPlan: normalPlan,
+      );
+
+      final ucsActual = ucsEngine.search(
+        originId: originId,
+        destinationId: destinationId,
+        objective: objective,
+        trafficPlan: plan,
+      );
+
+      ucsEvaluation = _buildEvaluation(
+        normalResult: ucsNormal,
+        actualResult: ucsActual,
+        plan: plan,
+      );
+    }
+
+    if (runGreedy) {
+      final greedyEngine = GreedyEngine(graphRepository);
+
+      final greedyNormal = greedyEngine.search(
+        originId: originId,
+        destinationId: destinationId,
+        objective: objective,
+        trafficPlan: normalPlan,
+      );
+
+      final greedyActual = greedyEngine.search(
+        originId: originId,
+        destinationId: destinationId,
+        objective: objective,
+        trafficPlan: plan,
+      );
+
+      greedyEvaluation = _buildEvaluation(
+        normalResult: greedyNormal,
+        actualResult: greedyActual,
+        plan: plan,
+      );
+    }
+
+    final anyFound =
+        ucsEvaluation?.found == true || greedyEvaluation?.found == true;
+
+    final alternatives = includeAlternatives && anyFound
+        ? YenEngine(graphRepository).search(
+            originId: originId,
+            destinationId: destinationId,
+            objective: objective,
+            trafficPlan: plan,
+            maxAlternatives: graphRepository.config.maxAlternatives,
+            maxCandidates: graphRepository.config.maxYenCandidates,
+          )
+        : const <RouteResult>[];
+
+    return DynamicSearchOutcome(
+      plan: plan,
+      ucs: ucsEvaluation,
+      greedy: greedyEvaluation,
+      alternatives: alternatives,
+    );
+  }
+}
+
+==================================================
+FILE: lib\transport\repositories\dynamic_traffic_repository.dart
+==================================================
+STATUS: FOUND
+LINES: 314
+
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import 'graph_repository.dart';
+
+class DynamicTrafficRepository {
+  final String assetDirectory;
+  final String datasetVersion;
+  final Map<String, DynamicTrafficScenario> scenarios;
+  final Map<String, TrafficCorridor> corridors;
+  final Map<String, TrafficOdReference> odReferences;
+  final Map<String, List<String>> geometryStateMapping;
+
+  DynamicTrafficRepository._({
+    required this.assetDirectory,
+    required this.datasetVersion,
+    required Map<String, DynamicTrafficScenario> scenarios,
+    required Map<String, TrafficCorridor> corridors,
+    required Map<String, TrafficOdReference> odReferences,
+    required Map<String, List<String>> geometryStateMapping,
+  }) : scenarios = Map.unmodifiable(scenarios),
+       corridors = Map.unmodifiable(corridors),
+       odReferences = Map.unmodifiable(odReferences),
+       geometryStateMapping = Map.unmodifiable({
+         for (final entry in geometryStateMapping.entries)
+           entry.key: List<String>.unmodifiable(entry.value),
+       });
+
+  static Future<DynamicTrafficRepository> load({
+    required GraphRepository graphRepository,
+    AssetBundle? bundle,
+  }) async {
+    final assets = bundle ?? rootBundle;
+    final directory = graphRepository.assetDirectory;
+
+    Future<Map<String, dynamic>> read(String filename) async {
+      final content = await assets.loadString('$directory/$filename');
+
+      return Map<String, dynamic>.from(jsonDecode(content) as Map);
+    }
+
+    final config = await read('dynamic_traffic_config.json');
+
+    final corridorJson = await read('traffic_corridor_index.json');
+
+    final odJson = await read('traffic_od_index.json');
+
+    final version = graphRepository.datasetVersion;
+
+    for (final data in [config, corridorJson, odJson]) {
+      if (data['dataset_version'] != version) {
+        throw const FormatException('Dynamic traffic version mismatch');
+      }
+    }
+
+    if (config['real_time'] != false || config['enabled'] != true) {
+      throw const FormatException('Invalid dynamic traffic configuration');
+    }
+
+    final scenarios = <String, DynamicTrafficScenario>{};
+
+    for (final item in config['scenarios'] as List) {
+      final scenario = DynamicTrafficScenario.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      if (scenarios.containsKey(scenario.id)) {
+        throw const FormatException('Duplicate scenario ID');
+      }
+
+      scenarios[scenario.id] = scenario;
+    }
+
+    if (scenarios.length != 6 ||
+        scenarios['S00']?.isNormal != true ||
+        scenarios['S00']?.factor != 1 ||
+        scenarios['S00']?.closed != false ||
+        scenarios['S05']?.closed != true) {
+      throw const FormatException('Invalid scenario definitions');
+    }
+
+    final mapping = <String, List<String>>{};
+
+    final mappingJson = Map<String, dynamic>.from(
+      corridorJson['geometry_state_mapping'] as Map,
+    );
+
+    final mappedEdgeIds = <String>{};
+
+    for (final entry in mappingJson.entries) {
+      final ids = List<String>.from(entry.value as List);
+
+      if (ids.length != 2 || ids.toSet().length != 2) {
+        throw const FormatException('Invalid geometry-state mapping');
+      }
+
+      for (final id in ids) {
+        final edge = graphRepository.getEdge(id);
+
+        if (edge == null ||
+            !edge.isRide ||
+            edge.geometryEdgeId != entry.key ||
+            !mappedEdgeIds.add(id)) {
+          throw FormatException('Invalid mapped edge: $id');
+        }
+      }
+
+      mapping[entry.key] = ids;
+    }
+
+    if (mapping.length != corridorJson['ride_geometry_count'] ||
+        mappedEdgeIds.length != corridorJson['state_ride_edge_count']) {
+      throw const FormatException('Geometry mapping count mismatch');
+    }
+
+    final corridors = <String, TrafficCorridor>{};
+
+    for (final item in corridorJson['corridors'] as List) {
+      final corridor = TrafficCorridor.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      final sortedSeeds = corridor.selectedGeometryIds.toSet().toList()..sort();
+
+      if (sortedSeeds.isEmpty ||
+          sortedSeeds.length > 2 ||
+          sortedSeeds.length != corridor.selectedGeometryIds.length ||
+          sortedSeeds.join('|') != corridor.key ||
+          corridors.containsKey(corridor.key)) {
+        throw const FormatException('Invalid corridor key');
+      }
+
+      final affectedIds = <String>{};
+
+      for (final geometry in corridor.affectedGeometries) {
+        final expected = mapping[geometry.geometryId];
+
+        if (expected == null ||
+            !expected.toSet().containsAll(geometry.stateEdgeIds) ||
+            !affectedIds.add(geometry.geometryId)) {
+          throw FormatException(
+            'Invalid affected geometry: '
+            '${geometry.geometryId}',
+          );
+        }
+
+        for (final edgeId in geometry.stateEdgeIds) {
+          final edge = graphRepository.getEdge(edgeId)!;
+
+          if (edge.routeId != geometry.routeId ||
+              edge.direction != geometry.direction) {
+            throw const FormatException('Affected geometry route mismatch');
+          }
+        }
+      }
+
+      for (final seed in sortedSeeds) {
+        final matches = corridor.affectedGeometries.where(
+          (geometry) => geometry.geometryId == seed,
+        );
+
+        if (matches.length != 1 || matches.single.affectedRatio != 1) {
+          throw const FormatException('Seed geometry must be fully affected');
+        }
+      }
+
+      corridors[corridor.key] = corridor;
+    }
+
+    if (corridors.length != corridorJson['combination_count']) {
+      throw const FormatException('Corridor count mismatch');
+    }
+
+    for (final id in mapping.keys) {
+      if (!corridors.containsKey(id)) {
+        throw FormatException('Missing single-segment corridor: $id');
+      }
+    }
+
+    final odReferences = <String, TrafficOdReference>{};
+
+    for (final item in odJson['records'] as List) {
+      final reference = TrafficOdReference.fromJson(
+        Map<String, dynamic>.from(item as Map),
+      );
+
+      final origin = graphRepository.getLocation(reference.originId);
+
+      final destination = graphRepository.getLocation(reference.destinationId);
+
+      final corridor = corridors[reference.corridorKey];
+
+      if (origin == null ||
+          destination == null ||
+          !origin.transportCovered ||
+          !destination.transportCovered ||
+          reference.originId == reference.destinationId ||
+          reference.referenceAlgorithm != 'UCS' ||
+          !reference.referenceCost.isFinite ||
+          reference.referenceCost < 0 ||
+          corridor == null ||
+          odReferences.containsKey(reference.key)) {
+        throw FormatException('Invalid OD reference: ${reference.key}');
+      }
+
+      final seeds = reference.selectedGeometryIds.toSet();
+
+      if (seeds.length != reference.selectedGeometryIds.length ||
+          seeds.length != corridor.selectedGeometryIds.length ||
+          !seeds.containsAll(corridor.selectedGeometryIds)) {
+        throw const FormatException('OD seed mismatch');
+      }
+
+      odReferences[reference.key] = reference;
+    }
+
+    final covered = graphRepository.coveredLocations;
+
+    final expectedCount =
+        covered.length *
+        (covered.length - 1) *
+        OptimizationObjective.values.length;
+
+    if (odReferences.length != expectedCount ||
+        odReferences.length != odJson['record_count']) {
+      throw const FormatException('Incomplete OD reference index');
+    }
+
+    return DynamicTrafficRepository._(
+      assetDirectory: directory,
+      datasetVersion: version,
+      scenarios: scenarios,
+      corridors: corridors,
+      odReferences: odReferences,
+      geometryStateMapping: mapping,
+    );
+  }
+
+  int get scenarioCount => scenarios.length;
+
+  int get corridorCount => corridors.length;
+
+  int get odReferenceCount => odReferences.length;
+
+  int get selectableGeometryCount => geometryStateMapping.length;
+
+  TrafficOdReference? getReference({
+    required String originId,
+    required String destinationId,
+    required OptimizationObjective objective,
+  }) {
+    return odReferences['$originId|$destinationId|${objective.name}'];
+  }
+
+  DynamicTrafficPlan createPlan({
+    required String originId,
+    required String destinationId,
+    required OptimizationObjective objective,
+    required String scenarioId,
+  }) {
+    final scenario = scenarios[scenarioId];
+
+    if (scenario == null) {
+      throw ArgumentError('Unknown traffic scenario: $scenarioId');
+    }
+
+    final reference = getReference(
+      originId: originId,
+      destinationId: destinationId,
+      objective: objective,
+    );
+
+    if (reference == null) {
+      throw ArgumentError('Unsupported origin-destination pair');
+    }
+
+    if (scenario.isNormal) {
+      return DynamicTrafficPlan(
+        originId: originId,
+        destinationId: destinationId,
+        objective: objective,
+        scenario: scenario,
+        selectedGeometryIds: const [],
+        affectedGeometries: const [],
+      );
+    }
+
+    final corridor = corridors[reference.corridorKey]!;
+
+    return DynamicTrafficPlan(
+      originId: originId,
+      destinationId: destinationId,
+      objective: objective,
+      scenario: scenario,
+      selectedGeometryIds: reference.selectedGeometryIds,
+      affectedGeometries: corridor.affectedGeometries,
+    );
+  }
+
+  Map<String, dynamic> summary() => {
+    'dataset_version': datasetVersion,
+    'scenarios': scenarioCount,
+    'corridors': corridorCount,
+    'od_references': odReferenceCount,
+    'selectable_geometries': selectableGeometryCount,
+    'state_ride_edges': geometryStateMapping.values.fold<int>(
+      0,
+      (sum, ids) => sum + ids.length,
+    ),
+  };
+}
+
+==================================================
+FILE: lib\transport\algorithms\ucs_engine.dart
+==================================================
+STATUS: FOUND
+LINES: 152
+
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import '../models/traffic_scenario.dart';
+import 'traffic_engine.dart';
+import '../models/route_result.dart';
+import '../repositories/graph_repository.dart';
+import 'min_priority_queue.dart';
+
+class UcsEngine {
+  final GraphRepository repository;
+
+  const UcsEngine(this.repository);
+
+  RouteResult search({
+    required String originId,
+    required String destinationId,
+    OptimizationObjective objective = OptimizationObjective.distance,
+    TrafficScenario? scenario,
+    DynamicTrafficPlan? trafficPlan,
+  }) {
+    final stopwatch = Stopwatch()..start();
+
+    var expandedNodes = 0;
+
+    RouteResult failure(String reason) {
+      stopwatch.stop();
+
+      return RouteResult(
+        algorithm: 'UCS',
+        objective: objective,
+        originId: originId,
+        destinationId: destinationId,
+        found: false,
+        path: const [],
+        edges: const [],
+        totalCost: double.infinity,
+        expandedNodes: expandedNodes,
+        executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+        failureReason: reason,
+      );
+    }
+
+    final origin = repository.getLocation(originId);
+    final destination = repository.getLocation(destinationId);
+
+    if (origin == null || destination == null) {
+      return failure('LOCATION_NOT_FOUND');
+    }
+
+    if (originId == destinationId) {
+      return failure('SAME_ORIGIN_DESTINATION');
+    }
+
+    if (!origin.transportCovered || !destination.transportCovered) {
+      return failure('LOCATION_NOT_COVERED');
+    }
+
+    final start = origin.originNodeId;
+    final goal = destination.destinationNodeId;
+
+    final traffic = TrafficEngine(repository);
+    final frontier = MinPriorityQueue<String>();
+
+    final bestCost = <String, double>{start: 0};
+
+    final previousEdge = <String, GraphEdge>{};
+    final settled = <String>{};
+
+    frontier.add(start, 0);
+
+    while (frontier.isNotEmpty) {
+      final entry = frontier.removeMin();
+
+      final current = entry.value;
+      final currentCost = entry.priority;
+
+      if (currentCost > (bestCost[current] ?? double.infinity)) {
+        continue;
+      }
+
+      if (!settled.add(current)) {
+        continue;
+      }
+
+      expandedNodes++;
+
+      if (current == goal) {
+        final reversedEdges = <GraphEdge>[];
+
+        var cursor = goal;
+
+        while (cursor != start) {
+          final edge = previousEdge[cursor];
+
+          if (edge == null) {
+            return failure('PATH_RECONSTRUCTION_FAILED');
+          }
+
+          reversedEdges.add(edge);
+          cursor = edge.sourceNodeId;
+        }
+
+        final pathEdges = reversedEdges.reversed.toList();
+
+        final path = <String>[
+          start,
+          ...pathEdges.map((edge) => edge.targetNodeId),
+        ];
+
+        stopwatch.stop();
+
+        return RouteResult(
+          algorithm: 'UCS',
+          objective: objective,
+          originId: originId,
+          destinationId: destinationId,
+          found: true,
+          path: path,
+          edges: pathEdges,
+          totalCost: currentCost,
+          expandedNodes: expandedNodes,
+          executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+        );
+      }
+
+      for (final edge in traffic.outgoingEdges(
+        current,
+        scenario: scenario,
+        trafficPlan: trafficPlan,
+      )) {
+        final next = edge.targetNodeId;
+
+        if (settled.contains(next)) {
+          continue;
+        }
+
+        final newCost = currentCost + edge.cost(objective);
+
+        final oldCost = bestCost[next] ?? double.infinity;
+
+        if (newCost < oldCost) {
+          bestCost[next] = newCost;
+          previousEdge[next] = edge;
+
+          frontier.add(next, newCost);
+        }
+      }
+    }
+
+    return failure('ROUTE_NOT_FOUND');
+  }
+}
+
+==================================================
+FILE: lib\transport\algorithms\greedy_engine.dart
+==================================================
+STATUS: FOUND
+LINES: 148
+
+import '../models/dynamic_traffic_plan.dart';
+import '../models/graph_edge.dart';
+import '../models/traffic_scenario.dart';
+import 'traffic_engine.dart';
+import '../models/route_result.dart';
+import '../repositories/graph_repository.dart';
+
+import 'min_priority_queue.dart';
+import 'transport_heuristic.dart';
+
+class GreedyEngine {
+  final GraphRepository repository;
+
+  const GreedyEngine(this.repository);
+
+  RouteResult search({
+    required String originId,
+    required String destinationId,
+    OptimizationObjective objective = OptimizationObjective.distance,
+    TrafficScenario? scenario,
+    DynamicTrafficPlan? trafficPlan,
+  }) {
+    final stopwatch = Stopwatch()..start();
+
+    var expandedNodes = 0;
+
+    RouteResult failure(String reason) {
+      stopwatch.stop();
+
+      return RouteResult(
+        algorithm: 'Greedy',
+        objective: objective,
+        originId: originId,
+        destinationId: destinationId,
+        found: false,
+        path: const [],
+        edges: const [],
+        totalCost: double.infinity,
+        expandedNodes: expandedNodes,
+        executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+        failureReason: reason,
+      );
+    }
+
+    final origin = repository.getLocation(originId);
+    final destination = repository.getLocation(destinationId);
+
+    if (origin == null || destination == null) {
+      return failure('LOCATION_NOT_FOUND');
+    }
+
+    if (originId == destinationId) {
+      return failure('SAME_ORIGIN_DESTINATION');
+    }
+
+    if (!origin.transportCovered || !destination.transportCovered) {
+      return failure('LOCATION_NOT_COVERED');
+    }
+
+    final start = origin.originNodeId;
+    final goal = destination.destinationNodeId;
+
+    final traffic = TrafficEngine(repository);
+    final heuristic = TransportHeuristic(repository);
+
+    final frontier = MinPriorityQueue<String>();
+
+    final discovered = <String>{start};
+    final expanded = <String>{};
+
+    final previousEdge = <String, GraphEdge>{};
+
+    frontier.add(start, heuristic.estimate(start, goal, objective));
+
+    while (frontier.isNotEmpty) {
+      final entry = frontier.removeMin();
+      final current = entry.value;
+
+      if (!expanded.add(current)) {
+        continue;
+      }
+
+      expandedNodes++;
+
+      if (current == goal) {
+        final reversedEdges = <GraphEdge>[];
+
+        var cursor = goal;
+
+        while (cursor != start) {
+          final edge = previousEdge[cursor];
+
+          if (edge == null) {
+            return failure('PATH_RECONSTRUCTION_FAILED');
+          }
+
+          reversedEdges.add(edge);
+          cursor = edge.sourceNodeId;
+        }
+
+        final pathEdges = reversedEdges.reversed.toList();
+
+        final path = <String>[
+          start,
+          ...pathEdges.map((edge) => edge.targetNodeId),
+        ];
+
+        final totalCost = pathEdges.fold<double>(
+          0,
+          (total, edge) => total + edge.cost(objective),
+        );
+
+        stopwatch.stop();
+
+        return RouteResult(
+          algorithm: 'Greedy',
+          objective: objective,
+          originId: originId,
+          destinationId: destinationId,
+          found: true,
+          path: path,
+          edges: pathEdges,
+          totalCost: totalCost,
+          expandedNodes: expandedNodes,
+          executionTimeMs: stopwatch.elapsedMicroseconds / 1000,
+        );
+      }
+
+      for (final edge in traffic.outgoingEdges(
+        current,
+        scenario: scenario,
+        trafficPlan: trafficPlan,
+      )) {
+        final next = edge.targetNodeId;
+
+        if (!discovered.add(next)) {
+          continue;
+        }
+
+        previousEdge[next] = edge;
+
+        frontier.add(next, heuristic.estimate(next, goal, objective));
+      }
+    }
+
+    return failure('ROUTE_NOT_FOUND');
+  }
+}

@@ -1,0 +1,823 @@
+﻿SeraMove 14G.13 Test Inventory
+Generated: 12/19/2026 13:59:15
+
+====================================
+FILE: alternative_engine_test.dart
+====================================
+LINE 41: repository = await GraphRepository.load();
+LINE 57: test('$id - Three valid unique alternatives', () {
+LINE 91: test('$id - Python reference parity', () {
+LINE 111: test('$id - First alternative equals UCS optimum', () {
+LINE 127: test('$id - Pareto recommendation parity', () {
+LINE 155: test('17 - Closed edges are never used', () {
+LINE 165: test('18 - Heavy traffic retains both trade-offs', () {
+LINE 176: test('19 - Redundant transfer detection', () {
+LINE 190: test('20 - Invalid origin returns no alternatives', () {
+LINE 194: test('21 - Alternative limit is respected', () {
+LINE 204: test('22 - Distance and fare objectives supported', () {
+LINE 228: test('23 - Original graph remains unchanged', () {
+
+====================================
+FILE: alternative_engine_v110_test.dart
+====================================
+LINE 29: const scenarioIds = ['S00', 'S03', 'S04', 'S05'];
+LINE 46: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 55: for (final id in scenarioIds) {
+LINE 67: void validateJourney(RouteResult route, String scenarioId) {
+LINE 71: final scenario = graph.trafficScenarios[scenarioId]!;
+LINE 212: for (final id in scenarioIds) {
+LINE 214: test('01 - Three alternatives available', () {
+LINE 218: test('02 - Route sequence matches Colab', () {
+LINE 227: test('03 - Travel time matches Colab', () {
+LINE 235: test('04 - Valid and unique passenger journeys', () {
+LINE 245: test('05 - Rank one matches UCS optimum', () {
+LINE 267: test('06 - Pareto filtering and research export', () {
+LINE 329: 'dataset_version': graph.datasetVersion,
+LINE 330: 'scenarios': scenarioIds.length,
+
+====================================
+FILE: dynamic_route_search_service_test.dart
+====================================
+LINE 14: late DynamicRouteSearchService service;
+LINE 17: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+LINE 18: service = await DynamicRouteSearchService.load(graph);
+LINE 21: group('DynamicRouteSearchService and ReroutingEvaluation', () {
+LINE 22: test('normal scenario produces no false rerouting', () {
+LINE 27: scenarioId: 'S00',
+LINE 62: test('algorithm mode does not alter selected congestion segments', () {
+LINE 67: scenarioId: 'S03',
+LINE 75: scenarioId: 'S03',
+LINE 83: scenarioId: 'S03',
+LINE 108: test('different OD pairs select different congestion corridors', () {
+LINE 113: scenarioId: 'S03',
+LINE 134: scenarioId: 'S03',
+LINE 144: test('Greedy uses its own normal baseline instead of UCS baseline', () {
+LINE 154: scenarioId: 'S00',
+LINE 170: scenarioId: 'S00',
+LINE 186: test('Unreachable reference closure retains correct evaluation', () {
+LINE 191: scenarioId: 'S05',
+LINE 218: test('Reachable closure has valid alternative and undefined savings', () {
+LINE 223: scenarioId: 'S05',
+LINE 255: test('ReroutingEvaluation handles unavailable closure route correctly', () {
+LINE 260: scenarioId: 'S00',
+LINE 304: group('RouteSearchController v1.2.0 and legacy compatibility', () {
+LINE 305: test(
+LINE 306: 'controller initializes dynamic traffic and computes Pareto for v1.2.0',
+LINE 309: assetDirectory: 'assets/data_v1_2_0',
+LINE 326: expect(controller.dynamicTrafficPlan, isNotNull);
+LINE 342: test('controller clears stale traffic plan on input changes', () async {
+LINE 344: assetDirectory: 'assets/data_v1_2_0',
+LINE 354: expect(controller.dynamicTrafficPlan, isNotNull);
+LINE 358: expect(controller.dynamicTrafficPlan, isNull);
+LINE 366: expect(controller.dynamicTrafficPlan, isNotNull);
+LINE 368: expect(controller.dynamicTrafficPlan, isNotNull);
+LINE 372: expect(controller.dynamicTrafficPlan, isNull);
+LINE 376: test(
+LINE 381: assetDirectory: 'assets/data_v1_1_0',
+LINE 390: expect(v100.dynamicTrafficPlan, isNull);
+LINE 392: expect(v110.dynamicTrafficPlan, isNull);
+
+====================================
+FILE: dynamic_traffic_engine_test.dart
+====================================
+LINE 16: late DynamicTrafficRepository dynamicTraffic;
+LINE 20: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+LINE 21: dynamicTraffic = await DynamicTrafficRepository.load(
+LINE 28: test('normal plan does not modify any edge', () {
+LINE 33: scenarioId: 'S00',
+LINE 47: test('normal dynamic plan ignores static traffic scenario', () {
+LINE 52: scenarioId: 'S00',
+LINE 79: test('dynamic plan takes priority over static scenario', () {
+LINE 84: scenarioId: 'S03',
+LINE 100: test('partial congestion uses proportional weighting formula', () {
+LINE 110: scenarioId: 'S03',
+LINE 136: test('heavy traffic doubles time for edges with affectedRatio = 1', () {
+LINE 141: scenarioId: 'S03',
+LINE 157: test('distance, fare, and state-expanded metadata are preserved', () {
+LINE 162: scenarioId: 'S04',
+LINE 190: test('walking edges remain unaffected by dynamic traffic and closure', () {
+LINE 195: scenarioId: 'S05',
+LINE 210: test('closure removes all affected state edges from outgoingEdges', () {
+LINE 215: scenarioId: 'S05',
+LINE 233: test('static scenario compatibility is preserved for v1.1.0', () async {
+LINE 234: final v110 = await GraphRepository.load(
+LINE 235: assetDirectory: 'assets/data_v1_1_0',
+LINE 250: test('reference OD normal time matches 16.766898 and seeds', () {
+LINE 255: scenarioId: 'S00',
+LINE 261: scenarioId: 'S03',
+LINE 278: test('Reference closure is unreachable according to Python', () {
+LINE 283: scenarioId: 'S05',
+LINE 316: test('Reachable closure matches Python and avoids closed edges', () {
+LINE 321: scenarioId: 'S05',
+LINE 361: test('Yen rank 1 matches UCS optimal cost under heavy congestion', () {
+LINE 366: scenarioId: 'S03',
+LINE 399: test('Greedy preserves heuristic behavior and returns valid cost', () {
+LINE 404: scenarioId: 'S03',
+LINE 430: test('base graph weights remain unchanged after repeated searches', () {
+LINE 441: for (final scenarioId in ['S00', 'S01', 'S02', 'S03', 'S04', 'S05']) {
+LINE 446: scenarioId: scenarioId,
+LINE 479: test('closure of every ride edge for an OD yields unavailable route', () {
+LINE 484: scenarioId: 'S00',
+LINE 513: final fullBlockPlan = DynamicTrafficPlan(
+
+====================================
+FILE: dynamic_traffic_geometry_test.dart
+====================================
+LINE 12: late DynamicTrafficRepository traffic;
+LINE 16: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+LINE 18: traffic = await DynamicTrafficRepository.load(graphRepository: graph);
+LINE 27: scenarioId: scenario,
+LINE 30: test('null plan produces no overlay', () {
+LINE 34: test('normal plan produces no overlay', () {
+LINE 38: test('heavy plan contains affected geometry', () {
+LINE 46: test('geometry IDs are unique', () {
+LINE 52: test('overlay uses original network coordinates', () {
+LINE 65: test('overlay contains only ride geometry', () {
+LINE 78: test('selected seeds are marked correctly', () {
+LINE 90: test('effective factor follows overlap formula', () {
+LINE 105: test('closure preserves original geometry', () {
+LINE 119: test('closure marker belongs to original LineString', () {
+LINE 127: test('different OD produces different traffic overlay', () {
+LINE 141: scenarioId: 'S03',
+LINE 157: test('traffic geometry does not mutate graph weights', () {
+LINE 173: test('legacy geometry service accepts null dynamic plan', () async {
+LINE 174: final legacy = await GraphRepository.load(
+LINE 175: assetDirectory: 'assets/data_v1_1_0',
+
+====================================
+FILE: dynamic_traffic_repository_test.dart
+====================================
+LINE 11: late DynamicTrafficRepository traffic;
+LINE 14: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+LINE 16: traffic = await DynamicTrafficRepository.load(graphRepository: graph);
+LINE 19: test('loads dataset v1.2.0', () {
+LINE 20: expect(traffic.datasetVersion, '1.2.0');
+LINE 23: test('loads all six scenarios', () {
+LINE 27: test('loads all OD objective references', () {
+LINE 31: test('loads all selectable ride geometries', () {
+LINE 35: test('loads all state ride edge mappings', () {
+LINE 42: test('all single-segment corridors available', () {
+LINE 48: test('all covered OD and objective combinations exist', () {
+LINE 69: test('reference Rau to Mall of Serang', () {
+LINE 81: test('normal traffic has no affected edges', () {
+LINE 86: scenarioId: 'S00',
+LINE 95: test('heavy traffic selects correct seed segments', () {
+LINE 100: scenarioId: 'S03',
+LINE 108: test('both state copies receive identical ratio', () {
+LINE 113: scenarioId: 'S03',
+LINE 120: test('fully affected edge time is doubled', () {
+LINE 125: scenarioId: 'S03',
+LINE 133: test('closure marks affected edges unavailable', () {
+LINE 138: scenarioId: 'S05',
+LINE 147: test('walking edges remain unaffected', () {
+LINE 152: scenarioId: 'S04',
+LINE 161: test('all traffic ratios are valid', () {
+LINE 170: test('partial traffic uses proportional weighting', () {
+LINE 182: scenarioId: 'S03',
+LINE 197: test('all OD references create valid traffic plans', () {
+LINE 203: scenarioId: 'S03',
+LINE 212: test('all eleven routes represented in affected corridors', () {
+LINE 221: test('different OD references produce different seeds', () {
+LINE 229: test('invalid scenario is rejected', () {
+LINE 235: scenarioId: 'INVALID',
+LINE 241: test('same origin and destination rejected', () {
+LINE 247: scenarioId: 'S03',
+LINE 253: test('uncovered location rejected', () {
+LINE 259: scenarioId: 'S03',
+LINE 265: test('traffic plans do not mutate graph weights', () {
+LINE 276: scenarioId: 'S04',
+LINE 286: test('traffic plan maps are immutable', () {
+LINE 291: scenarioId: 'S03',
+LINE 300: test('repository summary is consistent', () {
+
+====================================
+FILE: final_geometry_acceptance_test.dart
+====================================
+LINE 30: test('$id - $name', () {
+LINE 46: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 48: legacy = await GraphRepository.load();
+LINE 50: geometries = await GeometryRepository.load();
+LINE 64: acceptance('G01', 'Dataset version', () => graph.datasetVersion, '1.1.0');
+LINE 162: test('G19 - Reference route final acceptance', () {
+LINE 210: test('G20 - Legacy and closure compatibility', () {
+LINE 220: legacy.datasetVersion == '1.0.0' &&
+LINE 236: 'legacy_version': legacy.datasetVersion,
+LINE 258: 'dataset_version': graph.datasetVersion,
+
+====================================
+FILE: geometry_repository_test.dart
+====================================
+LINE 27: repository = await GeometryRepository.load();
+LINE 34: test('01 - Load geometry asset', () {
+LINE 39: test('02 - Default asset path', () {
+LINE 46: test('03 - Geometry lookup', () {
+LINE 53: test('04 - Missing geometry lookup returns null', () {
+LINE 57: test('05 - Required geometry lookup', () {
+LINE 63: test('06 - Required missing geometry throws error', () {
+LINE 67: test('07 - Geometry existence check', () {
+LINE 72: test('08 - LineString distribution', () {
+LINE 76: test('09 - Point distribution', () {
+LINE 80: test('10 - Ride geometry distribution', () {
+LINE 84: test('11 - Walking geometry distribution', () {
+LINE 88: test('12 - Activity geometry distribution', () {
+LINE 92: test('13 - Coordinate count', () {
+LINE 96: test('14 - Significant connector distribution', () {
+LINE 100: test('15 - Long connector distribution', () {
+LINE 104: test('16 - Warning records retained', () {
+LINE 120: test('17 - Field verification status retained', () {
+LINE 124: test('18 - Geometry source distribution', () {
+LINE 133: test('19 - Route and direction filtering', () {
+LINE 149: test('20 - Ordered geometry batch lookup', () {
+LINE 164: test('21 - Repository map is immutable', () {
+LINE 168: test('22 - Filtered lists are immutable', () {
+LINE 172: test('23 - Summary consistency', () {
+LINE 185: test('24 - Reject duplicate geometry IDs', () async {
+LINE 189: GeometryRepository.load(bundle: bundle),
+LINE 194: test('25 - Reject invalid geometry record', () async {
+LINE 202: GeometryRepository.load(bundle: bundle),
+LINE 207: test('26 - Reject non-array JSON', () async {
+LINE 211: GeometryRepository.load(bundle: bundle),
+LINE 216: test('27 - Reject empty geometry array', () async {
+LINE 220: GeometryRepository.load(bundle: bundle),
+LINE 225: test('28 - Normalize trailing directory slash', () async {
+LINE 228: final result = await GeometryRepository.load(
+LINE 230: assetDirectory: 'assets/data_v1_1_0/',
+LINE 233: expect(result.assetDirectory, 'assets/data_v1_1_0');
+LINE 237: test('29 - Reject empty asset directory', () async {
+LINE 239: GeometryRepository.load(assetDirectory: ' '),
+LINE 244: test('30 - Reject invalid asset filename', () async {
+LINE 246: GeometryRepository.load(assetFilename: '../geometry.json'),
+LINE 251: test('31 - Reject empty geometry ID', () async {
+LINE 259: GeometryRepository.load(bundle: bundle),
+LINE 264: test('32 - Repeated lookup reuses geometry object', () {
+LINE 271: test('33 - Independent repository instances', () async {
+LINE 274: final other = await GeometryRepository.load(bundle: bundle);
+LINE 282: test('34 - Drawable network excludes all Point geometries', () {
+LINE 293: test('35 - Print geometry repository summary', () {
+
+====================================
+FILE: graph_edge_v110_test.dart
+====================================
+LINE 66: test('01 - Legacy graph retains 4408 edges', () {
+LINE 70: test('02 - Legacy edge fallback remains compatible', () {
+LINE 79: test('03 - State-expanded graph contains 4634 edges', () {
+LINE 83: test('04 - All expanded edge IDs are unique', () {
+LINE 87: test('05 - All source and target nodes exist', () {
+LINE 103: test('06 - Geometry dataset contains 4400 unique IDs', () {
+LINE 107: test('07 - All expanded edges reference valid geometries', () {
+LINE 119: test('08 - Original edge references are preserved', () {
+LINE 130: test('09 - Original source and target references are valid', () {
+LINE 141: test('10 - Every edge has a recognized state transition', () {
+LINE 157: test('11 - BOARD_NEW contains 256 boarding edges', () {
+LINE 171: test('12 - FIRST_RIDE contains 234 ride edges', () {
+LINE 186: test('13 - CONTINUE_RIDE contains 234 ride edges', () {
+LINE 197: test('14 - ALIGHT_AFTER_RIDE contains 256 alighting edges', () {
+LINE 208: test('15 - No direct alighting from newly boarded nodes', () {
+LINE 217: test('16 - FIRST_RIDE and original ride share geometry', () {
+LINE 231: test('17 - FIRST_RIDE preserves original ride weights', () {
+LINE 248: test('18 - All optimization weights are finite and nonnegative', () {
+LINE 265: test('19 - Reference route 03 has valid FIRST_RIDE transition', () {
+LINE 281: test('20 - Reference journey retains expected v1.1.0 costs', () {
+
+====================================
+FILE: graph_geometry_resolver_test.dart
+====================================
+LINE 27: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 29: legacy = await GraphRepository.load();
+LINE 31: geometries = await GeometryRepository.load();
+LINE 39: test('01 - Resolver dataset version', () {
+LINE 40: expect(resolver.datasetVersion, '1.1.0');
+LINE 43: test('02 - All graph edges mapped', () {
+LINE 47: test('03 - All geometry records referenced', () {
+LINE 51: test('04 - Shared geometry references', () {
+LINE 55: test('05 - All graph edges have geometry', () {
+LINE 61: test('06 - Unknown graph edge returns null', () {
+LINE 65: test('07 - Unknown required edge throws', () {
+LINE 72: test('08 - First ride shares original geometry object', () {
+LINE 81: test('09 - All first ride geometries share objects', () {
+LINE 99: test('10 - Geometry lookup preserves graph endpoints', () {
+LINE 111: test('11 - Geometry edge types match graph edges', () {
+LINE 119: test('12 - Route and direction consistency', () {
+LINE 134: test('13 - Geometry candidate distances match graph weights', () {
+LINE 146: test('14 - Reference route geometry order', () {
+LINE 159: test('15 - GraphEdge batch lookup', () {
+LINE 170: test('16 - Reference route distance consistency', () {
+LINE 181: test('17 - Reference route time consistency', () {
+LINE 192: test('18 - Activity points remain non-drawable', () {
+LINE 201: test('19 - Walking connectors remain separate', () {
+LINE 213: test('20 - Traffic edge references resolve to ride geometries', () {
+LINE 224: test('21 - Closure geometry references are deduplicated', () {
+LINE 237: test('22 - Unique lookup preserves first occurrence order', () {
+LINE 248: test('23 - Standard batch lookup preserves repeated edges', () {
+LINE 258: test('24 - Resolver mapping is immutable', () {
+LINE 262: test('25 - Geometry batch is immutable', () {
+LINE 268: test('26 - Legacy dataset rejects geometry integration', () {
+LINE 278: test('27 - Legacy dataset remains unchanged', () {
+LINE 279: expect(legacy.datasetVersion, '1.0.0');
+LINE 285: test('28 - Automatic geometry loading uses graph configuration', () async {
+LINE 291: expect(loaded.geometryRepository.assetDirectory, graph.assetDirectory);
+LINE 294: test('29 - Automatic loading rejects unsupported dataset', () async {
+LINE 301: test('30 - Resolver summary consistency', () {
+LINE 317: test('31 - Null and empty attributes are equivalent', () {
+LINE 324: test('32 - Valid route identifiers are preserved', () {
+LINE 330: test('33 - Different route identifiers remain different', () {
+LINE 337: test('34 - Different directions remain different', () {
+LINE 344: test('35 - Previously failing edge resolves correctly', () {
+
+====================================
+FILE: graph_node_v110_test.dart
+====================================
+LINE 35: test('01 - Legacy dataset contains 912 nodes', () {
+LINE 39: test('02 - Legacy onboard classification remains valid', () {
+LINE 43: test('03 - Legacy node fallback remains compatible', () {
+LINE 58: test('04 - State-expanded dataset contains 1168 nodes', () {
+LINE 62: test('05 - All graph node IDs are unique', () {
+LINE 66: test('06 - Origin and destination counts are preserved', () {
+LINE 72: test('07 - Waiting and alighting counts are preserved', () {
+LINE 78: test('08 - Onboard nodes are expanded to 512', () {
+LINE 82: test('09 - Newly boarded nodes total 256', () {
+LINE 86: test('10 - Ridden nodes total 256', () {
+LINE 90: test('11 - Unchanged nodes total 656', () {
+LINE 94: test('12 - All state nodes retain original references', () {
+LINE 112: test('13 - Newly boarded nodes match original ridden nodes', () {
+LINE 131: test('14 - All graph coordinates are valid', () {
+LINE 142: test('15 - Reference route 03 retains distinct journey states', () {
+
+====================================
+FILE: graph_repository_test.dart
+====================================
+LINE 16: repository = await GraphRepository.load();
+LINE 25: test('01 - Dataset version and configuration', () {
+LINE 26: expect(repository.config.datasetVersion, '1.0.0');
+LINE 36: test('02 - Total locations', () {
+LINE 40: test('03 - Transport coverage', () {
+LINE 45: test('04 - Total graph nodes', () {
+LINE 49: test('05 - Total graph edges', () {
+LINE 53: test('06 - Route IDs preserve leading zeros', () {
+LINE 69: test('07 - Node type distribution', () {
+LINE 79: test('08 - Edge type distribution', () {
+LINE 90: test('09 - Valid edge references', () {
+LINE 98: test('10 - Non-negative finite edge costs', () {
+LINE 109: test('11 - Directed adjacency integrity', () {
+LINE 127: test('12 - Origin and destination mapping', () {
+LINE 142: test('13 - Traffic scenarios', () {
+LINE 166: test('14 - Reference OD pair', () {
+LINE 182: test('15 - All covered OD pairs are reachable', () {
+LINE 224: test('16 - Boarding fare and time consistency', () {
+
+====================================
+FILE: graph_repository_v110_test.dart
+====================================
+LINE 13: legacy = await GraphRepository.load();
+LINE 15: current = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 18: test('01 - Default repository remains v1.0.0', () {
+LINE 19: expect(legacy.datasetVersion, '1.0.0');
+LINE 20: expect(legacy.assetDirectory, 'assets/data');
+LINE 25: test('02 - Legacy graph counts remain unchanged', () {
+LINE 32: test('03 - Repository loads dataset v1.1.0', () {
+LINE 33: expect(current.datasetVersion, '1.1.0');
+LINE 34: expect(current.assetDirectory, 'assets/data_v1_1_0');
+LINE 39: test('04 - Dataset v1.1.0 graph counts are correct', () {
+LINE 45: test('05 - Dataset v1.1.0 location coverage is correct', () {
+LINE 50: test('06 - Both repositories retain 11 routes', () {
+LINE 55: test('07 - All origin and destination references exist', () {
+LINE 68: test('08 - All edge endpoints exist', () {
+LINE 76: test('09 - Outgoing adjacency contains every edge exactly once', () {
+LINE 92: test('10 - Incoming adjacency contains every edge exactly once', () {
+LINE 108: test('11 - Expanded node distribution is correct', () {
+LINE 114: test('12 - Expanded edge distribution is correct', () {
+LINE 120: test('13 - Newly boarded nodes cannot alight directly', () {
+LINE 131: test('14 - All optimization weights are valid', () {
+LINE 148: test('15 - All geometry references are retained', () {
+LINE 159: test('16 - Both versions retain six traffic scenarios', () {
+LINE 164: test('17 - Closure references four expanded ride edges', () {
+LINE 176: test('18 - Metadata version matches configuration', () {
+LINE 177: expect(current.metadata['dataset_version'], current.datasetVersion);
+LINE 183: test('19 - Polda Banten coverage differs by dataset version', () {
+LINE 189: test('20 - All 2970 covered OD pairs are reachable', () {
+LINE 226: test('21 - Explicit legacy directory remains supported', () async {
+LINE 227: final repository = await GraphRepository.load(
+LINE 228: assetDirectory: 'assets/data',
+LINE 231: expect(repository.datasetVersion, '1.0.0');
+LINE 235: test('22 - Trailing slash is normalized', () async {
+LINE 236: final repository = await GraphRepository.load(
+LINE 237: assetDirectory: 'assets/data_v1_1_0/',
+LINE 240: expect(repository.datasetVersion, '1.1.0');
+LINE 242: expect(repository.assetDirectory, 'assets/data_v1_1_0');
+LINE 245: test('23 - Empty asset directory is rejected', () async {
+LINE 247: GraphRepository.load(assetDirectory: ''),
+LINE 252: test('24 - Missing dataset directory fails explicitly', () async {
+LINE 254: GraphRepository.load(assetDirectory: 'assets/nonexistent_dataset'),
+LINE 259: test('25 - Both repository versions remain independent', () {
+
+====================================
+FILE: greedy_engine_test.dart
+====================================
+LINE 21: repository = await GraphRepository.load();
+LINE 28: test('01 - Haversine identical coordinates', () {
+LINE 35: test('02 - Haversine known distance', () {
+LINE 41: test('03 - Goal heuristic equals zero', () {
+LINE 47: test('04 - Time heuristic consistency', () {
+LINE 63: test('05 - Fare heuristic by node type', () {
+LINE 81: test('Greedy reference OD - ${objective.name}', () {
+LINE 142: test('09 - Reference journey metrics', () {
+LINE 161: test('10 - Unknown location handling', () {
+LINE 168: test('11 - Same origin and destination', () {
+LINE 176: test('12 - Uncovered location handling', () {
+LINE 189: test('13 - Original graph remains unchanged', () {
+LINE 207: test('14 - Compare UCS and Greedy reference results', () {
+
+====================================
+FILE: location_group_test.dart
+====================================
+LINE 12: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_2_0');
+LINE 15: test('dataset contains five intersection groups', () {
+LINE 29: test('intersection IDs and members are preserved', () {
+LINE 50: test('covered picker retains all covered location IDs', () {
+LINE 68: test('uncovered locations cannot enter default picker', () {
+LINE 80: test('uncovered group remains available for information', () {
+LINE 94: test('search by intersection name is case insensitive', () {
+LINE 108: test('search by group ID retains its members', () {
+LINE 119: test('search by exact location ID retains identity', () {
+LINE 130: test('search supports original location names', () {
+LINE 149: test('excluded access point does not exclude entire group', () {
+LINE 164: test('selected access points have distinct display labels', () {
+LINE 180: test('grouping preserves original objects and graph references', () {
+LINE 199: test('unknown search returns no groups', () {
+LINE 209: test('legacy dataset remains compatible', () async {
+LINE 210: final legacy = await GraphRepository.load(
+LINE 211: assetDirectory: 'assets/data_v1_1_0',
+
+====================================
+FILE: model_integration_v110_test.dart
+====================================
+LINE 16: legacy = await GraphRepository.load();
+LINE 18: repository = await GraphRepository.load(
+LINE 19: assetDirectory: 'assets/data_v1_1_0',
+LINE 23: '${repository.assetDirectory}/${repository.config.geometryAsset}',
+LINE 38: test('01 - Dataset and configuration consistency', () {
+LINE 39: expect(repository.datasetVersion, '1.1.0');
+LINE 46: repository.config.datasetVersion,
+LINE 50: test('02 - Location references match graph nodes', () {
+LINE 69: test('03 - Expanded nodes match their original nodes', () {
+LINE 91: test('04 - All boarding transitions enter newly boarded state', () {
+LINE 110: test('05 - First ride transitions enter ridden state', () {
+LINE 129: test('06 - Continue ride transitions remain in ridden state', () {
+LINE 147: test('07 - Alighting is only permitted after riding', () {
+LINE 166: test('08 - Every expanded edge has an actual geometry record', () {
+LINE 182: test('09 - Geometry endpoints match original graph endpoints', () {
+LINE 195: test('10 - Geometry coordinates have valid longitude latitude order', () {
+LINE 230: test('11 - Geometry types and rendering flags are consistent', () {
+LINE 254: test('12 - First and continue ride share geometry and weights', () {
+LINE 276: test('13 - Traffic mapping matches original edge references', () {
+LINE 293: test('14 - Reference route is connected and has expected costs', () {
+LINE 337: test('15 - Legacy and new dataset remain independent', () {
+LINE 338: expect(legacy.datasetVersion, '1.0.0');
+LINE 342: expect(repository.datasetVersion, '1.1.0');
+
+====================================
+FILE: multi_algorithm_geometry_test.dart
+====================================
+LINE 22: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 159: test('UCS ${pair.$1} ${objective.name} geometry', () {
+LINE 171: test('Greedy ${pair.$1} ${objective.name} geometry', () {
+LINE 202: test('01 - Three alternatives available', () {
+LINE 206: test('02 - First alternative geometry', () {
+LINE 211: test('03 - Second alternative geometry', () {
+LINE 216: test('04 - Third alternative geometry', () {
+LINE 221: test('05 - Alternative network segments available', () {
+LINE 227: test('06 - Alternative costs are ordered', () {
+LINE 236: test('07 - First alternative matches UCS cost', () {
+LINE 246: test('08 - Alternatives have unique edge paths', () {
+LINE 254: test('09 - Alternative connectors stay separate', () {
+LINE 267: test('10 - Alternative geometry uses stored references', () {
+LINE 285: test('01 - No straight-line fallback for network dataset', () {
+LINE 294: test('02 - Geometry processing does not mutate route', () {
+LINE 320: test('03 - Network segment points are immutable', () {
+LINE 326: test('04 - Repeated geometry lookup is deterministic', () {
+LINE 337: test('05 - Repository remains unchanged after route searches', () {
+LINE 346: test('06 - Reference route graph costs remain unchanged', () {
+
+====================================
+FILE: python_dart_parity_test.dart
+====================================
+LINE 32: repository = await GraphRepository.load();
+LINE 37: test('01 - Reference dataset integrity', () {
+LINE 67: test('$pairId - $algorithm - ${objective.name}', () {
+
+====================================
+FILE: python_dart_parity_v110_test.dart
+====================================
+LINE 95: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 340: final scenarioId = row['scenario_id'].toString();
+LINE 343: scenarioId,
+LINE 348: scenario: graph.trafficScenarios[scenarioId],
+LINE 358: test('Multi OD ${row['test_id']}', () {
+LINE 370: test('Traffic ${row['test_id']}', () {
+LINE 397: test('Yen ${row['alternative_id']}', () {
+LINE 431: test('Pareto ${row['alternative_id']}', () {
+
+====================================
+FILE: route_geometry_service_test.dart
+====================================
+LINE 17: repository = await GraphRepository.load();
+LINE 39: test('01 - Origin coordinates', () {
+LINE 50: test('02 - Destination coordinates', () {
+LINE 61: test('03 - Unknown location returns null', () {
+LINE 65: test('04 - Unknown graph node returns null', () {
+LINE 69: test('05 - Graph coordinates are valid', () {
+LINE 81: test('06 - Traffic edge geometry', () {
+LINE 103: test('07 - Normal UCS route points', () {
+LINE 122: test('08 - Normal ride segments', () {
+LINE 133: test('09 - Walking segment classification', () {
+LINE 141: test('10 - Normal route has no transfer marker', () {
+LINE 149: test('11 - Heavy traffic transfer marker', () {
+LINE 158: test('12 - Normal scenario has no traffic overlay', () {
+LINE 162: test('13 - Heavy scenario has two traffic segments', () {
+LINE 173: test('14 - Closed segments remain visible as overlay', () {
+LINE 194: test('15 - Geometry does not modify algorithm results', () {
+
+====================================
+FILE: route_geometry_service_v110_test.dart
+====================================
+LINE 20: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 22: legacy = await GraphRepository.load();
+LINE 46: test('01 - Dataset version', () {
+LINE 47: expect(graph.datasetVersion, '1.1.0');
+LINE 50: test('02 - Network geometry enabled', () {
+LINE 54: test('03 - Resolver initialized', () {
+LINE 59: test('04 - Missing resolver rejects network rendering', () {
+LINE 68: test('05 - Repository identity preserved', () {
+LINE 81: test('06 - First ride geometry contains 86 points', () {
+LINE 89: test('07 - Second ride geometry contains 5 points', () {
+LINE 96: test('08 - Ride geometry source is OSM', () {
+LINE 105: test('09 - First and continued ride share coordinates', () {
+LINE 114: test('10 - All ride edges use stored network geometry', () {
+LINE 141: test('11 - Access geometry uses OSMnx', () {
+LINE 149: test('12 - Egress geometry uses OSMnx', () {
+LINE 156: test('13 - Walking network coordinates are preserved', () {
+LINE 182: test('14 - Walking network distance excludes connectors', () {
+LINE 198: test('15 - Access source connector is available', () {
+LINE 205: test('16 - Egress target connector is available', () {
+LINE 212: test('17 - Connector geometry remains unverified', () {
+LINE 227: test('18 - Ride edges do not create snap connectors', () {
+LINE 235: test('19 - Connector points match stored components', () {
+LINE 253: test('20 - Reference route found', () {
+LINE 258: test('21 - Reference graph weights preserved', () {
+LINE 267: test('22 - Route contains two ride network segments', () {
+LINE 278: test('23 - Route contains two walking network segments', () {
+LINE 289: test('24 - Route bounds include network coordinates', () {
+LINE 311: test('25 - Activity points do not become route lines', () {
+LINE 328: test('26 - Null scenario has no traffic overlay', () {
+LINE 332: test('27 - Normal scenario has no traffic overlay', () {
+LINE 336: test('28 - Congestion geometry is deduplicated', () {
+LINE 349: test('29 - Closure retains two road geometries', () {
+LINE 364: test('30 - Traffic overlay uses full road coordinates', () {
+LINE 386: test('31 - Legacy dataset remains version 1.0.0', () {
+LINE 387: expect(legacy.datasetVersion, '1.0.0');
+LINE 391: test('32 - Legacy service does not require resolver', () {
+LINE 396: test('33 - Legacy ride retains straight-line geometry', () {
+LINE 404: test('34 - Legacy route has no snap connectors', () {
+LINE 410: test('35 - Legacy route metrics remain unchanged', () {
+
+====================================
+FILE: route_search_controller_test.dart
+====================================
+LINE 27: test('01 - Dataset initialization', () {
+LINE 35: test('02 - Location coverage', () {
+LINE 46: test('03 - Traffic scenarios', () {
+LINE 49: expect(controller.scenarioId, 'S00');
+LINE 52: test('04 - Empty input is rejected', () async {
+LINE 60: test('05 - Same origin and destination', () {
+LINE 68: test('06 - Uncovered location rejected', () {
+LINE 74: test('07 - Valid location selection', () {
+LINE 84: test('08 - Swap origin and destination', () {
+LINE 94: test('09 - UCS search mode', () async {
+LINE 110: test('10 - Greedy search mode', () async {
+LINE 122: test('11 - Compare mode', () async {
+LINE 136: test('12 - Distance objective', () async {
+LINE 146: test('13 - Fare objective', () async {
+LINE 156: test('14 - Passenger fare display', () async {
+LINE 172: test('15 - Normal alternative recommendations', () async {
+LINE 186: test('16 - Heavy traffic rerouting', () async {
+LINE 202: test('17 - Closed traffic segment', () async {
+LINE 216: test('18 - Changing input clears old results', () async {
+LINE 232: test('19 - Controller reset', () async {
+LINE 249: expect(controller.scenarioId, 'S00');
+LINE 256: test('20 - Listener notification', () {
+
+====================================
+FILE: state_expanded_algorithm_test.dart
+====================================
+LINE 23: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 25: legacy = await GraphRepository.load();
+LINE 173: test('A01 - Expanded graph dimensions', () {
+LINE 179: test('A02 - Newly boarded states', () {
+LINE 183: test('A03 - Ridden states', () {
+LINE 187: test('A04 - Boarding enters newly boarded state', () {
+LINE 205: test('A05 - Newly boarded states cannot alight', () {
+LINE 216: test('A06 - First ride changes passenger state', () {
+LINE 232: test('A07 - Continued ride preserves ridden state', () {
+LINE 248: test('A08 - Alighting requires ridden state', () {
+LINE 266: test('A09 - Terminal newly boarded dead ends', () {
+LINE 274: test('A10 - All graph weights valid', () {
+LINE 298: test('B - UCS ${pair.$1} ${objective.name}', () {
+LINE 332: test('B - Greedy ${pair.$1} ${objective.name}', () {
+LINE 374: test('C01 - Reference route matches Colab', () {
+LINE 390: test('C02 - Complex distance route matches Colab', () {
+LINE 402: test('C03 - Complex time route matches Colab', () {
+LINE 417: test('C04 - Legacy compatibility preserved', () {
+LINE 424: expect(legacy.datasetVersion, '1.0.0');
+LINE 430: test('C05 - Same origin destination rejected', () {
+LINE 440: test('C06 - Repository remains unchanged', () {
+LINE 462: 'dataset_version': graph.datasetVersion,
+
+====================================
+FILE: traffic_engine_test.dart
+====================================
+LINE 42: repository = await GraphRepository.load();
+LINE 49: test('01 - Normal scenario preserves edge costs', () {
+LINE 69: test('02 - Traffic factor modifies affected edges', () {
+LINE 91: test('03 - Unaffected edges remain unchanged', () {
+LINE 103: test('04 - Closed segments are excluded', () {
+LINE 117: for (final scenarioId in expectedUcs.keys) {
+LINE 119: test('$scenarioId - $algorithm', () {
+LINE 120: final scenario = repository.getScenario(scenarioId)!;
+LINE 168: ? expectedUcs[scenarioId]!
+LINE 169: : expectedGreedy[scenarioId]!;
+LINE 174: 'scenario_id': scenarioId,
+LINE 185: '$scenarioId | $algorithm | '
+LINE 200: test('17 - UCS performs dynamic rerouting', () {
+LINE 226: test('18 - Original graph remains unchanged', () {
+LINE 254: test('19 - Normal search after traffic simulation', () {
+
+====================================
+FILE: traffic_engine_v110_test.dart
+====================================
+LINE 24: graph = await GraphRepository.load(assetDirectory: 'assets/data_v1_1_0');
+LINE 30: const scenarioIds = ['S00', 'S01', 'S02', 'S03', 'S04', 'S05'];
+LINE 60: double referenceCost(String scenarioId) {
+LINE 61: final scenario = graph.trafficScenarios[scenarioId]!;
+LINE 109: String scenarioId,
+LINE 116: final scenario = graph.trafficScenarios[scenarioId]!;
+LINE 178: for (final id in scenarioIds) {
+LINE 179: test('Traffic edge audit $id', () {
+LINE 245: for (var i = 0; i < scenarioIds.length; i++) {
+LINE 246: final id = scenarioIds[i];
+LINE 248: test('UCS traffic parity $id', () {
+LINE 276: test('Greedy traffic parity $id', () {
+LINE 309: test('Four state edges mapped to two physical edges', () {
+LINE 317: test('All congestion overlays preserve geometry', () {
+LINE 318: for (final id in scenarioIds.skip(1)) {
+LINE 330: test('Closure reroutes UCS', () {
+LINE 351: test('Base graph remains unchanged after congestion', () {
+LINE 363: test('Legacy traffic compatibility', () async {
+LINE 364: final legacy = await GraphRepository.load();
+LINE 378: test('Null scenario preserves base edges', () {
+LINE 391: 'dataset_version': graph.datasetVersion,
+
+====================================
+FILE: traffic_scenario_v110_test.dart
+====================================
+LINE 28: final records = await loadRecords(directory, 'traffic_scenarios.json');
+LINE 59: test('01 - Legacy dataset retains six scenarios', () {
+LINE 63: test('02 - Legacy scenario fallback remains compatible', () {
+LINE 74: test('03 - Dataset v1.1.0 retains six scenarios', () {
+LINE 78: test('04 - All expected scenario IDs are present', () {
+LINE 89: test('05 - All new scenarios use state-expanded graph', () {
+LINE 95: test('06 - Normal scenario does not alter travel time', () {
+LINE 102: test('07 - Traffic factors are preserved', () {
+LINE 113: test('08 - Closure scenario is correctly classified', () {
+LINE 117: test('09 - Original affected edge IDs are preserved', () {
+LINE 125: test('10 - Four expanded edges are affected', () {
+LINE 135: test('11 - Existing affectedEdgeIds matches state mapping', () {
+LINE 144: test('12 - All affected edges exist in expanded graph', () {
+LINE 152: test('13 - Only ride edges are affected', () {
+LINE 160: test('14 - FIRST_RIDE and CONTINUE_RIDE are both affected', () {
+LINE 179: test('15 - Unrelated edges remain unaffected', () {
+LINE 187: test('16 - Existing affectsEdge method supports expanded IDs', () {
+LINE 197: test('17 - Closure mapping covers both journey states', () {
+LINE 207: test('18 - Traffic mappings contain no duplicate IDs', () {
+LINE 221: test('19 - Parsed state edge mapping is immutable', () {
+LINE 230: test('20 - Effective edge mapping is immutable', () {
+
+====================================
+FILE: transit_location_v110_test.dart
+====================================
+LINE 30: test('01 - Legacy dataset retains 72 locations', () {
+LINE 34: test('02 - Legacy dataset retains 56 covered locations', () {
+LINE 38: test('03 - Legacy origin and destination fallback', () {
+LINE 52: test('04 - Dataset v1.1.0 contains 72 locations', () {
+LINE 56: test('05 - Dataset v1.1.0 contains 55 covered locations', () {
+LINE 60: test('06 - Dataset v1.1.0 contains 17 uncovered locations', () {
+LINE 64: test('07 - All v1.1.0 locations have explicit OD references', () {
+LINE 71: test('08 - Explicit references take precedence over fallback', () {
+LINE 87: test('09 - Location IDs remain unique', () {
+LINE 91: test('10 - Location coordinates remain valid', () {
+LINE 102: test('11 - Reference origin Pasar Induk Rau', () {
+LINE 109: test('12 - Reference destination Mall of Serang', () {
+LINE 116: test('13 - Polda Banten is uncovered in v1.1.0', () {
+LINE 122: test('14 - Additional JSON metadata is retained', () {
+LINE 135: test('15 - Additional metadata map cannot be modified', () {
+
+====================================
+FILE: transport_config_v110_test.dart
+====================================
+LINE 28: test('01 - Legacy dataset version remains 1.0.0', () {
+LINE 29: expect(legacyConfig.datasetVersion, '1.0.0');
+LINE 32: test('02 - Legacy geometry configuration remains disabled', () {
+LINE 38: test('03 - Legacy walking distance factor remains 1.3', () {
+LINE 42: test('04 - New dataset version is 1.1.0', () {
+LINE 43: expect(newConfig.datasetVersion, '1.1.0');
+LINE 46: test('05 - State-expanded graph configuration is enabled', () {
+LINE 51: test('06 - Geometry configuration is enabled', () {
+LINE 55: test('07 - Geometry asset is correctly registered', () async {
+LINE 65: test('08 - Geometry reference field is geometry_edge_id', () {
+LINE 69: test('09 - Geometry uses longitude latitude order', () {
+LINE 75: test('10 - Walking weights use OSMnx network distances', () {
+LINE 86: test('11 - Walking speed remains 4 km per hour', () {
+LINE 91: test('12 - At least one ride is required before alighting', () {
+LINE 97: test('13 - Traffic uses expanded edge references', () {
+LINE 105: test('14 - Fare and activity settings remain compatible', () {
+LINE 117: test('15 - Alternative recommendation limits are preserved', () {
+
+====================================
+FILE: transport_edge_geometry_test.dart
+====================================
+LINE 34: test('01 - All geometry records parsed', () {
+LINE 38: test('02 - Unique geometry identifiers', () {
+LINE 42: test('03 - LineString count', () {
+LINE 46: test('04 - Point count', () {
+LINE 50: test('05 - Total network coordinates', () {
+LINE 59: test('06 - Coordinate conversion', () {
+LINE 66: test('07 - All coordinate ranges', () {
+LINE 81: test('08 - Ride geometry count', () {
+LINE 85: test('09 - OSMnx walking geometry count', () {
+LINE 89: test('10 - Reference ride coordinates', () {
+LINE 100: test('11 - Ride geometry and graph weights remain distinct', () {
+LINE 110: test('12 - Reference access geometry', () {
+LINE 120: test('13 - Reference egress geometry', () {
+LINE 129: test('14 - Boarding activity is not rendered as a line', () {
+LINE 139: test('15 - Alighting activity is not rendered as a line', () {
+LINE 148: test('16 - Source and target connector records', () {
+LINE 154: test('17 - Significant connector count', () {
+LINE 158: test('18 - Long connector count', () {
+LINE 162: test('19 - Zero-length connector is not drawable', () {
+LINE 173: test('20 - Source connector remains separate', () {
+LINE 183: test('21 - Target connector remains separate', () {
+LINE 193: test('22 - Geometry warning preserved', () {
+LINE 202: test('23 - Field validation status preserved', () {
+LINE 208: test('24 - All geometries structurally valid', () {
+LINE 212: test('25 - All Point network geometries excluded from lines', () {
+LINE 219: test('26 - Geometry coordinate lists are immutable', () {
+LINE 232: test('27 - Reject unsupported coordinate order', () {
+LINE 240: test('28 - Reject invalid coordinate values', () {
+LINE 251: test('29 - Reject invalid geometry type', () {
+LINE 259: test('30 - Reject negative distance', () {
+LINE 267: test('31 - Reject invalid Point rendering', () {
+LINE 275: test('32 - Reject degenerate LineString', () {
+
+====================================
+FILE: ucs_engine_test.dart
+====================================
+LINE 18: repository = await GraphRepository.load();
+LINE 22: test('01 - Priority queue ordering', () {
+LINE 37: test('02 - Priority queue stable tie breaking', () {
+LINE 50: test('UCS reference OD - ${objective.name}', () {
+LINE 96: test('06 - Reference journey metrics', () {
+LINE 115: test('07 - Unknown location handling', () {
+LINE 122: test('08 - Same origin and destination', () {
+LINE 130: test('09 - Uncovered location handling', () {
+LINE 143: test('10 - Search does not modify original graph', () {
+
+====================================
+FILE: widget_test.dart
+====================================
+LINE 167: test('Data 9 lokasi dan 14 bobot Google Maps', () {
+LINE 188: test('Presisi jarak dua angka desimal', () {
+LINE 205: test('$start menuju $goal', () {
+LINE 228: test('Contoh UCS Alun-Alun menuju McDonalds', () {
+LINE 261: test('Riwayat rute baru dapat disimpan', () async {
+
+=== PUBSPEC DATASET REGISTRATION ===
+  assets:
+    - assets/data_v1_1_0/
+    - assets/data_v1_2_0/
+  # assets:
+
+=== V1.2.0 TEST CANDIDATES ===
+dynamic_route_search_service_test.dart | 14172 bytes
+dynamic_traffic_engine_test.dart | 18989 bytes
+dynamic_traffic_geometry_test.dart | 5497 bytes
+dynamic_traffic_repository_test.dart | 8612 bytes
+final_geometry_acceptance_test.dart | 8175 bytes
+geometry_repository_test.dart | 8012 bytes
+graph_geometry_resolver_test.dart | 10644 bytes
+multi_algorithm_geometry_test.dart | 10796 bytes
+python_dart_parity_test.dart | 9886 bytes
+python_dart_parity_v110_test.dart | 16501 bytes
+route_geometry_service_test.dart | 6108 bytes
+route_geometry_service_v110_test.dart | 13019 bytes
+transport_edge_geometry_test.dart | 8422 bytes
+
+14G.13 AUDIT COMPLETE

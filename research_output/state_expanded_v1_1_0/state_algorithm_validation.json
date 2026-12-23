@@ -1,0 +1,379 @@
+{
+  "stage": "Flutter 13E",
+  "dataset_version": "1.1.0",
+  "executed_algorithm_cases": 24,
+  "reachable_cases": 18,
+  "unreachable_cases": 6,
+  "valid_journeys": 18,
+  "ucs_reachable": 9,
+  "ucs_optimal": 9,
+  "greedy_reachable": 9,
+  "greedy_optimal": 5,
+  "results": [
+    {
+      "algorithm": "UCS",
+      "pair": "REFERENCE",
+      "origin_id": "N065",
+      "destination_id": "N043",
+      "objective": "distance",
+      "found": true,
+      "valid_journey": true,
+      "cost": 3.101123194076999,
+      "reference_cost": 3.101123194076999,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "REFERENCE",
+      "origin_id": "N065",
+      "destination_id": "N043",
+      "objective": "distance",
+      "found": true,
+      "valid_journey": true,
+      "cost": 3.101123194076999,
+      "reference_cost": 3.101123194076999,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "REFERENCE",
+      "origin_id": "N065",
+      "destination_id": "N043",
+      "objective": "time",
+      "found": true,
+      "valid_journey": true,
+      "cost": 16.766897571154992,
+      "reference_cost": 16.766897571154992,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "REFERENCE",
+      "origin_id": "N065",
+      "destination_id": "N043",
+      "objective": "time",
+      "found": true,
+      "valid_journey": true,
+      "cost": 16.766897571154992,
+      "reference_cost": 16.766897571154992,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "REFERENCE",
+      "origin_id": "N065",
+      "destination_id": "N043",
+      "objective": "fare",
+      "found": true,
+      "valid_journey": true,
+      "cost": 5000.0,
+      "reference_cost": 5000.0,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "REFERENCE",
+      "origin_id": "N065",
+      "destination_id": "N043",
+      "objective": "fare",
+      "found": true,
+      "valid_journey": true,
+      "cost": 5000.0,
+      "reference_cost": 5000.0,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "COMPLEX",
+      "origin_id": "N066",
+      "destination_id": "N010",
+      "objective": "distance",
+      "found": true,
+      "valid_journey": true,
+      "cost": 8.929051185415277,
+      "reference_cost": 8.929051185415277,
+      "optimal": true,
+      "routes": [
+        "05",
+        "06",
+        "05",
+        "06",
+        "02",
+        "01"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "COMPLEX",
+      "origin_id": "N066",
+      "destination_id": "N010",
+      "objective": "distance",
+      "found": true,
+      "valid_journey": true,
+      "cost": 9.029720159286637,
+      "reference_cost": 8.929051185415277,
+      "optimal": false,
+      "routes": [
+        "05",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "COMPLEX",
+      "origin_id": "N066",
+      "destination_id": "N010",
+      "objective": "time",
+      "found": true,
+      "valid_journey": true,
+      "cost": 29.277451651742407,
+      "reference_cost": 29.277451651742407,
+      "optimal": true,
+      "routes": [
+        "05",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "COMPLEX",
+      "origin_id": "N066",
+      "destination_id": "N010",
+      "objective": "time",
+      "found": true,
+      "valid_journey": true,
+      "cost": 30.616539739299586,
+      "reference_cost": 29.277451651742407,
+      "optimal": false,
+      "routes": [
+        "05",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "COMPLEX",
+      "origin_id": "N066",
+      "destination_id": "N010",
+      "objective": "fare",
+      "found": true,
+      "valid_journey": true,
+      "cost": 15000.0,
+      "reference_cost": 15000.0,
+      "optimal": true,
+      "routes": [
+        "05",
+        "06",
+        "02"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "COMPLEX",
+      "origin_id": "N066",
+      "destination_id": "N010",
+      "objective": "fare",
+      "found": true,
+      "valid_journey": true,
+      "cost": 15000.0,
+      "reference_cost": 15000.0,
+      "optimal": true,
+      "routes": [
+        "05",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "REVERSE",
+      "origin_id": "N043",
+      "destination_id": "N065",
+      "objective": "distance",
+      "found": true,
+      "valid_journey": true,
+      "cost": 3.2607095652140003,
+      "reference_cost": 3.2607095652140003,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "REVERSE",
+      "origin_id": "N043",
+      "destination_id": "N065",
+      "objective": "distance",
+      "found": true,
+      "valid_journey": true,
+      "cost": 3.2607205652140006,
+      "reference_cost": 3.2607095652140003,
+      "optimal": false,
+      "routes": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "REVERSE",
+      "origin_id": "N043",
+      "destination_id": "N065",
+      "objective": "time",
+      "found": true,
+      "valid_journey": true,
+      "cost": 21.04618918821001,
+      "reference_cost": 21.04618918821001,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "REVERSE",
+      "origin_id": "N043",
+      "destination_id": "N065",
+      "objective": "time",
+      "found": true,
+      "valid_journey": true,
+      "cost": 24.54263653821001,
+      "reference_cost": 21.04618918821001,
+      "optimal": false,
+      "routes": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "REVERSE",
+      "origin_id": "N043",
+      "destination_id": "N065",
+      "objective": "fare",
+      "found": true,
+      "valid_journey": true,
+      "cost": 5000.0,
+      "reference_cost": 5000.0,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "REVERSE",
+      "origin_id": "N043",
+      "destination_id": "N065",
+      "objective": "fare",
+      "found": true,
+      "valid_journey": true,
+      "cost": 5000.0,
+      "reference_cost": 5000.0,
+      "optimal": true,
+      "routes": [
+        "03"
+      ]
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "UNCOVERED",
+      "origin_id": "N031",
+      "destination_id": "N026",
+      "objective": "distance",
+      "found": false,
+      "valid_journey": null,
+      "cost": null,
+      "reference_cost": null,
+      "optimal": null,
+      "routes": []
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "UNCOVERED",
+      "origin_id": "N031",
+      "destination_id": "N026",
+      "objective": "distance",
+      "found": false,
+      "valid_journey": null,
+      "cost": null,
+      "reference_cost": null,
+      "optimal": null,
+      "routes": []
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "UNCOVERED",
+      "origin_id": "N031",
+      "destination_id": "N026",
+      "objective": "time",
+      "found": false,
+      "valid_journey": null,
+      "cost": null,
+      "reference_cost": null,
+      "optimal": null,
+      "routes": []
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "UNCOVERED",
+      "origin_id": "N031",
+      "destination_id": "N026",
+      "objective": "time",
+      "found": false,
+      "valid_journey": null,
+      "cost": null,
+      "reference_cost": null,
+      "optimal": null,
+      "routes": []
+    },
+    {
+      "algorithm": "UCS",
+      "pair": "UNCOVERED",
+      "origin_id": "N031",
+      "destination_id": "N026",
+      "objective": "fare",
+      "found": false,
+      "valid_journey": null,
+      "cost": null,
+      "reference_cost": null,
+      "optimal": null,
+      "routes": []
+    },
+    {
+      "algorithm": "Greedy",
+      "pair": "UNCOVERED",
+      "origin_id": "N031",
+      "destination_id": "N026",
+      "objective": "fare",
+      "found": false,
+      "valid_journey": null,
+      "cost": null,
+      "reference_cost": null,
+      "optimal": null,
+      "routes": []
+    }
+  ]
+}

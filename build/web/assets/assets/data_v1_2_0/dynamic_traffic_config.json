@@ -1,0 +1,70 @@
+{
+  "dataset_version": "1.2.0",
+  "traffic_mode": "dynamic_simulation",
+  "source": "synthetic_simulation",
+  "real_time": false,
+  "enabled": true,
+  "selection_mode": "od_objective_reference_index",
+  "reference_algorithm": "UCS",
+  "selection_policy": "longest_normal_ride_time",
+  "maximum_selected_segments": 2,
+  "corridor_index_asset": "traffic_corridor_index.json",
+  "od_index_asset": "traffic_od_index.json",
+  "affected_edge_type": "ride",
+  "affected_ratio_range": [
+    0.0,
+    1.0
+  ],
+  "time_weight_formula": "normal_time * (1 + ratio * (factor - 1))",
+  "distance_weight_changed": false,
+  "fare_weight_changed": false,
+  "closure_policy": "remove_entire_affected_state_edge",
+  "normal_scenario_has_affected_edges": false,
+  "rerouting_reference": "each_algorithm_normal_path",
+  "manual_single_segment_supported": true,
+  "arbitrary_manual_pair_supported": false,
+  "scenarios": [
+    {
+      "id": "S00",
+      "name": "Normal",
+      "scenario_key": "NORMAL",
+      "factor": 1.0,
+      "closed": false
+    },
+    {
+      "id": "S01",
+      "name": "Kemacetan Ringan",
+      "scenario_key": "LIGHT",
+      "factor": 1.3,
+      "closed": false
+    },
+    {
+      "id": "S02",
+      "name": "Kemacetan Sedang",
+      "scenario_key": "MEDIUM",
+      "factor": 1.5,
+      "closed": false
+    },
+    {
+      "id": "S03",
+      "name": "Kemacetan Berat",
+      "scenario_key": "HEAVY",
+      "factor": 2.0,
+      "closed": false
+    },
+    {
+      "id": "S04",
+      "name": "Kemacetan Sangat Berat",
+      "scenario_key": "SEVERE",
+      "factor": 3.0,
+      "closed": false
+    },
+    {
+      "id": "S05",
+      "name": "Penutupan Jalan",
+      "scenario_key": "CLOSURE",
+      "factor": 1.0,
+      "closed": true
+    }
+  ]
+}

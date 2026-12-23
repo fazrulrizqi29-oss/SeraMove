@@ -1,0 +1,21 @@
+origin_id,destination_id,direct_distance_km,distance_category,pair_id,origin_name,destination_name
+N066,N010,0.5085091556650091,Dekat,P001,Kampung Kecil Serang,Lampu Lalu Lintas 08
+N016,N033,0.11708500285731108,Dekat,P002,Lampu Lalu Lintas 14,Alun-Alun Serang
+N068,N004,0.9502500058178196,Dekat,P003,Pengadilan Agama Serang,Lampu Lalu Lintas 03
+N068,N012,0.8400806017961091,Dekat,P004,Pengadilan Agama Serang,Lampu Lalu Lintas 10
+N064,N062,0.8198021691160101,Dekat,P005,Stasiun Serang,Jalan Ahmad Yani
+N005,N004,0.6098166512217921,Dekat,P006,Lampu Lalu Lintas 04,Lampu Lalu Lintas 03
+N042,N004,0.4726947086805897,Dekat,P007,Serang Mall,Lampu Lalu Lintas 03
+N043,N067,1.8719085017317627,Sedang,P008,Mall of Serang,Rumah Sakit Budi Asih
+N031,N026,3.4168534040896597,Sedang,P009,DAMRI pool Serang Kota Baru,Polda Banten
+N042,N065,1.6839405353226258,Sedang,P010,Serang Mall,Pasar Induk Rau
+N048,N019,1.6800402978272264,Sedang,P011,RSUD Dr. Dradjat Prawiranegara,RS BHAYANGKARA BANTEN
+N073,N011,1.8894755504558747,Sedang,P012,Yumaga,Lampu Lalu Lintas 09
+N032,N011,2.255965875388133,Sedang,P013,Alun-alun Kabupaten Serang,Lampu Lalu Lintas 09
+N016,N072,2.303905072831441,Sedang,P014,Lampu Lalu Lintas 14,Simpang Ciceri
+N003,N061,4.546037596848927,Jauh,P015,Karangantu,Sawah Luhur
+N025,N042,6.39263207775862,Jauh,P016,RSUD Provinsi Banten,Serang Mall
+N068,N003,9.654922647386556,Jauh,P017,Pengadilan Agama Serang,Karangantu
+N075,N005,6.460054252798216,Jauh,P018,KP3B Palima,Lampu Lalu Lintas 04
+N032,N061,10.057287187781007,Jauh,P019,Alun-alun Kabupaten Serang,Sawah Luhur
+N017,N064,8.358165431909159,Jauh,P020,Pondok Sesantren AL INAYAH,Stasiun Serang

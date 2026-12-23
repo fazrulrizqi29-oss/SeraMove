@@ -1,0 +1,63 @@
+﻿SeraMove Python v1.2.0 Reference Audit
+Generated: 12/19/2026 14:04:31
+Dataset: C:\Users\Heru\Downloads\seramove_dataset_v1.2.0.zip
+
+=== RESEARCH RESULT FILES ===
+research_results/distance_fare_regression_results.csv | 4179569 bytes
+research_results/distance_fare_regression_summary.csv | 695 bytes
+research_results/dynamic_traffic_time_results.csv | 8926739 bytes
+research_results/dynamic_traffic_time_summary.csv | 1622 bytes
+research_results/traffic_acceptance_checklist.csv | 361 bytes
+research_results/traffic_segment_coverage.csv | 6295 bytes
+
+====================================
+FILE: research_results/dynamic_traffic_time_results.csv
+====================================
+HEADER: origin_id,destination_id,origin,destination,scenario,algorithm,objective,selected_geometries,affected_geometries,affected_state_edges,affected_routes,affected_route_count,normal_routes,normal_time,time_without_rerouting,normal_path_blocked,rerouted,closure_violation,time_saved,runtime_ms,found,valid_journey,distance_km,time_minutes,fare_general,fare_student,transfers,routes,optimal,optimality_gap_percent
+DATA ROWS: 35640
+SAMPLES:
+N002,N003,Simpang Ciceri,Karangantu,NORMAL,UCS,time,,0,0,,0,04 -> 11,27.168814,27.168814463233037,False,False,False,0.0,23.90793099993971,True,True,10.79036,27.168814,10000.0,7000.0,1.0,04 -> 11,True,0.0
+N002,N003,Simpang Ciceri,Karangantu,NORMAL,Greedy,time,,0,0,,0,02 -> 01 -> 03 -> 11,49.746962,49.74696162255727,False,False,False,0.0,1.2457019997782481,True,True,16.31641,49.746962,20000.0,14000.0,3.0,02 -> 01 -> 03 -> 11,False,83.10317851931262
+N002,N003,Simpang Ciceri,Karangantu,LIGHT,UCS,time,"TR000743, TR000643",19,38,"03, 04, 05, 06, 07, 08, 11",7,04 -> 11,27.168814,31.219774283233036,False,False,False,0.0,13.76917700008562,True,True,10.79036,31.219774,10000.0,7000.0,1.0,04 -> 11,True,0.0
+N002,N003,Simpang Ciceri,Karangantu,LIGHT,Greedy,time,"TR000743, TR000643",19,38,"03, 04, 05, 06, 07, 08, 11",7,02 -> 01 -> 03 -> 11,49.746962,53.2385704741118,False,False,False,0.0,0.8599870002399257,True,True,16.31641,53.23857,20000.0,14000.0,3.0,02 -> 01 -> 03 -> 11,False,70.5283644910434
+N002,N003,Simpang Ciceri,Karangantu,MEDIUM,UCS,time,"TR000743, TR000643",19,38,"03, 04, 05, 06, 07, 08, 11",7,04 -> 11,27.168814,33.92041416323303,False,False,False,0.0,9.390064999934111,True,True,10.79036,33.920414,10000.0,7000.0,1.0,04 -> 11,True,0.0
+
+====================================
+FILE: research_results/distance_fare_regression_results.csv
+====================================
+HEADER: origin_id,destination_id,objective,scenario,algorithm,found,valid_journey,cost,baseline_cost,rerouted,routes,distance_km,time_minutes,fare_general,fare_student,affected_state_edges,closure_violation,optimal
+DATA ROWS: 35640
+SAMPLES:
+N002,N003,distance,NORMAL,UCS,True,True,10.790254751561262,10.790254751561262,False,05 -> 04 -> 11,10.790255,31.205713,15000.0,10500.0,0,False,True
+N002,N003,distance,NORMAL,Greedy,True,True,16.31641002150382,16.31641002150382,False,02 -> 01 -> 03 -> 11,16.31641,49.746962,20000.0,14000.0,0,False,False
+N002,N003,distance,HEAVY,UCS,True,True,10.790254751561262,10.790254751561262,False,05 -> 04 -> 11,10.790255,44.708913,15000.0,10500.0,38,False,True
+N002,N003,distance,HEAVY,Greedy,True,True,16.31641002150382,16.31641002150382,False,02 -> 01 -> 03 -> 11,16.31641,61.385658,20000.0,14000.0,38,False,False
+N002,N003,distance,CLOSURE,UCS,False,,,10.790254751561262,,,,,,,38,False,
+
+====================================
+FILE: research_results/traffic_segment_coverage.csv
+====================================
+HEADER: geometry_id,route_id,direction,selected_count,affected_count
+DATA ROWS: 234
+SAMPLES:
+TR000513,01,inbound,2,20
+TR000514,01,inbound,65,1765
+TR000515,01,inbound,13,890
+TR000516,01,inbound,8,40
+TR000517,01,inbound,12,60
+
+====================================
+FILE: research_results/traffic_acceptance_checklist.csv
+====================================
+HEADER: check,status
+DATA ROWS: 11
+SAMPLES:
+All OD pairs tested,PASS
+Expected simulation count,PASS
+All normal routes reachable,PASS
+No invalid journeys,PASS
+No closure violations,PASS
+
+=== AVAILABLE PYTHON SOURCE FILES ===
+
+14G.17 AUDIT COMPLETE

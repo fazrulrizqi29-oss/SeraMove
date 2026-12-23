@@ -1,0 +1,2111 @@
+pair_id,algorithm,objective,sequence,graph_node_id,node_name,node_type
+P001,UCS,distance,1,ORIGIN_N066,Kampung Kecil Serang,origin
+P001,UCS,distance,2,WAIT_05_inbound_S013,Kampung Kecil Serang,waiting
+P001,UCS,distance,3,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P001,UCS,distance,4,EXIT_05_inbound_S013,Kampung Kecil Serang,alighting
+P001,UCS,distance,5,WAIT_06_inbound_S012,Yumaga,waiting
+P001,UCS,distance,6,BUS_06_inbound_S012,Yumaga,onboard
+P001,UCS,distance,7,EXIT_06_inbound_S012,Yumaga,alighting
+P001,UCS,distance,8,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P001,UCS,distance,9,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P001,UCS,distance,10,EXIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,alighting
+P001,UCS,distance,11,WAIT_02_outbound_S019,Alun-Alun Serang,waiting
+P001,UCS,distance,12,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P001,UCS,distance,13,EXIT_02_outbound_S019,Alun-Alun Serang,alighting
+P001,UCS,distance,14,WAIT_01_inbound_S008,Serang Mall,waiting
+P001,UCS,distance,15,BUS_01_inbound_S008,Serang Mall,onboard
+P001,UCS,distance,16,EXIT_01_inbound_S008,Serang Mall,alighting
+P001,UCS,distance,17,WAIT_02_inbound_S008,Serang Mall,waiting
+P001,UCS,distance,18,BUS_02_inbound_S008,Serang Mall,onboard
+P001,UCS,distance,19,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P001,UCS,distance,20,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P001,UCS,distance,21,EXIT_02_inbound_S010,Lampu Lalu Lintas 08,alighting
+P001,UCS,distance,22,DEST_N010,Lampu Lalu Lintas 08,destination
+P001,Greedy,distance,1,ORIGIN_N066,Kampung Kecil Serang,origin
+P001,Greedy,distance,2,WAIT_05_inbound_S013,Kampung Kecil Serang,waiting
+P001,Greedy,distance,3,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P001,Greedy,distance,4,EXIT_05_inbound_S013,Kampung Kecil Serang,alighting
+P001,Greedy,distance,5,WAIT_06_inbound_S012,Yumaga,waiting
+P001,Greedy,distance,6,BUS_06_inbound_S012,Yumaga,onboard
+P001,Greedy,distance,7,EXIT_06_inbound_S012,Yumaga,alighting
+P001,Greedy,distance,8,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P001,Greedy,distance,9,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P001,Greedy,distance,10,EXIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,alighting
+P001,Greedy,distance,11,WAIT_02_outbound_S019,Alun-Alun Serang,waiting
+P001,Greedy,distance,12,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P001,Greedy,distance,13,EXIT_02_outbound_S019,Alun-Alun Serang,alighting
+P001,Greedy,distance,14,WAIT_01_inbound_S008,Serang Mall,waiting
+P001,Greedy,distance,15,BUS_01_inbound_S008,Serang Mall,onboard
+P001,Greedy,distance,16,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P001,Greedy,distance,17,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P001,Greedy,distance,18,EXIT_01_inbound_S010,Lampu Lalu Lintas 08,alighting
+P001,Greedy,distance,19,DEST_N010,Lampu Lalu Lintas 08,destination
+P001,UCS,time,1,ORIGIN_N066,Kampung Kecil Serang,origin
+P001,UCS,time,2,WAIT_05_inbound_S013,Kampung Kecil Serang,waiting
+P001,UCS,time,3,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P001,UCS,time,4,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P001,UCS,time,5,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P001,UCS,time,6,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P001,UCS,time,7,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P001,UCS,time,8,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P001,UCS,time,9,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P001,UCS,time,10,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P001,UCS,time,11,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P001,UCS,time,12,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P001,UCS,time,13,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P001,UCS,time,14,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P001,UCS,time,15,EXIT_04_outbound_S006,Lampu Lalu Lintas 02,alighting
+P001,UCS,time,16,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P001,UCS,time,17,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P001,UCS,time,18,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P001,UCS,time,19,BUS_02_outbound_S010,McDonald's Serang,onboard
+P001,UCS,time,20,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P001,UCS,time,21,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P001,UCS,time,22,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P001,UCS,time,23,BUS_02_outbound_S014,Polres Serang,onboard
+P001,UCS,time,24,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P001,UCS,time,25,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P001,UCS,time,26,EXIT_02_outbound_S016,Lampu Lalu Lintas 08,alighting
+P001,UCS,time,27,DEST_N010,Lampu Lalu Lintas 08,destination
+P001,Greedy,time,1,ORIGIN_N066,Kampung Kecil Serang,origin
+P001,Greedy,time,2,WAIT_05_inbound_S013,Kampung Kecil Serang,waiting
+P001,Greedy,time,3,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P001,Greedy,time,4,EXIT_05_inbound_S013,Kampung Kecil Serang,alighting
+P001,Greedy,time,5,WAIT_06_inbound_S012,Yumaga,waiting
+P001,Greedy,time,6,BUS_06_inbound_S012,Yumaga,onboard
+P001,Greedy,time,7,EXIT_06_inbound_S012,Yumaga,alighting
+P001,Greedy,time,8,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P001,Greedy,time,9,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P001,Greedy,time,10,EXIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,alighting
+P001,Greedy,time,11,WAIT_02_outbound_S019,Alun-Alun Serang,waiting
+P001,Greedy,time,12,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P001,Greedy,time,13,EXIT_02_outbound_S019,Alun-Alun Serang,alighting
+P001,Greedy,time,14,WAIT_01_inbound_S008,Serang Mall,waiting
+P001,Greedy,time,15,BUS_01_inbound_S008,Serang Mall,onboard
+P001,Greedy,time,16,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P001,Greedy,time,17,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P001,Greedy,time,18,EXIT_01_inbound_S010,Lampu Lalu Lintas 08,alighting
+P001,Greedy,time,19,DEST_N010,Lampu Lalu Lintas 08,destination
+P001,UCS,fare,1,ORIGIN_N066,Kampung Kecil Serang,origin
+P001,UCS,fare,2,WAIT_05_inbound_S013,Kampung Kecil Serang,waiting
+P001,UCS,fare,3,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P001,UCS,fare,4,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P001,UCS,fare,5,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P001,UCS,fare,6,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P001,UCS,fare,7,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P001,UCS,fare,8,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P001,UCS,fare,9,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P001,UCS,fare,10,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P001,UCS,fare,11,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P001,UCS,fare,12,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P001,UCS,fare,13,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P001,UCS,fare,14,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P001,UCS,fare,15,BUS_06_outbound_S005,Lampu Lalu Lintas 09,onboard
+P001,UCS,fare,16,BUS_06_outbound_S006,McDonald's Serang,onboard
+P001,UCS,fare,17,BUS_06_outbound_S007,Lampu Lalu Lintas 10,onboard
+P001,UCS,fare,18,BUS_06_outbound_S008,Lampu Lalu Lintas 05,onboard
+P001,UCS,fare,19,BUS_06_outbound_S009,Polres Serang,onboard
+P001,UCS,fare,20,BUS_06_outbound_S010,RS Kencana Serang,onboard
+P001,UCS,fare,21,EXIT_06_outbound_S010,RS Kencana Serang,alighting
+P001,UCS,fare,22,WAIT_02_outbound_S015,RS Kencana Serang,waiting
+P001,UCS,fare,23,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P001,UCS,fare,24,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P001,UCS,fare,25,EXIT_02_outbound_S016,Lampu Lalu Lintas 08,alighting
+P001,UCS,fare,26,DEST_N010,Lampu Lalu Lintas 08,destination
+P001,Greedy,fare,1,ORIGIN_N066,Kampung Kecil Serang,origin
+P001,Greedy,fare,2,WAIT_05_inbound_S013,Kampung Kecil Serang,waiting
+P001,Greedy,fare,3,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P001,Greedy,fare,4,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P001,Greedy,fare,5,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P001,Greedy,fare,6,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P001,Greedy,fare,7,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P001,Greedy,fare,8,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P001,Greedy,fare,9,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P001,Greedy,fare,10,WAIT_04_inbound_S008,Cipocok Jaya,waiting
+P001,Greedy,fare,11,BUS_04_inbound_S008,Cipocok Jaya,onboard
+P001,Greedy,fare,12,BUS_04_inbound_S009,Terminal Pakupatan,onboard
+P001,Greedy,fare,13,EXIT_04_inbound_S009,Terminal Pakupatan,alighting
+P001,Greedy,fare,14,WAIT_02_outbound_S001,Terminal Pakupatan,waiting
+P001,Greedy,fare,15,BUS_02_outbound_S001,Terminal Pakupatan,onboard
+P001,Greedy,fare,16,BUS_02_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P001,Greedy,fare,17,BUS_02_outbound_S003,Mall of Serang,onboard
+P001,Greedy,fare,18,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P001,Greedy,fare,19,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P001,Greedy,fare,20,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P001,Greedy,fare,21,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P001,Greedy,fare,22,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P001,Greedy,fare,23,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P001,Greedy,fare,24,BUS_02_outbound_S010,McDonald's Serang,onboard
+P001,Greedy,fare,25,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P001,Greedy,fare,26,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P001,Greedy,fare,27,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P001,Greedy,fare,28,BUS_02_outbound_S014,Polres Serang,onboard
+P001,Greedy,fare,29,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P001,Greedy,fare,30,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P001,Greedy,fare,31,EXIT_02_outbound_S016,Lampu Lalu Lintas 08,alighting
+P001,Greedy,fare,32,DEST_N010,Lampu Lalu Lintas 08,destination
+P002,UCS,distance,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P002,UCS,distance,2,WAIT_02_outbound_S023,Lampu Lalu Lintas 14,waiting
+P002,UCS,distance,3,BUS_02_outbound_S023,Lampu Lalu Lintas 14,onboard
+P002,UCS,distance,4,BUS_02_outbound_S024,Jalan Ahmad Yani,onboard
+P002,UCS,distance,5,BUS_02_outbound_S025,Lampu Lalu Lintas 07,onboard
+P002,UCS,distance,6,EXIT_02_outbound_S025,Lampu Lalu Lintas 07,alighting
+P002,UCS,distance,7,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P002,UCS,distance,8,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P002,UCS,distance,9,EXIT_01_inbound_S006,Lampu Lalu Lintas 06,alighting
+P002,UCS,distance,10,WAIT_02_inbound_S006,Lampu Lalu Lintas 07,waiting
+P002,UCS,distance,11,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P002,UCS,distance,12,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P002,UCS,distance,13,EXIT_02_inbound_S007,Alun-Alun Serang,alighting
+P002,UCS,distance,14,DEST_N033,Alun-Alun Serang,destination
+P002,Greedy,distance,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P002,Greedy,distance,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P002,Greedy,distance,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P002,Greedy,distance,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P002,Greedy,distance,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P002,Greedy,distance,6,EXIT_01_inbound_S007,Alun-Alun Serang,alighting
+P002,Greedy,distance,7,DEST_N033,Alun-Alun Serang,destination
+P002,UCS,time,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P002,UCS,time,2,WAIT_02_inbound_S004,Lampu Lalu Lintas 04,waiting
+P002,UCS,time,3,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P002,UCS,time,4,BUS_02_inbound_S005,Jalan Ahmad Yani,onboard
+P002,UCS,time,5,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P002,UCS,time,6,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P002,UCS,time,7,EXIT_02_inbound_S007,Alun-Alun Serang,alighting
+P002,UCS,time,8,DEST_N033,Alun-Alun Serang,destination
+P002,Greedy,time,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P002,Greedy,time,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P002,Greedy,time,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P002,Greedy,time,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P002,Greedy,time,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P002,Greedy,time,6,EXIT_01_inbound_S007,Alun-Alun Serang,alighting
+P002,Greedy,time,7,DEST_N033,Alun-Alun Serang,destination
+P002,UCS,fare,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P002,UCS,fare,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P002,UCS,fare,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P002,UCS,fare,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P002,UCS,fare,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P002,UCS,fare,6,EXIT_01_inbound_S007,Alun-Alun Serang,alighting
+P002,UCS,fare,7,DEST_N033,Alun-Alun Serang,destination
+P002,Greedy,fare,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P002,Greedy,fare,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P002,Greedy,fare,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P002,Greedy,fare,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P002,Greedy,fare,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P002,Greedy,fare,6,EXIT_01_inbound_S007,Alun-Alun Serang,alighting
+P002,Greedy,fare,7,DEST_N033,Alun-Alun Serang,destination
+P003,UCS,distance,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P003,UCS,distance,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P003,UCS,distance,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P003,UCS,distance,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P003,UCS,distance,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P003,UCS,distance,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P003,UCS,distance,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P003,UCS,distance,8,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P003,UCS,distance,9,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P003,UCS,distance,10,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P003,UCS,distance,11,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P003,UCS,distance,12,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P003,UCS,distance,13,EXIT_06_outbound_S004,Lampu Lalu Lintas 02,alighting
+P003,UCS,distance,14,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P003,UCS,distance,15,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P003,UCS,distance,16,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P003,UCS,distance,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P003,UCS,distance,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P003,UCS,distance,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P003,UCS,distance,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P003,UCS,distance,21,BUS_02_outbound_S014,Polres Serang,onboard
+P003,UCS,distance,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P003,UCS,distance,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P003,UCS,distance,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P003,UCS,distance,25,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P003,UCS,distance,26,DEST_N004,Lampu Lalu Lintas 03,destination
+P003,Greedy,distance,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P003,Greedy,distance,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P003,Greedy,distance,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P003,Greedy,distance,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P003,Greedy,distance,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P003,Greedy,distance,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P003,Greedy,distance,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P003,Greedy,distance,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P003,Greedy,distance,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P003,Greedy,distance,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P003,Greedy,distance,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P003,Greedy,distance,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P003,Greedy,distance,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P003,Greedy,distance,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P003,Greedy,distance,15,EXIT_04_outbound_S008,McDonald's Serang,alighting
+P003,Greedy,distance,16,WAIT_02_outbound_S010,McDonald's Serang,waiting
+P003,Greedy,distance,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P003,Greedy,distance,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P003,Greedy,distance,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P003,Greedy,distance,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P003,Greedy,distance,21,BUS_02_outbound_S014,Polres Serang,onboard
+P003,Greedy,distance,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P003,Greedy,distance,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P003,Greedy,distance,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P003,Greedy,distance,25,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P003,Greedy,distance,26,DEST_N004,Lampu Lalu Lintas 03,destination
+P003,UCS,time,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P003,UCS,time,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P003,UCS,time,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P003,UCS,time,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P003,UCS,time,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P003,UCS,time,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P003,UCS,time,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P003,UCS,time,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P003,UCS,time,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P003,UCS,time,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P003,UCS,time,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P003,UCS,time,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P003,UCS,time,13,EXIT_04_outbound_S006,Lampu Lalu Lintas 02,alighting
+P003,UCS,time,14,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P003,UCS,time,15,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P003,UCS,time,16,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P003,UCS,time,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P003,UCS,time,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P003,UCS,time,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P003,UCS,time,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P003,UCS,time,21,BUS_02_outbound_S014,Polres Serang,onboard
+P003,UCS,time,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P003,UCS,time,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P003,UCS,time,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P003,UCS,time,25,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P003,UCS,time,26,DEST_N004,Lampu Lalu Lintas 03,destination
+P003,Greedy,time,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P003,Greedy,time,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P003,Greedy,time,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P003,Greedy,time,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P003,Greedy,time,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P003,Greedy,time,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P003,Greedy,time,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P003,Greedy,time,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P003,Greedy,time,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P003,Greedy,time,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P003,Greedy,time,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P003,Greedy,time,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P003,Greedy,time,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P003,Greedy,time,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P003,Greedy,time,15,EXIT_04_outbound_S008,McDonald's Serang,alighting
+P003,Greedy,time,16,WAIT_02_outbound_S010,McDonald's Serang,waiting
+P003,Greedy,time,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P003,Greedy,time,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P003,Greedy,time,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P003,Greedy,time,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P003,Greedy,time,21,BUS_02_outbound_S014,Polres Serang,onboard
+P003,Greedy,time,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P003,Greedy,time,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P003,Greedy,time,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P003,Greedy,time,25,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P003,Greedy,time,26,DEST_N004,Lampu Lalu Lintas 03,destination
+P003,UCS,fare,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P003,UCS,fare,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P003,UCS,fare,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P003,UCS,fare,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P003,UCS,fare,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P003,UCS,fare,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P003,UCS,fare,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P003,UCS,fare,8,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P003,UCS,fare,9,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P003,UCS,fare,10,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P003,UCS,fare,11,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P003,UCS,fare,12,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P003,UCS,fare,13,BUS_06_outbound_S005,Lampu Lalu Lintas 09,onboard
+P003,UCS,fare,14,BUS_06_outbound_S006,McDonald's Serang,onboard
+P003,UCS,fare,15,BUS_06_outbound_S007,Lampu Lalu Lintas 10,onboard
+P003,UCS,fare,16,BUS_06_outbound_S008,Lampu Lalu Lintas 05,onboard
+P003,UCS,fare,17,BUS_06_outbound_S009,Polres Serang,onboard
+P003,UCS,fare,18,BUS_06_outbound_S010,RS Kencana Serang,onboard
+P003,UCS,fare,19,EXIT_06_outbound_S010,RS Kencana Serang,alighting
+P003,UCS,fare,20,WAIT_02_outbound_S015,RS Kencana Serang,waiting
+P003,UCS,fare,21,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P003,UCS,fare,22,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P003,UCS,fare,23,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P003,UCS,fare,24,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P003,UCS,fare,25,DEST_N004,Lampu Lalu Lintas 03,destination
+P003,Greedy,fare,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P003,Greedy,fare,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P003,Greedy,fare,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P003,Greedy,fare,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P003,Greedy,fare,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P003,Greedy,fare,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P003,Greedy,fare,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P003,Greedy,fare,8,WAIT_04_inbound_S008,Cipocok Jaya,waiting
+P003,Greedy,fare,9,BUS_04_inbound_S008,Cipocok Jaya,onboard
+P003,Greedy,fare,10,BUS_04_inbound_S009,Terminal Pakupatan,onboard
+P003,Greedy,fare,11,EXIT_04_inbound_S009,Terminal Pakupatan,alighting
+P003,Greedy,fare,12,WAIT_02_outbound_S001,Terminal Pakupatan,waiting
+P003,Greedy,fare,13,BUS_02_outbound_S001,Terminal Pakupatan,onboard
+P003,Greedy,fare,14,BUS_02_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P003,Greedy,fare,15,BUS_02_outbound_S003,Mall of Serang,onboard
+P003,Greedy,fare,16,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P003,Greedy,fare,17,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P003,Greedy,fare,18,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P003,Greedy,fare,19,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P003,Greedy,fare,20,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P003,Greedy,fare,21,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P003,Greedy,fare,22,BUS_02_outbound_S010,McDonald's Serang,onboard
+P003,Greedy,fare,23,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P003,Greedy,fare,24,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P003,Greedy,fare,25,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P003,Greedy,fare,26,BUS_02_outbound_S014,Polres Serang,onboard
+P003,Greedy,fare,27,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P003,Greedy,fare,28,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P003,Greedy,fare,29,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P003,Greedy,fare,30,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P003,Greedy,fare,31,DEST_N004,Lampu Lalu Lintas 03,destination
+P004,UCS,distance,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P004,UCS,distance,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P004,UCS,distance,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P004,UCS,distance,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P004,UCS,distance,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P004,UCS,distance,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P004,UCS,distance,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P004,UCS,distance,8,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P004,UCS,distance,9,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P004,UCS,distance,10,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P004,UCS,distance,11,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P004,UCS,distance,12,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P004,UCS,distance,13,EXIT_06_outbound_S004,Lampu Lalu Lintas 02,alighting
+P004,UCS,distance,14,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P004,UCS,distance,15,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P004,UCS,distance,16,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P004,UCS,distance,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P004,UCS,distance,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P004,UCS,distance,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P004,UCS,distance,20,EXIT_02_outbound_S012,Lampu Lalu Lintas 10,alighting
+P004,UCS,distance,21,DEST_N012,Lampu Lalu Lintas 10,destination
+P004,Greedy,distance,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P004,Greedy,distance,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P004,Greedy,distance,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P004,Greedy,distance,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P004,Greedy,distance,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P004,Greedy,distance,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P004,Greedy,distance,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P004,Greedy,distance,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P004,Greedy,distance,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P004,Greedy,distance,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P004,Greedy,distance,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P004,Greedy,distance,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P004,Greedy,distance,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P004,Greedy,distance,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P004,Greedy,distance,15,EXIT_04_outbound_S008,McDonald's Serang,alighting
+P004,Greedy,distance,16,WAIT_02_outbound_S010,McDonald's Serang,waiting
+P004,Greedy,distance,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P004,Greedy,distance,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P004,Greedy,distance,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P004,Greedy,distance,20,EXIT_02_outbound_S012,Lampu Lalu Lintas 10,alighting
+P004,Greedy,distance,21,DEST_N012,Lampu Lalu Lintas 10,destination
+P004,UCS,time,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P004,UCS,time,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P004,UCS,time,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P004,UCS,time,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P004,UCS,time,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P004,UCS,time,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P004,UCS,time,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P004,UCS,time,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P004,UCS,time,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P004,UCS,time,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P004,UCS,time,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P004,UCS,time,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P004,UCS,time,13,EXIT_04_outbound_S006,Lampu Lalu Lintas 02,alighting
+P004,UCS,time,14,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P004,UCS,time,15,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P004,UCS,time,16,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P004,UCS,time,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P004,UCS,time,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P004,UCS,time,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P004,UCS,time,20,EXIT_02_outbound_S012,Lampu Lalu Lintas 10,alighting
+P004,UCS,time,21,DEST_N012,Lampu Lalu Lintas 10,destination
+P004,Greedy,time,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P004,Greedy,time,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P004,Greedy,time,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P004,Greedy,time,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P004,Greedy,time,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P004,Greedy,time,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P004,Greedy,time,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P004,Greedy,time,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P004,Greedy,time,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P004,Greedy,time,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P004,Greedy,time,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P004,Greedy,time,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P004,Greedy,time,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P004,Greedy,time,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P004,Greedy,time,15,EXIT_04_outbound_S008,McDonald's Serang,alighting
+P004,Greedy,time,16,WAIT_02_outbound_S010,McDonald's Serang,waiting
+P004,Greedy,time,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P004,Greedy,time,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P004,Greedy,time,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P004,Greedy,time,20,EXIT_02_outbound_S012,Lampu Lalu Lintas 10,alighting
+P004,Greedy,time,21,DEST_N012,Lampu Lalu Lintas 10,destination
+P004,UCS,fare,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P004,UCS,fare,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P004,UCS,fare,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P004,UCS,fare,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P004,UCS,fare,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P004,UCS,fare,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P004,UCS,fare,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P004,UCS,fare,8,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P004,UCS,fare,9,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P004,UCS,fare,10,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P004,UCS,fare,11,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P004,UCS,fare,12,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P004,UCS,fare,13,BUS_06_outbound_S005,Lampu Lalu Lintas 09,onboard
+P004,UCS,fare,14,BUS_06_outbound_S006,McDonald's Serang,onboard
+P004,UCS,fare,15,BUS_06_outbound_S007,Lampu Lalu Lintas 10,onboard
+P004,UCS,fare,16,EXIT_06_outbound_S007,Lampu Lalu Lintas 10,alighting
+P004,UCS,fare,17,DEST_N012,Lampu Lalu Lintas 10,destination
+P004,Greedy,fare,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P004,Greedy,fare,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P004,Greedy,fare,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P004,Greedy,fare,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P004,Greedy,fare,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P004,Greedy,fare,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P004,Greedy,fare,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P004,Greedy,fare,8,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P004,Greedy,fare,9,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P004,Greedy,fare,10,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P004,Greedy,fare,11,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P004,Greedy,fare,12,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P004,Greedy,fare,13,BUS_06_outbound_S005,Lampu Lalu Lintas 09,onboard
+P004,Greedy,fare,14,BUS_06_outbound_S006,McDonald's Serang,onboard
+P004,Greedy,fare,15,BUS_06_outbound_S007,Lampu Lalu Lintas 10,onboard
+P004,Greedy,fare,16,EXIT_06_outbound_S007,Lampu Lalu Lintas 10,alighting
+P004,Greedy,fare,17,DEST_N012,Lampu Lalu Lintas 10,destination
+P005,UCS,distance,1,ORIGIN_N064,Stasiun Serang,origin
+P005,UCS,distance,2,WAIT_05_inbound_S002,Stasiun Serang,waiting
+P005,UCS,distance,3,BUS_05_inbound_S002,Stasiun Serang,onboard
+P005,UCS,distance,4,BUS_05_inbound_S003,Serang,onboard
+P005,UCS,distance,5,BUS_05_inbound_S004,Royal Serang,onboard
+P005,UCS,distance,6,EXIT_05_inbound_S004,Royal Serang,alighting
+P005,UCS,distance,7,WAIT_02_inbound_S003,Royal Serang,waiting
+P005,UCS,distance,8,BUS_02_inbound_S003,Royal Serang,onboard
+P005,UCS,distance,9,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P005,UCS,distance,10,BUS_02_inbound_S005,Jalan Ahmad Yani,onboard
+P005,UCS,distance,11,EXIT_02_inbound_S005,Jalan Ahmad Yani,alighting
+P005,UCS,distance,12,DEST_N062,Jalan Ahmad Yani,destination
+P005,Greedy,distance,1,ORIGIN_N064,Stasiun Serang,origin
+P005,Greedy,distance,2,WAIT_01_outbound_S017,Stasiun Serang,waiting
+P005,Greedy,distance,3,BUS_01_outbound_S017,Stasiun Serang,onboard
+P005,Greedy,distance,4,BUS_01_outbound_S018,Royal Serang,onboard
+P005,Greedy,distance,5,BUS_01_outbound_S019,Serang Mall,onboard
+P005,Greedy,distance,6,BUS_01_outbound_S020,Lampu Lalu Lintas 07,onboard
+P005,Greedy,distance,7,BUS_01_outbound_S021,Jalan Ahmad Yani,onboard
+P005,Greedy,distance,8,EXIT_01_outbound_S021,Jalan Ahmad Yani,alighting
+P005,Greedy,distance,9,DEST_N062,Jalan Ahmad Yani,destination
+P005,UCS,time,1,ORIGIN_N064,Stasiun Serang,origin
+P005,UCS,time,2,WAIT_05_inbound_S002,Stasiun Serang,waiting
+P005,UCS,time,3,BUS_05_inbound_S002,Stasiun Serang,onboard
+P005,UCS,time,4,BUS_05_inbound_S003,Serang,onboard
+P005,UCS,time,5,BUS_05_inbound_S004,Royal Serang,onboard
+P005,UCS,time,6,BUS_05_inbound_S005,Pasar Lama,onboard
+P005,UCS,time,7,BUS_05_inbound_S006,Lampu Lalu Lintas 04,onboard
+P005,UCS,time,8,BUS_05_inbound_S007,Lampu Lalu Lintas 14,onboard
+P005,UCS,time,9,EXIT_05_inbound_S007,Lampu Lalu Lintas 14,alighting
+P005,UCS,time,10,DEST_N062,Jalan Ahmad Yani,destination
+P005,Greedy,time,1,ORIGIN_N064,Stasiun Serang,origin
+P005,Greedy,time,2,WAIT_01_outbound_S017,Stasiun Serang,waiting
+P005,Greedy,time,3,BUS_01_outbound_S017,Stasiun Serang,onboard
+P005,Greedy,time,4,BUS_01_outbound_S018,Royal Serang,onboard
+P005,Greedy,time,5,BUS_01_outbound_S019,Serang Mall,onboard
+P005,Greedy,time,6,BUS_01_outbound_S020,Lampu Lalu Lintas 07,onboard
+P005,Greedy,time,7,BUS_01_outbound_S021,Jalan Ahmad Yani,onboard
+P005,Greedy,time,8,EXIT_01_outbound_S021,Jalan Ahmad Yani,alighting
+P005,Greedy,time,9,DEST_N062,Jalan Ahmad Yani,destination
+P005,UCS,fare,1,ORIGIN_N064,Stasiun Serang,origin
+P005,UCS,fare,2,WAIT_01_outbound_S017,Stasiun Serang,waiting
+P005,UCS,fare,3,BUS_01_outbound_S017,Stasiun Serang,onboard
+P005,UCS,fare,4,BUS_01_outbound_S018,Royal Serang,onboard
+P005,UCS,fare,5,BUS_01_outbound_S019,Serang Mall,onboard
+P005,UCS,fare,6,BUS_01_outbound_S020,Lampu Lalu Lintas 07,onboard
+P005,UCS,fare,7,BUS_01_outbound_S021,Jalan Ahmad Yani,onboard
+P005,UCS,fare,8,EXIT_01_outbound_S021,Jalan Ahmad Yani,alighting
+P005,UCS,fare,9,DEST_N062,Jalan Ahmad Yani,destination
+P005,Greedy,fare,1,ORIGIN_N064,Stasiun Serang,origin
+P005,Greedy,fare,2,WAIT_01_outbound_S017,Stasiun Serang,waiting
+P005,Greedy,fare,3,BUS_01_outbound_S017,Stasiun Serang,onboard
+P005,Greedy,fare,4,BUS_01_outbound_S018,Royal Serang,onboard
+P005,Greedy,fare,5,BUS_01_outbound_S019,Serang Mall,onboard
+P005,Greedy,fare,6,BUS_01_outbound_S020,Lampu Lalu Lintas 07,onboard
+P005,Greedy,fare,7,BUS_01_outbound_S021,Jalan Ahmad Yani,onboard
+P005,Greedy,fare,8,EXIT_01_outbound_S021,Jalan Ahmad Yani,alighting
+P005,Greedy,fare,9,DEST_N062,Jalan Ahmad Yani,destination
+P006,UCS,distance,1,ORIGIN_N005,Lampu Lalu Lintas 04,origin
+P006,UCS,distance,2,WAIT_02_inbound_S004,Lampu Lalu Lintas 04,waiting
+P006,UCS,distance,3,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P006,UCS,distance,4,BUS_02_inbound_S005,Jalan Ahmad Yani,onboard
+P006,UCS,distance,5,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P006,UCS,distance,6,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P006,UCS,distance,7,BUS_02_inbound_S008,Serang Mall,onboard
+P006,UCS,distance,8,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,UCS,distance,9,EXIT_02_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,UCS,distance,10,WAIT_01_inbound_S009,Lampu Lalu Lintas 03,waiting
+P006,UCS,distance,11,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,UCS,distance,12,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,UCS,distance,13,WAIT_02_outbound_S017,Lampu Lalu Lintas 03,waiting
+P006,UCS,distance,14,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P006,UCS,distance,15,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P006,UCS,distance,16,DEST_N004,Lampu Lalu Lintas 03,destination
+P006,Greedy,distance,1,ORIGIN_N005,Lampu Lalu Lintas 04,origin
+P006,Greedy,distance,2,WAIT_01_inbound_S004,Lampu Lalu Lintas 04,waiting
+P006,Greedy,distance,3,BUS_01_inbound_S004,Lampu Lalu Lintas 04,onboard
+P006,Greedy,distance,4,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P006,Greedy,distance,5,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P006,Greedy,distance,6,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P006,Greedy,distance,7,BUS_01_inbound_S008,Serang Mall,onboard
+P006,Greedy,distance,8,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,Greedy,distance,9,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,Greedy,distance,10,DEST_N004,Lampu Lalu Lintas 03,destination
+P006,UCS,time,1,ORIGIN_N005,Lampu Lalu Lintas 04,origin
+P006,UCS,time,2,WAIT_02_inbound_S004,Lampu Lalu Lintas 04,waiting
+P006,UCS,time,3,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P006,UCS,time,4,BUS_02_inbound_S005,Jalan Ahmad Yani,onboard
+P006,UCS,time,5,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P006,UCS,time,6,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P006,UCS,time,7,BUS_02_inbound_S008,Serang Mall,onboard
+P006,UCS,time,8,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,UCS,time,9,EXIT_02_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,UCS,time,10,DEST_N004,Lampu Lalu Lintas 03,destination
+P006,Greedy,time,1,ORIGIN_N005,Lampu Lalu Lintas 04,origin
+P006,Greedy,time,2,WAIT_01_inbound_S004,Lampu Lalu Lintas 04,waiting
+P006,Greedy,time,3,BUS_01_inbound_S004,Lampu Lalu Lintas 04,onboard
+P006,Greedy,time,4,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P006,Greedy,time,5,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P006,Greedy,time,6,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P006,Greedy,time,7,BUS_01_inbound_S008,Serang Mall,onboard
+P006,Greedy,time,8,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,Greedy,time,9,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,Greedy,time,10,DEST_N004,Lampu Lalu Lintas 03,destination
+P006,UCS,fare,1,ORIGIN_N005,Lampu Lalu Lintas 04,origin
+P006,UCS,fare,2,WAIT_01_inbound_S004,Lampu Lalu Lintas 04,waiting
+P006,UCS,fare,3,BUS_01_inbound_S004,Lampu Lalu Lintas 04,onboard
+P006,UCS,fare,4,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P006,UCS,fare,5,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P006,UCS,fare,6,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P006,UCS,fare,7,BUS_01_inbound_S008,Serang Mall,onboard
+P006,UCS,fare,8,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,UCS,fare,9,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,UCS,fare,10,DEST_N004,Lampu Lalu Lintas 03,destination
+P006,Greedy,fare,1,ORIGIN_N005,Lampu Lalu Lintas 04,origin
+P006,Greedy,fare,2,WAIT_01_inbound_S004,Lampu Lalu Lintas 04,waiting
+P006,Greedy,fare,3,BUS_01_inbound_S004,Lampu Lalu Lintas 04,onboard
+P006,Greedy,fare,4,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P006,Greedy,fare,5,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P006,Greedy,fare,6,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P006,Greedy,fare,7,BUS_01_inbound_S008,Serang Mall,onboard
+P006,Greedy,fare,8,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P006,Greedy,fare,9,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P006,Greedy,fare,10,DEST_N004,Lampu Lalu Lintas 03,destination
+P007,UCS,distance,1,ORIGIN_N042,Serang Mall,origin
+P007,UCS,distance,2,WAIT_02_inbound_S008,Serang Mall,waiting
+P007,UCS,distance,3,BUS_02_inbound_S008,Serang Mall,onboard
+P007,UCS,distance,4,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,UCS,distance,5,EXIT_02_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,UCS,distance,6,WAIT_01_inbound_S009,Lampu Lalu Lintas 03,waiting
+P007,UCS,distance,7,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,UCS,distance,8,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,UCS,distance,9,WAIT_02_outbound_S017,Lampu Lalu Lintas 03,waiting
+P007,UCS,distance,10,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P007,UCS,distance,11,EXIT_02_outbound_S017,Lampu Lalu Lintas 03,alighting
+P007,UCS,distance,12,DEST_N004,Lampu Lalu Lintas 03,destination
+P007,Greedy,distance,1,ORIGIN_N042,Serang Mall,origin
+P007,Greedy,distance,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P007,Greedy,distance,3,BUS_01_inbound_S008,Serang Mall,onboard
+P007,Greedy,distance,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,Greedy,distance,5,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,Greedy,distance,6,DEST_N004,Lampu Lalu Lintas 03,destination
+P007,UCS,time,1,ORIGIN_N042,Serang Mall,origin
+P007,UCS,time,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P007,UCS,time,3,BUS_01_inbound_S008,Serang Mall,onboard
+P007,UCS,time,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,UCS,time,5,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,UCS,time,6,DEST_N004,Lampu Lalu Lintas 03,destination
+P007,Greedy,time,1,ORIGIN_N042,Serang Mall,origin
+P007,Greedy,time,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P007,Greedy,time,3,BUS_01_inbound_S008,Serang Mall,onboard
+P007,Greedy,time,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,Greedy,time,5,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,Greedy,time,6,DEST_N004,Lampu Lalu Lintas 03,destination
+P007,UCS,fare,1,ORIGIN_N042,Serang Mall,origin
+P007,UCS,fare,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P007,UCS,fare,3,BUS_01_inbound_S008,Serang Mall,onboard
+P007,UCS,fare,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,UCS,fare,5,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,UCS,fare,6,DEST_N004,Lampu Lalu Lintas 03,destination
+P007,Greedy,fare,1,ORIGIN_N042,Serang Mall,origin
+P007,Greedy,fare,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P007,Greedy,fare,3,BUS_01_inbound_S008,Serang Mall,onboard
+P007,Greedy,fare,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P007,Greedy,fare,5,EXIT_01_inbound_S009,Lampu Lalu Lintas 03,alighting
+P007,Greedy,fare,6,DEST_N004,Lampu Lalu Lintas 03,destination
+P008,UCS,distance,1,ORIGIN_N043,Mall of Serang,origin
+P008,UCS,distance,2,WAIT_01_inbound_S022,Mall of Serang,waiting
+P008,UCS,distance,3,BUS_01_inbound_S022,Mall of Serang,onboard
+P008,UCS,distance,4,EXIT_01_inbound_S022,Mall of Serang,alighting
+P008,UCS,distance,5,WAIT_02_outbound_S004,RS Sari Asih Serang,waiting
+P008,UCS,distance,6,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P008,UCS,distance,7,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P008,UCS,distance,8,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P008,UCS,distance,9,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P008,UCS,distance,10,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P008,UCS,distance,11,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P008,UCS,distance,12,BUS_02_outbound_S010,McDonald's Serang,onboard
+P008,UCS,distance,13,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P008,UCS,distance,14,EXIT_02_outbound_S011,Rumah Sakit Budi Asih,alighting
+P008,UCS,distance,15,DEST_N067,Rumah Sakit Budi Asih,destination
+P008,Greedy,distance,1,ORIGIN_N043,Mall of Serang,origin
+P008,Greedy,distance,2,WAIT_01_inbound_S022,Mall of Serang,waiting
+P008,Greedy,distance,3,BUS_01_inbound_S022,Mall of Serang,onboard
+P008,Greedy,distance,4,EXIT_01_inbound_S022,Mall of Serang,alighting
+P008,Greedy,distance,5,WAIT_02_outbound_S004,RS Sari Asih Serang,waiting
+P008,Greedy,distance,6,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P008,Greedy,distance,7,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P008,Greedy,distance,8,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P008,Greedy,distance,9,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P008,Greedy,distance,10,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P008,Greedy,distance,11,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P008,Greedy,distance,12,BUS_02_outbound_S010,McDonald's Serang,onboard
+P008,Greedy,distance,13,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P008,Greedy,distance,14,EXIT_02_outbound_S011,Rumah Sakit Budi Asih,alighting
+P008,Greedy,distance,15,DEST_N067,Rumah Sakit Budi Asih,destination
+P008,UCS,time,1,ORIGIN_N043,Mall of Serang,origin
+P008,UCS,time,2,WAIT_02_outbound_S003,Mall of Serang,waiting
+P008,UCS,time,3,BUS_02_outbound_S003,Mall of Serang,onboard
+P008,UCS,time,4,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P008,UCS,time,5,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P008,UCS,time,6,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P008,UCS,time,7,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P008,UCS,time,8,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P008,UCS,time,9,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P008,UCS,time,10,BUS_02_outbound_S010,McDonald's Serang,onboard
+P008,UCS,time,11,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P008,UCS,time,12,EXIT_02_outbound_S011,Rumah Sakit Budi Asih,alighting
+P008,UCS,time,13,DEST_N067,Rumah Sakit Budi Asih,destination
+P008,Greedy,time,1,ORIGIN_N043,Mall of Serang,origin
+P008,Greedy,time,2,WAIT_01_inbound_S022,Mall of Serang,waiting
+P008,Greedy,time,3,BUS_01_inbound_S022,Mall of Serang,onboard
+P008,Greedy,time,4,EXIT_01_inbound_S022,Mall of Serang,alighting
+P008,Greedy,time,5,WAIT_02_outbound_S004,RS Sari Asih Serang,waiting
+P008,Greedy,time,6,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P008,Greedy,time,7,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P008,Greedy,time,8,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P008,Greedy,time,9,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P008,Greedy,time,10,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P008,Greedy,time,11,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P008,Greedy,time,12,BUS_02_outbound_S010,McDonald's Serang,onboard
+P008,Greedy,time,13,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P008,Greedy,time,14,EXIT_02_outbound_S011,Rumah Sakit Budi Asih,alighting
+P008,Greedy,time,15,DEST_N067,Rumah Sakit Budi Asih,destination
+P008,UCS,fare,1,ORIGIN_N043,Mall of Serang,origin
+P008,UCS,fare,2,WAIT_02_outbound_S003,Mall of Serang,waiting
+P008,UCS,fare,3,BUS_02_outbound_S003,Mall of Serang,onboard
+P008,UCS,fare,4,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P008,UCS,fare,5,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P008,UCS,fare,6,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P008,UCS,fare,7,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P008,UCS,fare,8,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P008,UCS,fare,9,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P008,UCS,fare,10,BUS_02_outbound_S010,McDonald's Serang,onboard
+P008,UCS,fare,11,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P008,UCS,fare,12,EXIT_02_outbound_S011,Rumah Sakit Budi Asih,alighting
+P008,UCS,fare,13,DEST_N067,Rumah Sakit Budi Asih,destination
+P008,Greedy,fare,1,ORIGIN_N043,Mall of Serang,origin
+P008,Greedy,fare,2,WAIT_02_outbound_S003,Mall of Serang,waiting
+P008,Greedy,fare,3,BUS_02_outbound_S003,Mall of Serang,onboard
+P008,Greedy,fare,4,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P008,Greedy,fare,5,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P008,Greedy,fare,6,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P008,Greedy,fare,7,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P008,Greedy,fare,8,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P008,Greedy,fare,9,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P008,Greedy,fare,10,BUS_02_outbound_S010,McDonald's Serang,onboard
+P008,Greedy,fare,11,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P008,Greedy,fare,12,EXIT_02_outbound_S011,Rumah Sakit Budi Asih,alighting
+P008,Greedy,fare,13,DEST_N067,Rumah Sakit Budi Asih,destination
+P009,UCS,distance,1,ORIGIN_N031,DAMRI pool Serang Kota Baru,origin
+P009,UCS,distance,2,WAIT_02_outbound_S002,DAMRI pool Serang Kota Baru,waiting
+P009,UCS,distance,3,BUS_02_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P009,UCS,distance,4,BUS_02_outbound_S003,Mall of Serang,onboard
+P009,UCS,distance,5,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P009,UCS,distance,6,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P009,UCS,distance,7,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P009,UCS,distance,8,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P009,UCS,distance,9,EXIT_02_outbound_S007,IAIN SMH Banten,alighting
+P009,UCS,distance,10,WAIT_04_inbound_S006,IAIN SMH Banten,waiting
+P009,UCS,distance,11,BUS_04_inbound_S006,IAIN SMH Banten,onboard
+P009,UCS,distance,12,BUS_04_inbound_S007,Simpang Ciceri,onboard
+P009,UCS,distance,13,BUS_04_inbound_S008,Cipocok Jaya,onboard
+P009,UCS,distance,14,EXIT_04_inbound_S008,Cipocok Jaya,alighting
+P009,UCS,distance,15,WAIT_09_inbound_S001,Cipocok Jaya,waiting
+P009,UCS,distance,16,BUS_09_inbound_S001,Cipocok Jaya,onboard
+P009,UCS,distance,17,BUS_09_inbound_S002,Polda Banten,onboard
+P009,UCS,distance,18,EXIT_09_inbound_S002,Polda Banten,alighting
+P009,UCS,distance,19,DEST_N026,Polda Banten,destination
+P009,Greedy,distance,1,ORIGIN_N031,DAMRI pool Serang Kota Baru,origin
+P009,Greedy,distance,2,WAIT_01_inbound_S024,DAMRI pool Serang Kota Baru,waiting
+P009,Greedy,distance,3,BUS_01_inbound_S024,DAMRI pool Serang Kota Baru,onboard
+P009,Greedy,distance,4,BUS_01_inbound_S025,Terminal Pakupatan,onboard
+P009,Greedy,distance,5,EXIT_01_inbound_S025,Terminal Pakupatan,alighting
+P009,Greedy,distance,6,WAIT_04_outbound_S001,Terminal Pakupatan,waiting
+P009,Greedy,distance,7,BUS_04_outbound_S001,Terminal Pakupatan,onboard
+P009,Greedy,distance,8,BUS_04_outbound_S002,Universitas Pamulang Kampus Serang,onboard
+P009,Greedy,distance,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P009,Greedy,distance,10,EXIT_04_outbound_S003,Cipocok Jaya,alighting
+P009,Greedy,distance,11,WAIT_09_inbound_S001,Cipocok Jaya,waiting
+P009,Greedy,distance,12,BUS_09_inbound_S001,Cipocok Jaya,onboard
+P009,Greedy,distance,13,BUS_09_inbound_S002,Polda Banten,onboard
+P009,Greedy,distance,14,EXIT_09_inbound_S002,Polda Banten,alighting
+P009,Greedy,distance,15,DEST_N026,Polda Banten,destination
+P009,UCS,time,1,ORIGIN_N031,DAMRI pool Serang Kota Baru,origin
+P009,UCS,time,2,WAIT_01_inbound_S024,DAMRI pool Serang Kota Baru,waiting
+P009,UCS,time,3,BUS_01_inbound_S024,DAMRI pool Serang Kota Baru,onboard
+P009,UCS,time,4,BUS_01_inbound_S025,Terminal Pakupatan,onboard
+P009,UCS,time,5,EXIT_01_inbound_S025,Terminal Pakupatan,alighting
+P009,UCS,time,6,WAIT_10_outbound_S001,Terminal Pakupatan,waiting
+P009,UCS,time,7,BUS_10_outbound_S001,Terminal Pakupatan,onboard
+P009,UCS,time,8,BUS_10_outbound_S002,Universitas Pamulang Kampus Serang,onboard
+P009,UCS,time,9,BUS_10_outbound_S003,Polda Banten,onboard
+P009,UCS,time,10,EXIT_10_outbound_S003,Polda Banten,alighting
+P009,UCS,time,11,DEST_N026,Polda Banten,destination
+P009,Greedy,time,1,ORIGIN_N031,DAMRI pool Serang Kota Baru,origin
+P009,Greedy,time,2,WAIT_01_inbound_S024,DAMRI pool Serang Kota Baru,waiting
+P009,Greedy,time,3,BUS_01_inbound_S024,DAMRI pool Serang Kota Baru,onboard
+P009,Greedy,time,4,BUS_01_inbound_S025,Terminal Pakupatan,onboard
+P009,Greedy,time,5,EXIT_01_inbound_S025,Terminal Pakupatan,alighting
+P009,Greedy,time,6,WAIT_04_outbound_S001,Terminal Pakupatan,waiting
+P009,Greedy,time,7,BUS_04_outbound_S001,Terminal Pakupatan,onboard
+P009,Greedy,time,8,BUS_04_outbound_S002,Universitas Pamulang Kampus Serang,onboard
+P009,Greedy,time,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P009,Greedy,time,10,EXIT_04_outbound_S003,Cipocok Jaya,alighting
+P009,Greedy,time,11,WAIT_09_inbound_S001,Cipocok Jaya,waiting
+P009,Greedy,time,12,BUS_09_inbound_S001,Cipocok Jaya,onboard
+P009,Greedy,time,13,BUS_09_inbound_S002,Polda Banten,onboard
+P009,Greedy,time,14,EXIT_09_inbound_S002,Polda Banten,alighting
+P009,Greedy,time,15,DEST_N026,Polda Banten,destination
+P009,UCS,fare,1,ORIGIN_N031,DAMRI pool Serang Kota Baru,origin
+P009,UCS,fare,2,WAIT_01_inbound_S024,DAMRI pool Serang Kota Baru,waiting
+P009,UCS,fare,3,BUS_01_inbound_S024,DAMRI pool Serang Kota Baru,onboard
+P009,UCS,fare,4,BUS_01_inbound_S025,Terminal Pakupatan,onboard
+P009,UCS,fare,5,EXIT_01_inbound_S025,Terminal Pakupatan,alighting
+P009,UCS,fare,6,WAIT_09_outbound_S001,Terminal Pakupatan,waiting
+P009,UCS,fare,7,BUS_09_outbound_S001,Terminal Pakupatan,onboard
+P009,UCS,fare,8,BUS_09_outbound_S002,Universitas Pamulang Kampus Serang,onboard
+P009,UCS,fare,9,BUS_09_outbound_S003,Polda Banten,onboard
+P009,UCS,fare,10,EXIT_09_outbound_S003,Polda Banten,alighting
+P009,UCS,fare,11,DEST_N026,Polda Banten,destination
+P009,Greedy,fare,1,ORIGIN_N031,DAMRI pool Serang Kota Baru,origin
+P009,Greedy,fare,2,WAIT_01_inbound_S024,DAMRI pool Serang Kota Baru,waiting
+P009,Greedy,fare,3,BUS_01_inbound_S024,DAMRI pool Serang Kota Baru,onboard
+P009,Greedy,fare,4,BUS_01_inbound_S025,Terminal Pakupatan,onboard
+P009,Greedy,fare,5,EXIT_01_inbound_S025,Terminal Pakupatan,alighting
+P009,Greedy,fare,6,WAIT_09_outbound_S001,Terminal Pakupatan,waiting
+P009,Greedy,fare,7,BUS_09_outbound_S001,Terminal Pakupatan,onboard
+P009,Greedy,fare,8,BUS_09_outbound_S002,Universitas Pamulang Kampus Serang,onboard
+P009,Greedy,fare,9,BUS_09_outbound_S003,Polda Banten,onboard
+P009,Greedy,fare,10,EXIT_09_outbound_S003,Polda Banten,alighting
+P009,Greedy,fare,11,DEST_N026,Polda Banten,destination
+P010,UCS,distance,1,ORIGIN_N042,Serang Mall,origin
+P010,UCS,distance,2,WAIT_01_outbound_S019,Serang Mall,waiting
+P010,UCS,distance,3,BUS_01_outbound_S019,Serang Mall,onboard
+P010,UCS,distance,4,EXIT_01_outbound_S019,Serang Mall,alighting
+P010,UCS,distance,5,WAIT_05_outbound_S013,Royal Serang,waiting
+P010,UCS,distance,6,BUS_05_outbound_S013,Royal Serang,onboard
+P010,UCS,distance,7,BUS_05_outbound_S014,Pasar Lama,onboard
+P010,UCS,distance,8,BUS_05_outbound_S015,Pasar Induk Rau,onboard
+P010,UCS,distance,9,EXIT_05_outbound_S015,Pasar Induk Rau,alighting
+P010,UCS,distance,10,DEST_N065,Pasar Induk Rau,destination
+P010,Greedy,distance,1,ORIGIN_N042,Serang Mall,origin
+P010,Greedy,distance,2,WAIT_01_outbound_S019,Serang Mall,waiting
+P010,Greedy,distance,3,BUS_01_outbound_S019,Serang Mall,onboard
+P010,Greedy,distance,4,EXIT_01_outbound_S019,Serang Mall,alighting
+P010,Greedy,distance,5,WAIT_05_outbound_S013,Royal Serang,waiting
+P010,Greedy,distance,6,BUS_05_outbound_S013,Royal Serang,onboard
+P010,Greedy,distance,7,BUS_05_outbound_S014,Pasar Lama,onboard
+P010,Greedy,distance,8,BUS_05_outbound_S015,Pasar Induk Rau,onboard
+P010,Greedy,distance,9,EXIT_05_outbound_S015,Pasar Induk Rau,alighting
+P010,Greedy,distance,10,DEST_N065,Pasar Induk Rau,destination
+P010,UCS,time,1,ORIGIN_N042,Serang Mall,origin
+P010,UCS,time,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P010,UCS,time,3,BUS_01_inbound_S008,Serang Mall,onboard
+P010,UCS,time,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P010,UCS,time,5,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P010,UCS,time,6,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P010,UCS,time,7,BUS_01_inbound_S012,Polres Serang,onboard
+P010,UCS,time,8,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P010,UCS,time,9,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P010,UCS,time,10,BUS_01_inbound_S015,McDonald's Serang,onboard
+P010,UCS,time,11,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P010,UCS,time,12,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P010,UCS,time,13,WAIT_04_outbound_S007,Lampu Lalu Lintas 09,waiting
+P010,UCS,time,14,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P010,UCS,time,15,BUS_04_outbound_S008,McDonald's Serang,onboard
+P010,UCS,time,16,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P010,UCS,time,17,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P010,UCS,time,18,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P010,UCS,time,19,DEST_N065,Pasar Induk Rau,destination
+P010,Greedy,time,1,ORIGIN_N042,Serang Mall,origin
+P010,Greedy,time,2,WAIT_01_outbound_S019,Serang Mall,waiting
+P010,Greedy,time,3,BUS_01_outbound_S019,Serang Mall,onboard
+P010,Greedy,time,4,EXIT_01_outbound_S019,Serang Mall,alighting
+P010,Greedy,time,5,WAIT_05_outbound_S013,Royal Serang,waiting
+P010,Greedy,time,6,BUS_05_outbound_S013,Royal Serang,onboard
+P010,Greedy,time,7,BUS_05_outbound_S014,Pasar Lama,onboard
+P010,Greedy,time,8,BUS_05_outbound_S015,Pasar Induk Rau,onboard
+P010,Greedy,time,9,EXIT_05_outbound_S015,Pasar Induk Rau,alighting
+P010,Greedy,time,10,DEST_N065,Pasar Induk Rau,destination
+P010,UCS,fare,1,ORIGIN_N042,Serang Mall,origin
+P010,UCS,fare,2,WAIT_02_inbound_S008,Serang Mall,waiting
+P010,UCS,fare,3,BUS_02_inbound_S008,Serang Mall,onboard
+P010,UCS,fare,4,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P010,UCS,fare,5,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P010,UCS,fare,6,BUS_02_inbound_S011,RS Kencana Serang,onboard
+P010,UCS,fare,7,BUS_02_inbound_S012,Polres Serang,onboard
+P010,UCS,fare,8,BUS_02_inbound_S013,Lampu Lalu Lintas 05,onboard
+P010,UCS,fare,9,BUS_02_inbound_S014,Rumah Sakit Budi Asih,onboard
+P010,UCS,fare,10,BUS_02_inbound_S015,McDonald's Serang,onboard
+P010,UCS,fare,11,BUS_02_inbound_S016,Lampu Lalu Lintas 09,onboard
+P010,UCS,fare,12,BUS_02_inbound_S017,Lampu Lalu Lintas 02,onboard
+P010,UCS,fare,13,BUS_02_inbound_S018,IAIN SMH Banten,onboard
+P010,UCS,fare,14,BUS_02_inbound_S019,Stadion Maulana Yusuf,onboard
+P010,UCS,fare,15,BUS_02_inbound_S020,KANDANG ELANG B'Circle,onboard
+P010,UCS,fare,16,BUS_02_inbound_S021,Mall of Serang,onboard
+P010,UCS,fare,17,EXIT_02_inbound_S021,Mall of Serang,alighting
+P010,UCS,fare,18,WAIT_03_outbound_S004,RS Sari Asih Serang,waiting
+P010,UCS,fare,19,BUS_03_outbound_S004,RS Sari Asih Serang,onboard
+P010,UCS,fare,20,BUS_03_outbound_S005,Pasar Induk Rau,onboard
+P010,UCS,fare,21,EXIT_03_outbound_S005,Pasar Induk Rau,alighting
+P010,UCS,fare,22,DEST_N065,Pasar Induk Rau,destination
+P010,Greedy,fare,1,ORIGIN_N042,Serang Mall,origin
+P010,Greedy,fare,2,WAIT_01_inbound_S008,Serang Mall,waiting
+P010,Greedy,fare,3,BUS_01_inbound_S008,Serang Mall,onboard
+P010,Greedy,fare,4,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P010,Greedy,fare,5,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P010,Greedy,fare,6,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P010,Greedy,fare,7,EXIT_01_inbound_S011,RS Kencana Serang,alighting
+P010,Greedy,fare,8,WAIT_05_outbound_S010,RS Kencana Serang,waiting
+P010,Greedy,fare,9,BUS_05_outbound_S010,RS Kencana Serang,onboard
+P010,Greedy,fare,10,BUS_05_outbound_S011,Serang,onboard
+P010,Greedy,fare,11,BUS_05_outbound_S012,Stasiun Serang,onboard
+P010,Greedy,fare,12,BUS_05_outbound_S013,Royal Serang,onboard
+P010,Greedy,fare,13,BUS_05_outbound_S014,Pasar Lama,onboard
+P010,Greedy,fare,14,BUS_05_outbound_S015,Pasar Induk Rau,onboard
+P010,Greedy,fare,15,EXIT_05_outbound_S015,Pasar Induk Rau,alighting
+P010,Greedy,fare,16,DEST_N065,Pasar Induk Rau,destination
+P011,UCS,distance,1,ORIGIN_N048,RSUD Dr. Dradjat Prawiranegara,origin
+P011,UCS,distance,2,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P011,UCS,distance,3,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P011,UCS,distance,4,BUS_05_inbound_S012,Yumaga,onboard
+P011,UCS,distance,5,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P011,UCS,distance,6,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P011,UCS,distance,7,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P011,UCS,distance,8,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P011,UCS,distance,9,EXIT_05_inbound_S016,RS BHAYANGKARA BANTEN,alighting
+P011,UCS,distance,10,DEST_N019,RS BHAYANGKARA BANTEN,destination
+P011,Greedy,distance,1,ORIGIN_N048,RSUD Dr. Dradjat Prawiranegara,origin
+P011,Greedy,distance,2,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P011,Greedy,distance,3,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P011,Greedy,distance,4,BUS_05_inbound_S012,Yumaga,onboard
+P011,Greedy,distance,5,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P011,Greedy,distance,6,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P011,Greedy,distance,7,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P011,Greedy,distance,8,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P011,Greedy,distance,9,EXIT_05_inbound_S016,RS BHAYANGKARA BANTEN,alighting
+P011,Greedy,distance,10,DEST_N019,RS BHAYANGKARA BANTEN,destination
+P011,UCS,time,1,ORIGIN_N048,RSUD Dr. Dradjat Prawiranegara,origin
+P011,UCS,time,2,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P011,UCS,time,3,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P011,UCS,time,4,BUS_05_inbound_S012,Yumaga,onboard
+P011,UCS,time,5,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P011,UCS,time,6,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P011,UCS,time,7,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P011,UCS,time,8,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P011,UCS,time,9,EXIT_05_inbound_S016,RS BHAYANGKARA BANTEN,alighting
+P011,UCS,time,10,DEST_N019,RS BHAYANGKARA BANTEN,destination
+P011,Greedy,time,1,ORIGIN_N048,RSUD Dr. Dradjat Prawiranegara,origin
+P011,Greedy,time,2,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P011,Greedy,time,3,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P011,Greedy,time,4,BUS_05_inbound_S012,Yumaga,onboard
+P011,Greedy,time,5,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P011,Greedy,time,6,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P011,Greedy,time,7,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P011,Greedy,time,8,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P011,Greedy,time,9,EXIT_05_inbound_S016,RS BHAYANGKARA BANTEN,alighting
+P011,Greedy,time,10,DEST_N019,RS BHAYANGKARA BANTEN,destination
+P011,UCS,fare,1,ORIGIN_N048,RSUD Dr. Dradjat Prawiranegara,origin
+P011,UCS,fare,2,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P011,UCS,fare,3,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P011,UCS,fare,4,BUS_05_inbound_S012,Yumaga,onboard
+P011,UCS,fare,5,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P011,UCS,fare,6,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P011,UCS,fare,7,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P011,UCS,fare,8,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P011,UCS,fare,9,EXIT_05_inbound_S016,RS BHAYANGKARA BANTEN,alighting
+P011,UCS,fare,10,DEST_N019,RS BHAYANGKARA BANTEN,destination
+P011,Greedy,fare,1,ORIGIN_N048,RSUD Dr. Dradjat Prawiranegara,origin
+P011,Greedy,fare,2,WAIT_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P011,Greedy,fare,3,BUS_05_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P011,Greedy,fare,4,BUS_05_inbound_S012,Yumaga,onboard
+P011,Greedy,fare,5,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P011,Greedy,fare,6,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P011,Greedy,fare,7,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P011,Greedy,fare,8,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P011,Greedy,fare,9,EXIT_05_inbound_S016,RS BHAYANGKARA BANTEN,alighting
+P011,Greedy,fare,10,DEST_N019,RS BHAYANGKARA BANTEN,destination
+P012,UCS,distance,1,ORIGIN_N073,Yumaga,origin
+P012,UCS,distance,2,WAIT_05_inbound_S012,Yumaga,waiting
+P012,UCS,distance,3,BUS_05_inbound_S012,Yumaga,onboard
+P012,UCS,distance,4,EXIT_05_inbound_S012,Yumaga,alighting
+P012,UCS,distance,5,WAIT_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P012,UCS,distance,6,BUS_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P012,UCS,distance,7,EXIT_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,alighting
+P012,UCS,distance,8,WAIT_02_outbound_S019,Alun-Alun Serang,waiting
+P012,UCS,distance,9,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P012,UCS,distance,10,EXIT_02_outbound_S019,Alun-Alun Serang,alighting
+P012,UCS,distance,11,WAIT_01_inbound_S008,Serang Mall,waiting
+P012,UCS,distance,12,BUS_01_inbound_S008,Serang Mall,onboard
+P012,UCS,distance,13,EXIT_01_inbound_S008,Serang Mall,alighting
+P012,UCS,distance,14,WAIT_02_inbound_S008,Serang Mall,waiting
+P012,UCS,distance,15,BUS_02_inbound_S008,Serang Mall,onboard
+P012,UCS,distance,16,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P012,UCS,distance,17,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P012,UCS,distance,18,BUS_02_inbound_S011,RS Kencana Serang,onboard
+P012,UCS,distance,19,BUS_02_inbound_S012,Polres Serang,onboard
+P012,UCS,distance,20,BUS_02_inbound_S013,Lampu Lalu Lintas 05,onboard
+P012,UCS,distance,21,BUS_02_inbound_S014,Rumah Sakit Budi Asih,onboard
+P012,UCS,distance,22,BUS_02_inbound_S015,McDonald's Serang,onboard
+P012,UCS,distance,23,BUS_02_inbound_S016,Lampu Lalu Lintas 09,onboard
+P012,UCS,distance,24,EXIT_02_inbound_S016,Lampu Lalu Lintas 09,alighting
+P012,UCS,distance,25,DEST_N011,Lampu Lalu Lintas 09,destination
+P012,Greedy,distance,1,ORIGIN_N073,Yumaga,origin
+P012,Greedy,distance,2,WAIT_05_inbound_S012,Yumaga,waiting
+P012,Greedy,distance,3,BUS_05_inbound_S012,Yumaga,onboard
+P012,Greedy,distance,4,EXIT_05_inbound_S012,Yumaga,alighting
+P012,Greedy,distance,5,WAIT_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P012,Greedy,distance,6,BUS_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P012,Greedy,distance,7,EXIT_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,alighting
+P012,Greedy,distance,8,WAIT_02_outbound_S019,Alun-Alun Serang,waiting
+P012,Greedy,distance,9,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P012,Greedy,distance,10,EXIT_02_outbound_S019,Alun-Alun Serang,alighting
+P012,Greedy,distance,11,WAIT_01_inbound_S008,Serang Mall,waiting
+P012,Greedy,distance,12,BUS_01_inbound_S008,Serang Mall,onboard
+P012,Greedy,distance,13,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P012,Greedy,distance,14,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P012,Greedy,distance,15,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P012,Greedy,distance,16,BUS_01_inbound_S012,Polres Serang,onboard
+P012,Greedy,distance,17,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P012,Greedy,distance,18,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P012,Greedy,distance,19,BUS_01_inbound_S015,McDonald's Serang,onboard
+P012,Greedy,distance,20,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P012,Greedy,distance,21,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P012,Greedy,distance,22,DEST_N011,Lampu Lalu Lintas 09,destination
+P012,UCS,time,1,ORIGIN_N073,Yumaga,origin
+P012,UCS,time,2,WAIT_05_inbound_S012,Yumaga,waiting
+P012,UCS,time,3,BUS_05_inbound_S012,Yumaga,onboard
+P012,UCS,time,4,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P012,UCS,time,5,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P012,UCS,time,6,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P012,UCS,time,7,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P012,UCS,time,8,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P012,UCS,time,9,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P012,UCS,time,10,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P012,UCS,time,11,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P012,UCS,time,12,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P012,UCS,time,13,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P012,UCS,time,14,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P012,UCS,time,15,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P012,UCS,time,16,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P012,UCS,time,17,EXIT_04_outbound_S007,Lampu Lalu Lintas 09,alighting
+P012,UCS,time,18,DEST_N011,Lampu Lalu Lintas 09,destination
+P012,Greedy,time,1,ORIGIN_N073,Yumaga,origin
+P012,Greedy,time,2,WAIT_05_inbound_S012,Yumaga,waiting
+P012,Greedy,time,3,BUS_05_inbound_S012,Yumaga,onboard
+P012,Greedy,time,4,EXIT_05_inbound_S012,Yumaga,alighting
+P012,Greedy,time,5,WAIT_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,waiting
+P012,Greedy,time,6,BUS_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,onboard
+P012,Greedy,time,7,EXIT_06_inbound_S011,RSUD Dr. Dradjat Prawiranegara,alighting
+P012,Greedy,time,8,WAIT_02_outbound_S019,Alun-Alun Serang,waiting
+P012,Greedy,time,9,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P012,Greedy,time,10,EXIT_02_outbound_S019,Alun-Alun Serang,alighting
+P012,Greedy,time,11,WAIT_01_inbound_S008,Serang Mall,waiting
+P012,Greedy,time,12,BUS_01_inbound_S008,Serang Mall,onboard
+P012,Greedy,time,13,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P012,Greedy,time,14,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P012,Greedy,time,15,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P012,Greedy,time,16,BUS_01_inbound_S012,Polres Serang,onboard
+P012,Greedy,time,17,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P012,Greedy,time,18,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P012,Greedy,time,19,BUS_01_inbound_S015,McDonald's Serang,onboard
+P012,Greedy,time,20,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P012,Greedy,time,21,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P012,Greedy,time,22,DEST_N011,Lampu Lalu Lintas 09,destination
+P012,UCS,fare,1,ORIGIN_N073,Yumaga,origin
+P012,UCS,fare,2,WAIT_05_inbound_S012,Yumaga,waiting
+P012,UCS,fare,3,BUS_05_inbound_S012,Yumaga,onboard
+P012,UCS,fare,4,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P012,UCS,fare,5,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P012,UCS,fare,6,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P012,UCS,fare,7,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P012,UCS,fare,8,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P012,UCS,fare,9,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P012,UCS,fare,10,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P012,UCS,fare,11,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P012,UCS,fare,12,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P012,UCS,fare,13,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P012,UCS,fare,14,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P012,UCS,fare,15,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P012,UCS,fare,16,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P012,UCS,fare,17,EXIT_04_outbound_S007,Lampu Lalu Lintas 09,alighting
+P012,UCS,fare,18,DEST_N011,Lampu Lalu Lintas 09,destination
+P012,Greedy,fare,1,ORIGIN_N073,Yumaga,origin
+P012,Greedy,fare,2,WAIT_05_inbound_S012,Yumaga,waiting
+P012,Greedy,fare,3,BUS_05_inbound_S012,Yumaga,onboard
+P012,Greedy,fare,4,BUS_05_inbound_S013,Kampung Kecil Serang,onboard
+P012,Greedy,fare,5,BUS_05_inbound_S014,Simpang Kebon Jahe,onboard
+P012,Greedy,fare,6,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P012,Greedy,fare,7,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P012,Greedy,fare,8,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P012,Greedy,fare,9,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P012,Greedy,fare,10,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P012,Greedy,fare,11,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P012,Greedy,fare,12,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P012,Greedy,fare,13,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P012,Greedy,fare,14,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P012,Greedy,fare,15,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P012,Greedy,fare,16,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P012,Greedy,fare,17,EXIT_04_outbound_S007,Lampu Lalu Lintas 09,alighting
+P012,Greedy,fare,18,DEST_N011,Lampu Lalu Lintas 09,destination
+P013,UCS,distance,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P013,UCS,distance,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P013,UCS,distance,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P013,UCS,distance,4,EXIT_01_inbound_S006,Lampu Lalu Lintas 06,alighting
+P013,UCS,distance,5,WAIT_02_inbound_S006,Lampu Lalu Lintas 07,waiting
+P013,UCS,distance,6,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P013,UCS,distance,7,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P013,UCS,distance,8,BUS_02_inbound_S008,Serang Mall,onboard
+P013,UCS,distance,9,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P013,UCS,distance,10,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P013,UCS,distance,11,BUS_02_inbound_S011,RS Kencana Serang,onboard
+P013,UCS,distance,12,BUS_02_inbound_S012,Polres Serang,onboard
+P013,UCS,distance,13,BUS_02_inbound_S013,Lampu Lalu Lintas 05,onboard
+P013,UCS,distance,14,BUS_02_inbound_S014,Rumah Sakit Budi Asih,onboard
+P013,UCS,distance,15,BUS_02_inbound_S015,McDonald's Serang,onboard
+P013,UCS,distance,16,BUS_02_inbound_S016,Lampu Lalu Lintas 09,onboard
+P013,UCS,distance,17,EXIT_02_inbound_S016,Lampu Lalu Lintas 09,alighting
+P013,UCS,distance,18,DEST_N011,Lampu Lalu Lintas 09,destination
+P013,Greedy,distance,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P013,Greedy,distance,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P013,Greedy,distance,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P013,Greedy,distance,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P013,Greedy,distance,5,BUS_01_inbound_S008,Serang Mall,onboard
+P013,Greedy,distance,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P013,Greedy,distance,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P013,Greedy,distance,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P013,Greedy,distance,9,BUS_01_inbound_S012,Polres Serang,onboard
+P013,Greedy,distance,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P013,Greedy,distance,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P013,Greedy,distance,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P013,Greedy,distance,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P013,Greedy,distance,14,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P013,Greedy,distance,15,DEST_N011,Lampu Lalu Lintas 09,destination
+P013,UCS,time,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P013,UCS,time,2,WAIT_02_inbound_S004,Lampu Lalu Lintas 04,waiting
+P013,UCS,time,3,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P013,UCS,time,4,BUS_02_inbound_S005,Jalan Ahmad Yani,onboard
+P013,UCS,time,5,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P013,UCS,time,6,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P013,UCS,time,7,BUS_02_inbound_S008,Serang Mall,onboard
+P013,UCS,time,8,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P013,UCS,time,9,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P013,UCS,time,10,BUS_02_inbound_S011,RS Kencana Serang,onboard
+P013,UCS,time,11,BUS_02_inbound_S012,Polres Serang,onboard
+P013,UCS,time,12,BUS_02_inbound_S013,Lampu Lalu Lintas 05,onboard
+P013,UCS,time,13,BUS_02_inbound_S014,Rumah Sakit Budi Asih,onboard
+P013,UCS,time,14,BUS_02_inbound_S015,McDonald's Serang,onboard
+P013,UCS,time,15,BUS_02_inbound_S016,Lampu Lalu Lintas 09,onboard
+P013,UCS,time,16,EXIT_02_inbound_S016,Lampu Lalu Lintas 09,alighting
+P013,UCS,time,17,DEST_N011,Lampu Lalu Lintas 09,destination
+P013,Greedy,time,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P013,Greedy,time,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P013,Greedy,time,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P013,Greedy,time,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P013,Greedy,time,5,BUS_01_inbound_S008,Serang Mall,onboard
+P013,Greedy,time,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P013,Greedy,time,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P013,Greedy,time,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P013,Greedy,time,9,BUS_01_inbound_S012,Polres Serang,onboard
+P013,Greedy,time,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P013,Greedy,time,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P013,Greedy,time,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P013,Greedy,time,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P013,Greedy,time,14,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P013,Greedy,time,15,DEST_N011,Lampu Lalu Lintas 09,destination
+P013,UCS,fare,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P013,UCS,fare,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P013,UCS,fare,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P013,UCS,fare,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P013,UCS,fare,5,BUS_01_inbound_S008,Serang Mall,onboard
+P013,UCS,fare,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P013,UCS,fare,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P013,UCS,fare,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P013,UCS,fare,9,BUS_01_inbound_S012,Polres Serang,onboard
+P013,UCS,fare,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P013,UCS,fare,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P013,UCS,fare,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P013,UCS,fare,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P013,UCS,fare,14,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P013,UCS,fare,15,DEST_N011,Lampu Lalu Lintas 09,destination
+P013,Greedy,fare,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P013,Greedy,fare,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P013,Greedy,fare,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P013,Greedy,fare,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P013,Greedy,fare,5,BUS_01_inbound_S008,Serang Mall,onboard
+P013,Greedy,fare,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P013,Greedy,fare,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P013,Greedy,fare,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P013,Greedy,fare,9,BUS_01_inbound_S012,Polres Serang,onboard
+P013,Greedy,fare,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P013,Greedy,fare,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P013,Greedy,fare,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P013,Greedy,fare,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P013,Greedy,fare,14,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P013,Greedy,fare,15,DEST_N011,Lampu Lalu Lintas 09,destination
+P014,UCS,distance,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P014,UCS,distance,2,WAIT_02_outbound_S023,Lampu Lalu Lintas 14,waiting
+P014,UCS,distance,3,BUS_02_outbound_S023,Lampu Lalu Lintas 14,onboard
+P014,UCS,distance,4,BUS_02_outbound_S024,Jalan Ahmad Yani,onboard
+P014,UCS,distance,5,BUS_02_outbound_S025,Lampu Lalu Lintas 07,onboard
+P014,UCS,distance,6,EXIT_02_outbound_S025,Lampu Lalu Lintas 07,alighting
+P014,UCS,distance,7,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P014,UCS,distance,8,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P014,UCS,distance,9,EXIT_01_inbound_S006,Lampu Lalu Lintas 06,alighting
+P014,UCS,distance,10,WAIT_02_inbound_S006,Lampu Lalu Lintas 07,waiting
+P014,UCS,distance,11,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P014,UCS,distance,12,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P014,UCS,distance,13,BUS_02_inbound_S008,Serang Mall,onboard
+P014,UCS,distance,14,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P014,UCS,distance,15,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P014,UCS,distance,16,BUS_02_inbound_S011,RS Kencana Serang,onboard
+P014,UCS,distance,17,BUS_02_inbound_S012,Polres Serang,onboard
+P014,UCS,distance,18,BUS_02_inbound_S013,Lampu Lalu Lintas 05,onboard
+P014,UCS,distance,19,BUS_02_inbound_S014,Rumah Sakit Budi Asih,onboard
+P014,UCS,distance,20,BUS_02_inbound_S015,McDonald's Serang,onboard
+P014,UCS,distance,21,BUS_02_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,UCS,distance,22,EXIT_02_inbound_S016,Lampu Lalu Lintas 09,alighting
+P014,UCS,distance,23,WAIT_01_inbound_S016,Lampu Lalu Lintas 09,waiting
+P014,UCS,distance,24,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,UCS,distance,25,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P014,UCS,distance,26,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P014,UCS,distance,27,EXIT_01_inbound_S018,IAIN SMH Banten,alighting
+P014,UCS,distance,28,WAIT_04_inbound_S006,IAIN SMH Banten,waiting
+P014,UCS,distance,29,BUS_04_inbound_S006,IAIN SMH Banten,onboard
+P014,UCS,distance,30,BUS_04_inbound_S007,Simpang Ciceri,onboard
+P014,UCS,distance,31,EXIT_04_inbound_S007,Simpang Ciceri,alighting
+P014,UCS,distance,32,DEST_N072,Simpang Ciceri,destination
+P014,Greedy,distance,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P014,Greedy,distance,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P014,Greedy,distance,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P014,Greedy,distance,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P014,Greedy,distance,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P014,Greedy,distance,6,BUS_01_inbound_S008,Serang Mall,onboard
+P014,Greedy,distance,7,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P014,Greedy,distance,8,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P014,Greedy,distance,9,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P014,Greedy,distance,10,BUS_01_inbound_S012,Polres Serang,onboard
+P014,Greedy,distance,11,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P014,Greedy,distance,12,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P014,Greedy,distance,13,BUS_01_inbound_S015,McDonald's Serang,onboard
+P014,Greedy,distance,14,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,Greedy,distance,15,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P014,Greedy,distance,16,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P014,Greedy,distance,17,BUS_01_inbound_S019,Simpang Ciceri,onboard
+P014,Greedy,distance,18,EXIT_01_inbound_S019,Simpang Ciceri,alighting
+P014,Greedy,distance,19,DEST_N072,Simpang Ciceri,destination
+P014,UCS,time,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P014,UCS,time,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P014,UCS,time,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P014,UCS,time,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P014,UCS,time,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P014,UCS,time,6,BUS_01_inbound_S008,Serang Mall,onboard
+P014,UCS,time,7,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P014,UCS,time,8,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P014,UCS,time,9,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P014,UCS,time,10,BUS_01_inbound_S012,Polres Serang,onboard
+P014,UCS,time,11,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P014,UCS,time,12,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P014,UCS,time,13,BUS_01_inbound_S015,McDonald's Serang,onboard
+P014,UCS,time,14,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,UCS,time,15,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P014,UCS,time,16,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P014,UCS,time,17,BUS_01_inbound_S019,Simpang Ciceri,onboard
+P014,UCS,time,18,EXIT_01_inbound_S019,Simpang Ciceri,alighting
+P014,UCS,time,19,DEST_N072,Simpang Ciceri,destination
+P014,Greedy,time,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P014,Greedy,time,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P014,Greedy,time,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P014,Greedy,time,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P014,Greedy,time,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P014,Greedy,time,6,BUS_01_inbound_S008,Serang Mall,onboard
+P014,Greedy,time,7,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P014,Greedy,time,8,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P014,Greedy,time,9,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P014,Greedy,time,10,BUS_01_inbound_S012,Polres Serang,onboard
+P014,Greedy,time,11,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P014,Greedy,time,12,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P014,Greedy,time,13,BUS_01_inbound_S015,McDonald's Serang,onboard
+P014,Greedy,time,14,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,Greedy,time,15,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P014,Greedy,time,16,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P014,Greedy,time,17,BUS_01_inbound_S019,Simpang Ciceri,onboard
+P014,Greedy,time,18,EXIT_01_inbound_S019,Simpang Ciceri,alighting
+P014,Greedy,time,19,DEST_N072,Simpang Ciceri,destination
+P014,UCS,fare,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P014,UCS,fare,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P014,UCS,fare,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P014,UCS,fare,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P014,UCS,fare,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P014,UCS,fare,6,BUS_01_inbound_S008,Serang Mall,onboard
+P014,UCS,fare,7,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P014,UCS,fare,8,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P014,UCS,fare,9,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P014,UCS,fare,10,BUS_01_inbound_S012,Polres Serang,onboard
+P014,UCS,fare,11,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P014,UCS,fare,12,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P014,UCS,fare,13,BUS_01_inbound_S015,McDonald's Serang,onboard
+P014,UCS,fare,14,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,UCS,fare,15,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P014,UCS,fare,16,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P014,UCS,fare,17,BUS_01_inbound_S019,Simpang Ciceri,onboard
+P014,UCS,fare,18,EXIT_01_inbound_S019,Simpang Ciceri,alighting
+P014,UCS,fare,19,DEST_N072,Simpang Ciceri,destination
+P014,Greedy,fare,1,ORIGIN_N016,Lampu Lalu Lintas 14,origin
+P014,Greedy,fare,2,WAIT_01_inbound_S005,Lampu Lalu Lintas 14,waiting
+P014,Greedy,fare,3,BUS_01_inbound_S005,Lampu Lalu Lintas 14,onboard
+P014,Greedy,fare,4,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P014,Greedy,fare,5,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P014,Greedy,fare,6,BUS_01_inbound_S008,Serang Mall,onboard
+P014,Greedy,fare,7,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P014,Greedy,fare,8,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P014,Greedy,fare,9,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P014,Greedy,fare,10,BUS_01_inbound_S012,Polres Serang,onboard
+P014,Greedy,fare,11,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P014,Greedy,fare,12,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P014,Greedy,fare,13,BUS_01_inbound_S015,McDonald's Serang,onboard
+P014,Greedy,fare,14,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P014,Greedy,fare,15,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P014,Greedy,fare,16,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P014,Greedy,fare,17,BUS_01_inbound_S019,Simpang Ciceri,onboard
+P014,Greedy,fare,18,EXIT_01_inbound_S019,Simpang Ciceri,alighting
+P014,Greedy,fare,19,DEST_N072,Simpang Ciceri,destination
+P015,UCS,distance,1,ORIGIN_N003,Karangantu,origin
+P015,UCS,distance,2,WAIT_11_inbound_S004,Karangantu,waiting
+P015,UCS,distance,3,BUS_11_inbound_S004,Karangantu,onboard
+P015,UCS,distance,4,BUS_11_inbound_S005,Lopang,onboard
+P015,UCS,distance,5,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P015,UCS,distance,6,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P015,UCS,distance,7,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P015,UCS,distance,8,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P015,UCS,distance,9,BUS_08_inbound_S004,Sawah Luhur,onboard
+P015,UCS,distance,10,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P015,UCS,distance,11,DEST_N061,Sawah Luhur,destination
+P015,Greedy,distance,1,ORIGIN_N003,Karangantu,origin
+P015,Greedy,distance,2,WAIT_11_inbound_S004,Karangantu,waiting
+P015,Greedy,distance,3,BUS_11_inbound_S004,Karangantu,onboard
+P015,Greedy,distance,4,BUS_11_inbound_S005,Lopang,onboard
+P015,Greedy,distance,5,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P015,Greedy,distance,6,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P015,Greedy,distance,7,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P015,Greedy,distance,8,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P015,Greedy,distance,9,BUS_08_inbound_S004,Sawah Luhur,onboard
+P015,Greedy,distance,10,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P015,Greedy,distance,11,DEST_N061,Sawah Luhur,destination
+P015,UCS,time,1,ORIGIN_N003,Karangantu,origin
+P015,UCS,time,2,WAIT_11_inbound_S004,Karangantu,waiting
+P015,UCS,time,3,BUS_11_inbound_S004,Karangantu,onboard
+P015,UCS,time,4,BUS_11_inbound_S005,Lopang,onboard
+P015,UCS,time,5,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P015,UCS,time,6,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P015,UCS,time,7,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P015,UCS,time,8,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P015,UCS,time,9,BUS_08_inbound_S004,Sawah Luhur,onboard
+P015,UCS,time,10,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P015,UCS,time,11,DEST_N061,Sawah Luhur,destination
+P015,Greedy,time,1,ORIGIN_N003,Karangantu,origin
+P015,Greedy,time,2,WAIT_11_inbound_S004,Karangantu,waiting
+P015,Greedy,time,3,BUS_11_inbound_S004,Karangantu,onboard
+P015,Greedy,time,4,BUS_11_inbound_S005,Lopang,onboard
+P015,Greedy,time,5,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P015,Greedy,time,6,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P015,Greedy,time,7,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P015,Greedy,time,8,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P015,Greedy,time,9,BUS_08_inbound_S004,Sawah Luhur,onboard
+P015,Greedy,time,10,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P015,Greedy,time,11,DEST_N061,Sawah Luhur,destination
+P015,UCS,fare,1,ORIGIN_N003,Karangantu,origin
+P015,UCS,fare,2,WAIT_11_inbound_S004,Karangantu,waiting
+P015,UCS,fare,3,BUS_11_inbound_S004,Karangantu,onboard
+P015,UCS,fare,4,BUS_11_inbound_S005,Lopang,onboard
+P015,UCS,fare,5,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P015,UCS,fare,6,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P015,UCS,fare,7,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P015,UCS,fare,8,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P015,UCS,fare,9,BUS_08_inbound_S004,Sawah Luhur,onboard
+P015,UCS,fare,10,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P015,UCS,fare,11,DEST_N061,Sawah Luhur,destination
+P015,Greedy,fare,1,ORIGIN_N003,Karangantu,origin
+P015,Greedy,fare,2,WAIT_11_inbound_S004,Karangantu,waiting
+P015,Greedy,fare,3,BUS_11_inbound_S004,Karangantu,onboard
+P015,Greedy,fare,4,BUS_11_inbound_S005,Lopang,onboard
+P015,Greedy,fare,5,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P015,Greedy,fare,6,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P015,Greedy,fare,7,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P015,Greedy,fare,8,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P015,Greedy,fare,9,BUS_08_inbound_S004,Sawah Luhur,onboard
+P015,Greedy,fare,10,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P015,Greedy,fare,11,DEST_N061,Sawah Luhur,destination
+P016,UCS,distance,1,ORIGIN_N025,RSUD Provinsi Banten,origin
+P016,UCS,distance,2,WAIT_10_inbound_S004,RSUD Provinsi Banten,waiting
+P016,UCS,distance,3,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P016,UCS,distance,4,BUS_10_inbound_S005,Polda Banten,onboard
+P016,UCS,distance,5,EXIT_10_inbound_S005,Polda Banten,alighting
+P016,UCS,distance,6,WAIT_09_outbound_S003,Polda Banten,waiting
+P016,UCS,distance,7,BUS_09_outbound_S003,Polda Banten,onboard
+P016,UCS,distance,8,BUS_09_outbound_S004,Cipocok Jaya,onboard
+P016,UCS,distance,9,EXIT_09_outbound_S004,Cipocok Jaya,alighting
+P016,UCS,distance,10,WAIT_05_outbound_S001,Cipocok Jaya,waiting
+P016,UCS,distance,11,BUS_05_outbound_S001,Cipocok Jaya,onboard
+P016,UCS,distance,12,BUS_05_outbound_S002,Simpang Ciceri,onboard
+P016,UCS,distance,13,BUS_05_outbound_S003,IAIN SMH Banten,onboard
+P016,UCS,distance,14,BUS_05_outbound_S004,Lampu Lalu Lintas 02,onboard
+P016,UCS,distance,15,EXIT_05_outbound_S004,Lampu Lalu Lintas 02,alighting
+P016,UCS,distance,16,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P016,UCS,distance,17,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P016,UCS,distance,18,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P016,UCS,distance,19,BUS_02_outbound_S010,McDonald's Serang,onboard
+P016,UCS,distance,20,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P016,UCS,distance,21,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P016,UCS,distance,22,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P016,UCS,distance,23,BUS_02_outbound_S014,Polres Serang,onboard
+P016,UCS,distance,24,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P016,UCS,distance,25,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P016,UCS,distance,26,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P016,UCS,distance,27,BUS_02_outbound_S018,Serang Mall,onboard
+P016,UCS,distance,28,EXIT_02_outbound_S018,Serang Mall,alighting
+P016,UCS,distance,29,DEST_N042,Serang Mall,destination
+P016,Greedy,distance,1,ORIGIN_N025,RSUD Provinsi Banten,origin
+P016,Greedy,distance,2,WAIT_10_inbound_S004,RSUD Provinsi Banten,waiting
+P016,Greedy,distance,3,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P016,Greedy,distance,4,BUS_10_inbound_S005,Polda Banten,onboard
+P016,Greedy,distance,5,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P016,Greedy,distance,6,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P016,Greedy,distance,7,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P016,Greedy,distance,8,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P016,Greedy,distance,9,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P016,Greedy,distance,10,BUS_01_outbound_S003,Mall of Serang,onboard
+P016,Greedy,distance,11,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P016,Greedy,distance,12,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P016,Greedy,distance,13,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P016,Greedy,distance,14,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P016,Greedy,distance,15,EXIT_01_outbound_S007,Lampu Lalu Lintas 02,alighting
+P016,Greedy,distance,16,WAIT_02_outbound_S010,McDonald's Serang,waiting
+P016,Greedy,distance,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P016,Greedy,distance,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P016,Greedy,distance,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P016,Greedy,distance,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P016,Greedy,distance,21,BUS_02_outbound_S014,Polres Serang,onboard
+P016,Greedy,distance,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P016,Greedy,distance,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P016,Greedy,distance,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P016,Greedy,distance,25,BUS_02_outbound_S018,Serang Mall,onboard
+P016,Greedy,distance,26,EXIT_02_outbound_S018,Serang Mall,alighting
+P016,Greedy,distance,27,DEST_N042,Serang Mall,destination
+P016,UCS,time,1,ORIGIN_N025,RSUD Provinsi Banten,origin
+P016,UCS,time,2,WAIT_10_inbound_S004,RSUD Provinsi Banten,waiting
+P016,UCS,time,3,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P016,UCS,time,4,BUS_10_inbound_S005,Polda Banten,onboard
+P016,UCS,time,5,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P016,UCS,time,6,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P016,UCS,time,7,WAIT_02_outbound_S001,Terminal Pakupatan,waiting
+P016,UCS,time,8,BUS_02_outbound_S001,Terminal Pakupatan,onboard
+P016,UCS,time,9,BUS_02_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P016,UCS,time,10,BUS_02_outbound_S003,Mall of Serang,onboard
+P016,UCS,time,11,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P016,UCS,time,12,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P016,UCS,time,13,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P016,UCS,time,14,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P016,UCS,time,15,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P016,UCS,time,16,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P016,UCS,time,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P016,UCS,time,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P016,UCS,time,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P016,UCS,time,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P016,UCS,time,21,BUS_02_outbound_S014,Polres Serang,onboard
+P016,UCS,time,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P016,UCS,time,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P016,UCS,time,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P016,UCS,time,25,BUS_02_outbound_S018,Serang Mall,onboard
+P016,UCS,time,26,EXIT_02_outbound_S018,Serang Mall,alighting
+P016,UCS,time,27,DEST_N042,Serang Mall,destination
+P016,Greedy,time,1,ORIGIN_N025,RSUD Provinsi Banten,origin
+P016,Greedy,time,2,WAIT_10_inbound_S004,RSUD Provinsi Banten,waiting
+P016,Greedy,time,3,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P016,Greedy,time,4,BUS_10_inbound_S005,Polda Banten,onboard
+P016,Greedy,time,5,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P016,Greedy,time,6,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P016,Greedy,time,7,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P016,Greedy,time,8,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P016,Greedy,time,9,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P016,Greedy,time,10,BUS_01_outbound_S003,Mall of Serang,onboard
+P016,Greedy,time,11,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P016,Greedy,time,12,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P016,Greedy,time,13,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P016,Greedy,time,14,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P016,Greedy,time,15,EXIT_01_outbound_S007,Lampu Lalu Lintas 02,alighting
+P016,Greedy,time,16,WAIT_02_outbound_S010,McDonald's Serang,waiting
+P016,Greedy,time,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P016,Greedy,time,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P016,Greedy,time,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P016,Greedy,time,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P016,Greedy,time,21,BUS_02_outbound_S014,Polres Serang,onboard
+P016,Greedy,time,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P016,Greedy,time,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P016,Greedy,time,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P016,Greedy,time,25,BUS_02_outbound_S018,Serang Mall,onboard
+P016,Greedy,time,26,EXIT_02_outbound_S018,Serang Mall,alighting
+P016,Greedy,time,27,DEST_N042,Serang Mall,destination
+P016,UCS,fare,1,ORIGIN_N025,RSUD Provinsi Banten,origin
+P016,UCS,fare,2,WAIT_10_inbound_S004,RSUD Provinsi Banten,waiting
+P016,UCS,fare,3,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P016,UCS,fare,4,BUS_10_inbound_S005,Polda Banten,onboard
+P016,UCS,fare,5,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P016,UCS,fare,6,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P016,UCS,fare,7,WAIT_02_outbound_S001,Terminal Pakupatan,waiting
+P016,UCS,fare,8,BUS_02_outbound_S001,Terminal Pakupatan,onboard
+P016,UCS,fare,9,BUS_02_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P016,UCS,fare,10,BUS_02_outbound_S003,Mall of Serang,onboard
+P016,UCS,fare,11,BUS_02_outbound_S004,RS Sari Asih Serang,onboard
+P016,UCS,fare,12,BUS_02_outbound_S005,KANDANG ELANG B'Circle,onboard
+P016,UCS,fare,13,BUS_02_outbound_S006,Stadion Maulana Yusuf,onboard
+P016,UCS,fare,14,BUS_02_outbound_S007,IAIN SMH Banten,onboard
+P016,UCS,fare,15,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P016,UCS,fare,16,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P016,UCS,fare,17,BUS_02_outbound_S010,McDonald's Serang,onboard
+P016,UCS,fare,18,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P016,UCS,fare,19,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P016,UCS,fare,20,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P016,UCS,fare,21,BUS_02_outbound_S014,Polres Serang,onboard
+P016,UCS,fare,22,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P016,UCS,fare,23,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P016,UCS,fare,24,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P016,UCS,fare,25,BUS_02_outbound_S018,Serang Mall,onboard
+P016,UCS,fare,26,EXIT_02_outbound_S018,Serang Mall,alighting
+P016,UCS,fare,27,DEST_N042,Serang Mall,destination
+P016,Greedy,fare,1,ORIGIN_N025,RSUD Provinsi Banten,origin
+P016,Greedy,fare,2,WAIT_10_inbound_S004,RSUD Provinsi Banten,waiting
+P016,Greedy,fare,3,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P016,Greedy,fare,4,BUS_10_inbound_S005,Polda Banten,onboard
+P016,Greedy,fare,5,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P016,Greedy,fare,6,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P016,Greedy,fare,7,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P016,Greedy,fare,8,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P016,Greedy,fare,9,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P016,Greedy,fare,10,BUS_01_outbound_S003,Mall of Serang,onboard
+P016,Greedy,fare,11,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P016,Greedy,fare,12,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P016,Greedy,fare,13,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P016,Greedy,fare,14,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P016,Greedy,fare,15,BUS_01_outbound_S008,IAIN SMH Banten,onboard
+P016,Greedy,fare,16,BUS_01_outbound_S009,Simpang Ciceri,onboard
+P016,Greedy,fare,17,BUS_01_outbound_S010,Lampu Lalu Lintas 09,onboard
+P016,Greedy,fare,18,BUS_01_outbound_S011,McDonald's Serang,onboard
+P016,Greedy,fare,19,BUS_01_outbound_S012,Lampu Lalu Lintas 10,onboard
+P016,Greedy,fare,20,BUS_01_outbound_S013,Lampu Lalu Lintas 05,onboard
+P016,Greedy,fare,21,BUS_01_outbound_S014,Polres Serang,onboard
+P016,Greedy,fare,22,BUS_01_outbound_S015,RS Kencana Serang,onboard
+P016,Greedy,fare,23,BUS_01_outbound_S016,Serang,onboard
+P016,Greedy,fare,24,BUS_01_outbound_S017,Stasiun Serang,onboard
+P016,Greedy,fare,25,BUS_01_outbound_S018,Royal Serang,onboard
+P016,Greedy,fare,26,BUS_01_outbound_S019,Serang Mall,onboard
+P016,Greedy,fare,27,EXIT_01_outbound_S019,Serang Mall,alighting
+P016,Greedy,fare,28,DEST_N042,Serang Mall,destination
+P017,UCS,distance,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P017,UCS,distance,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P017,UCS,distance,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P017,UCS,distance,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P017,UCS,distance,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P017,UCS,distance,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P017,UCS,distance,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P017,UCS,distance,8,WAIT_06_outbound_S001,Cipocok Jaya,waiting
+P017,UCS,distance,9,BUS_06_outbound_S001,Cipocok Jaya,onboard
+P017,UCS,distance,10,BUS_06_outbound_S002,Simpang Ciceri,onboard
+P017,UCS,distance,11,BUS_06_outbound_S003,IAIN SMH Banten,onboard
+P017,UCS,distance,12,BUS_06_outbound_S004,Lampu Lalu Lintas 02,onboard
+P017,UCS,distance,13,BUS_06_outbound_S005,Lampu Lalu Lintas 09,onboard
+P017,UCS,distance,14,EXIT_06_outbound_S005,Lampu Lalu Lintas 09,alighting
+P017,UCS,distance,15,WAIT_01_outbound_S010,Lampu Lalu Lintas 09,waiting
+P017,UCS,distance,16,BUS_01_outbound_S010,Lampu Lalu Lintas 09,onboard
+P017,UCS,distance,17,BUS_01_outbound_S011,McDonald's Serang,onboard
+P017,UCS,distance,18,EXIT_01_outbound_S011,McDonald's Serang,alighting
+P017,UCS,distance,19,WAIT_04_outbound_S008,McDonald's Serang,waiting
+P017,UCS,distance,20,BUS_04_outbound_S008,McDonald's Serang,onboard
+P017,UCS,distance,21,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P017,UCS,distance,22,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P017,UCS,distance,23,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P017,UCS,distance,24,WAIT_11_outbound_S001,Pasar Induk Rau,waiting
+P017,UCS,distance,25,BUS_11_outbound_S001,Pasar Induk Rau,onboard
+P017,UCS,distance,26,BUS_11_outbound_S002,Karangantu,onboard
+P017,UCS,distance,27,EXIT_11_outbound_S002,Karangantu,alighting
+P017,UCS,distance,28,DEST_N003,Karangantu,destination
+P017,Greedy,distance,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P017,Greedy,distance,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P017,Greedy,distance,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P017,Greedy,distance,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P017,Greedy,distance,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P017,Greedy,distance,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P017,Greedy,distance,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P017,Greedy,distance,8,WAIT_04_inbound_S008,Cipocok Jaya,waiting
+P017,Greedy,distance,9,BUS_04_inbound_S008,Cipocok Jaya,onboard
+P017,Greedy,distance,10,BUS_04_inbound_S009,Terminal Pakupatan,onboard
+P017,Greedy,distance,11,EXIT_04_inbound_S009,Terminal Pakupatan,alighting
+P017,Greedy,distance,12,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P017,Greedy,distance,13,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P017,Greedy,distance,14,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P017,Greedy,distance,15,BUS_01_outbound_S003,Mall of Serang,onboard
+P017,Greedy,distance,16,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P017,Greedy,distance,17,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P017,Greedy,distance,18,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P017,Greedy,distance,19,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P017,Greedy,distance,20,EXIT_01_outbound_S007,Lampu Lalu Lintas 02,alighting
+P017,Greedy,distance,21,WAIT_04_outbound_S008,McDonald's Serang,waiting
+P017,Greedy,distance,22,BUS_04_outbound_S008,McDonald's Serang,onboard
+P017,Greedy,distance,23,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P017,Greedy,distance,24,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P017,Greedy,distance,25,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P017,Greedy,distance,26,WAIT_11_outbound_S001,Pasar Induk Rau,waiting
+P017,Greedy,distance,27,BUS_11_outbound_S001,Pasar Induk Rau,onboard
+P017,Greedy,distance,28,BUS_11_outbound_S002,Karangantu,onboard
+P017,Greedy,distance,29,EXIT_11_outbound_S002,Karangantu,alighting
+P017,Greedy,distance,30,DEST_N003,Karangantu,destination
+P017,UCS,time,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P017,UCS,time,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P017,UCS,time,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P017,UCS,time,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P017,UCS,time,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P017,UCS,time,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P017,UCS,time,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P017,UCS,time,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P017,UCS,time,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P017,UCS,time,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P017,UCS,time,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P017,UCS,time,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P017,UCS,time,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P017,UCS,time,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P017,UCS,time,15,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P017,UCS,time,16,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P017,UCS,time,17,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P017,UCS,time,18,WAIT_11_outbound_S001,Pasar Induk Rau,waiting
+P017,UCS,time,19,BUS_11_outbound_S001,Pasar Induk Rau,onboard
+P017,UCS,time,20,BUS_11_outbound_S002,Karangantu,onboard
+P017,UCS,time,21,EXIT_11_outbound_S002,Karangantu,alighting
+P017,UCS,time,22,DEST_N003,Karangantu,destination
+P017,Greedy,time,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P017,Greedy,time,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P017,Greedy,time,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P017,Greedy,time,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P017,Greedy,time,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P017,Greedy,time,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P017,Greedy,time,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P017,Greedy,time,8,WAIT_04_inbound_S008,Cipocok Jaya,waiting
+P017,Greedy,time,9,BUS_04_inbound_S008,Cipocok Jaya,onboard
+P017,Greedy,time,10,BUS_04_inbound_S009,Terminal Pakupatan,onboard
+P017,Greedy,time,11,EXIT_04_inbound_S009,Terminal Pakupatan,alighting
+P017,Greedy,time,12,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P017,Greedy,time,13,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P017,Greedy,time,14,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P017,Greedy,time,15,BUS_01_outbound_S003,Mall of Serang,onboard
+P017,Greedy,time,16,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P017,Greedy,time,17,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P017,Greedy,time,18,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P017,Greedy,time,19,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P017,Greedy,time,20,EXIT_01_outbound_S007,Lampu Lalu Lintas 02,alighting
+P017,Greedy,time,21,WAIT_04_outbound_S008,McDonald's Serang,waiting
+P017,Greedy,time,22,BUS_04_outbound_S008,McDonald's Serang,onboard
+P017,Greedy,time,23,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P017,Greedy,time,24,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P017,Greedy,time,25,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P017,Greedy,time,26,WAIT_11_outbound_S001,Pasar Induk Rau,waiting
+P017,Greedy,time,27,BUS_11_outbound_S001,Pasar Induk Rau,onboard
+P017,Greedy,time,28,BUS_11_outbound_S002,Karangantu,onboard
+P017,Greedy,time,29,EXIT_11_outbound_S002,Karangantu,alighting
+P017,Greedy,time,30,DEST_N003,Karangantu,destination
+P017,UCS,fare,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P017,UCS,fare,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P017,UCS,fare,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P017,UCS,fare,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P017,UCS,fare,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P017,UCS,fare,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P017,UCS,fare,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P017,UCS,fare,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P017,UCS,fare,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P017,UCS,fare,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P017,UCS,fare,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P017,UCS,fare,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P017,UCS,fare,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P017,UCS,fare,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P017,UCS,fare,15,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P017,UCS,fare,16,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P017,UCS,fare,17,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P017,UCS,fare,18,WAIT_11_outbound_S001,Pasar Induk Rau,waiting
+P017,UCS,fare,19,BUS_11_outbound_S001,Pasar Induk Rau,onboard
+P017,UCS,fare,20,BUS_11_outbound_S002,Karangantu,onboard
+P017,UCS,fare,21,EXIT_11_outbound_S002,Karangantu,alighting
+P017,UCS,fare,22,DEST_N003,Karangantu,destination
+P017,Greedy,fare,1,ORIGIN_N068,Pengadilan Agama Serang,origin
+P017,Greedy,fare,2,WAIT_05_inbound_S015,Pengadilan Agama Serang,waiting
+P017,Greedy,fare,3,BUS_05_inbound_S015,Pengadilan Agama Serang,onboard
+P017,Greedy,fare,4,BUS_05_inbound_S016,RS BHAYANGKARA BANTEN,onboard
+P017,Greedy,fare,5,BUS_05_inbound_S017,Universitas Sultan Ageng Tirtayasa FKIP,onboard
+P017,Greedy,fare,6,BUS_05_inbound_S018,Cipocok Jaya,onboard
+P017,Greedy,fare,7,EXIT_05_inbound_S018,Cipocok Jaya,alighting
+P017,Greedy,fare,8,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P017,Greedy,fare,9,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P017,Greedy,fare,10,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P017,Greedy,fare,11,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P017,Greedy,fare,12,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P017,Greedy,fare,13,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P017,Greedy,fare,14,BUS_04_outbound_S008,McDonald's Serang,onboard
+P017,Greedy,fare,15,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P017,Greedy,fare,16,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P017,Greedy,fare,17,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P017,Greedy,fare,18,WAIT_11_outbound_S001,Pasar Induk Rau,waiting
+P017,Greedy,fare,19,BUS_11_outbound_S001,Pasar Induk Rau,onboard
+P017,Greedy,fare,20,BUS_11_outbound_S002,Karangantu,onboard
+P017,Greedy,fare,21,EXIT_11_outbound_S002,Karangantu,alighting
+P017,Greedy,fare,22,DEST_N003,Karangantu,destination
+P018,UCS,distance,1,ORIGIN_N075,KP3B Palima,origin
+P018,UCS,distance,2,WAIT_10_outbound_S006,KP3B Palima,waiting
+P018,UCS,distance,3,BUS_10_outbound_S006,KP3B Palima,onboard
+P018,UCS,distance,4,BUS_10_outbound_S007,Cipocok Jaya,onboard
+P018,UCS,distance,5,EXIT_10_outbound_S007,Cipocok Jaya,alighting
+P018,UCS,distance,6,WAIT_05_outbound_S001,Cipocok Jaya,waiting
+P018,UCS,distance,7,BUS_05_outbound_S001,Cipocok Jaya,onboard
+P018,UCS,distance,8,BUS_05_outbound_S002,Simpang Ciceri,onboard
+P018,UCS,distance,9,BUS_05_outbound_S003,IAIN SMH Banten,onboard
+P018,UCS,distance,10,BUS_05_outbound_S004,Lampu Lalu Lintas 02,onboard
+P018,UCS,distance,11,EXIT_05_outbound_S004,Lampu Lalu Lintas 02,alighting
+P018,UCS,distance,12,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P018,UCS,distance,13,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P018,UCS,distance,14,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P018,UCS,distance,15,BUS_02_outbound_S010,McDonald's Serang,onboard
+P018,UCS,distance,16,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P018,UCS,distance,17,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P018,UCS,distance,18,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P018,UCS,distance,19,BUS_02_outbound_S014,Polres Serang,onboard
+P018,UCS,distance,20,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P018,UCS,distance,21,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P018,UCS,distance,22,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P018,UCS,distance,23,BUS_02_outbound_S018,Serang Mall,onboard
+P018,UCS,distance,24,EXIT_02_outbound_S018,Serang Mall,alighting
+P018,UCS,distance,25,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P018,UCS,distance,26,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P018,UCS,distance,27,EXIT_01_inbound_S006,Lampu Lalu Lintas 06,alighting
+P018,UCS,distance,28,WAIT_02_outbound_S026,Lampu Lalu Lintas 04,waiting
+P018,UCS,distance,29,BUS_02_outbound_S026,Lampu Lalu Lintas 04,onboard
+P018,UCS,distance,30,EXIT_02_outbound_S026,Lampu Lalu Lintas 04,alighting
+P018,UCS,distance,31,DEST_N005,Lampu Lalu Lintas 04,destination
+P018,Greedy,distance,1,ORIGIN_N075,KP3B Palima,origin
+P018,Greedy,distance,2,WAIT_10_outbound_S006,KP3B Palima,waiting
+P018,Greedy,distance,3,BUS_10_outbound_S006,KP3B Palima,onboard
+P018,Greedy,distance,4,BUS_10_outbound_S007,Cipocok Jaya,onboard
+P018,Greedy,distance,5,EXIT_10_outbound_S007,Cipocok Jaya,alighting
+P018,Greedy,distance,6,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P018,Greedy,distance,7,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P018,Greedy,distance,8,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P018,Greedy,distance,9,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P018,Greedy,distance,10,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P018,Greedy,distance,11,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P018,Greedy,distance,12,BUS_04_outbound_S008,McDonald's Serang,onboard
+P018,Greedy,distance,13,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P018,Greedy,distance,14,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P018,Greedy,distance,15,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P018,Greedy,distance,16,WAIT_03_outbound_S005,Pasar Induk Rau,waiting
+P018,Greedy,distance,17,BUS_03_outbound_S005,Pasar Induk Rau,onboard
+P018,Greedy,distance,18,BUS_03_outbound_S006,Pasar Lama,onboard
+P018,Greedy,distance,19,EXIT_03_outbound_S006,Pasar Lama,alighting
+P018,Greedy,distance,20,WAIT_05_inbound_S005,Pasar Lama,waiting
+P018,Greedy,distance,21,BUS_05_inbound_S005,Pasar Lama,onboard
+P018,Greedy,distance,22,BUS_05_inbound_S006,Lampu Lalu Lintas 04,onboard
+P018,Greedy,distance,23,EXIT_05_inbound_S006,Lampu Lalu Lintas 04,alighting
+P018,Greedy,distance,24,DEST_N005,Lampu Lalu Lintas 04,destination
+P018,UCS,time,1,ORIGIN_N075,KP3B Palima,origin
+P018,UCS,time,2,WAIT_10_outbound_S006,KP3B Palima,waiting
+P018,UCS,time,3,BUS_10_outbound_S006,KP3B Palima,onboard
+P018,UCS,time,4,BUS_10_outbound_S007,Cipocok Jaya,onboard
+P018,UCS,time,5,EXIT_10_outbound_S007,Cipocok Jaya,alighting
+P018,UCS,time,6,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P018,UCS,time,7,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P018,UCS,time,8,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P018,UCS,time,9,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P018,UCS,time,10,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P018,UCS,time,11,EXIT_04_outbound_S006,Lampu Lalu Lintas 02,alighting
+P018,UCS,time,12,WAIT_02_outbound_S008,Lampu Lalu Lintas 02,waiting
+P018,UCS,time,13,BUS_02_outbound_S008,Lampu Lalu Lintas 02,onboard
+P018,UCS,time,14,BUS_02_outbound_S009,Lampu Lalu Lintas 09,onboard
+P018,UCS,time,15,BUS_02_outbound_S010,McDonald's Serang,onboard
+P018,UCS,time,16,BUS_02_outbound_S011,Rumah Sakit Budi Asih,onboard
+P018,UCS,time,17,BUS_02_outbound_S012,Lampu Lalu Lintas 10,onboard
+P018,UCS,time,18,BUS_02_outbound_S013,Lampu Lalu Lintas 05,onboard
+P018,UCS,time,19,BUS_02_outbound_S014,Polres Serang,onboard
+P018,UCS,time,20,BUS_02_outbound_S015,RS Kencana Serang,onboard
+P018,UCS,time,21,BUS_02_outbound_S016,Lampu Lalu Lintas 08,onboard
+P018,UCS,time,22,BUS_02_outbound_S017,Lampu Lalu Lintas 03,onboard
+P018,UCS,time,23,BUS_02_outbound_S018,Serang Mall,onboard
+P018,UCS,time,24,BUS_02_outbound_S019,Alun-Alun Serang,onboard
+P018,UCS,time,25,BUS_02_outbound_S020,Polres Serang Kota,onboard
+P018,UCS,time,26,BUS_02_outbound_S021,Alun-alun Kabupaten Serang,onboard
+P018,UCS,time,27,BUS_02_outbound_S022,Lampu Lalu Lintas 06,onboard
+P018,UCS,time,28,BUS_02_outbound_S023,Lampu Lalu Lintas 14,onboard
+P018,UCS,time,29,BUS_02_outbound_S024,Jalan Ahmad Yani,onboard
+P018,UCS,time,30,BUS_02_outbound_S025,Lampu Lalu Lintas 07,onboard
+P018,UCS,time,31,BUS_02_outbound_S026,Lampu Lalu Lintas 04,onboard
+P018,UCS,time,32,EXIT_02_outbound_S026,Lampu Lalu Lintas 04,alighting
+P018,UCS,time,33,DEST_N005,Lampu Lalu Lintas 04,destination
+P018,Greedy,time,1,ORIGIN_N075,KP3B Palima,origin
+P018,Greedy,time,2,WAIT_10_outbound_S006,KP3B Palima,waiting
+P018,Greedy,time,3,BUS_10_outbound_S006,KP3B Palima,onboard
+P018,Greedy,time,4,BUS_10_outbound_S007,Cipocok Jaya,onboard
+P018,Greedy,time,5,EXIT_10_outbound_S007,Cipocok Jaya,alighting
+P018,Greedy,time,6,WAIT_04_outbound_S003,Cipocok Jaya,waiting
+P018,Greedy,time,7,BUS_04_outbound_S003,Cipocok Jaya,onboard
+P018,Greedy,time,8,BUS_04_outbound_S004,Simpang Ciceri,onboard
+P018,Greedy,time,9,BUS_04_outbound_S005,IAIN SMH Banten,onboard
+P018,Greedy,time,10,BUS_04_outbound_S006,Lampu Lalu Lintas 02,onboard
+P018,Greedy,time,11,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P018,Greedy,time,12,BUS_04_outbound_S008,McDonald's Serang,onboard
+P018,Greedy,time,13,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P018,Greedy,time,14,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P018,Greedy,time,15,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P018,Greedy,time,16,WAIT_03_outbound_S005,Pasar Induk Rau,waiting
+P018,Greedy,time,17,BUS_03_outbound_S005,Pasar Induk Rau,onboard
+P018,Greedy,time,18,BUS_03_outbound_S006,Pasar Lama,onboard
+P018,Greedy,time,19,EXIT_03_outbound_S006,Pasar Lama,alighting
+P018,Greedy,time,20,WAIT_05_inbound_S005,Pasar Lama,waiting
+P018,Greedy,time,21,BUS_05_inbound_S005,Pasar Lama,onboard
+P018,Greedy,time,22,BUS_05_inbound_S006,Lampu Lalu Lintas 04,onboard
+P018,Greedy,time,23,EXIT_05_inbound_S006,Lampu Lalu Lintas 04,alighting
+P018,Greedy,time,24,DEST_N005,Lampu Lalu Lintas 04,destination
+P018,UCS,fare,1,ORIGIN_N075,KP3B Palima,origin
+P018,UCS,fare,2,WAIT_10_inbound_S002,KP3B Palima,waiting
+P018,UCS,fare,3,BUS_10_inbound_S002,KP3B Palima,onboard
+P018,UCS,fare,4,BUS_10_inbound_S003,Simpang Boru,onboard
+P018,UCS,fare,5,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P018,UCS,fare,6,BUS_10_inbound_S005,Polda Banten,onboard
+P018,UCS,fare,7,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P018,UCS,fare,8,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P018,UCS,fare,9,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P018,UCS,fare,10,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P018,UCS,fare,11,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P018,UCS,fare,12,BUS_01_outbound_S003,Mall of Serang,onboard
+P018,UCS,fare,13,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P018,UCS,fare,14,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P018,UCS,fare,15,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P018,UCS,fare,16,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P018,UCS,fare,17,BUS_01_outbound_S008,IAIN SMH Banten,onboard
+P018,UCS,fare,18,BUS_01_outbound_S009,Simpang Ciceri,onboard
+P018,UCS,fare,19,BUS_01_outbound_S010,Lampu Lalu Lintas 09,onboard
+P018,UCS,fare,20,BUS_01_outbound_S011,McDonald's Serang,onboard
+P018,UCS,fare,21,BUS_01_outbound_S012,Lampu Lalu Lintas 10,onboard
+P018,UCS,fare,22,BUS_01_outbound_S013,Lampu Lalu Lintas 05,onboard
+P018,UCS,fare,23,BUS_01_outbound_S014,Polres Serang,onboard
+P018,UCS,fare,24,BUS_01_outbound_S015,RS Kencana Serang,onboard
+P018,UCS,fare,25,BUS_01_outbound_S016,Serang,onboard
+P018,UCS,fare,26,BUS_01_outbound_S017,Stasiun Serang,onboard
+P018,UCS,fare,27,BUS_01_outbound_S018,Royal Serang,onboard
+P018,UCS,fare,28,BUS_01_outbound_S019,Serang Mall,onboard
+P018,UCS,fare,29,BUS_01_outbound_S020,Lampu Lalu Lintas 07,onboard
+P018,UCS,fare,30,BUS_01_outbound_S021,Jalan Ahmad Yani,onboard
+P018,UCS,fare,31,BUS_01_outbound_S022,Lampu Lalu Lintas 14,onboard
+P018,UCS,fare,32,BUS_01_outbound_S023,Lampu Lalu Lintas 06,onboard
+P018,UCS,fare,33,BUS_01_outbound_S024,Lampu Lalu Lintas 04,onboard
+P018,UCS,fare,34,EXIT_01_outbound_S024,Lampu Lalu Lintas 04,alighting
+P018,UCS,fare,35,DEST_N005,Lampu Lalu Lintas 04,destination
+P018,Greedy,fare,1,ORIGIN_N075,KP3B Palima,origin
+P018,Greedy,fare,2,WAIT_10_inbound_S002,KP3B Palima,waiting
+P018,Greedy,fare,3,BUS_10_inbound_S002,KP3B Palima,onboard
+P018,Greedy,fare,4,BUS_10_inbound_S003,Simpang Boru,onboard
+P018,Greedy,fare,5,BUS_10_inbound_S004,RSUD Provinsi Banten,onboard
+P018,Greedy,fare,6,BUS_10_inbound_S005,Polda Banten,onboard
+P018,Greedy,fare,7,BUS_10_inbound_S006,Terminal Pakupatan,onboard
+P018,Greedy,fare,8,EXIT_10_inbound_S006,Terminal Pakupatan,alighting
+P018,Greedy,fare,9,WAIT_01_outbound_S001,Terminal Pakupatan,waiting
+P018,Greedy,fare,10,BUS_01_outbound_S001,Terminal Pakupatan,onboard
+P018,Greedy,fare,11,BUS_01_outbound_S002,DAMRI pool Serang Kota Baru,onboard
+P018,Greedy,fare,12,BUS_01_outbound_S003,Mall of Serang,onboard
+P018,Greedy,fare,13,BUS_01_outbound_S004,RS Sari Asih Serang,onboard
+P018,Greedy,fare,14,BUS_01_outbound_S005,KANDANG ELANG B'Circle,onboard
+P018,Greedy,fare,15,BUS_01_outbound_S006,Stadion Maulana Yusuf,onboard
+P018,Greedy,fare,16,BUS_01_outbound_S007,Lampu Lalu Lintas 02,onboard
+P018,Greedy,fare,17,BUS_01_outbound_S008,IAIN SMH Banten,onboard
+P018,Greedy,fare,18,BUS_01_outbound_S009,Simpang Ciceri,onboard
+P018,Greedy,fare,19,BUS_01_outbound_S010,Lampu Lalu Lintas 09,onboard
+P018,Greedy,fare,20,BUS_01_outbound_S011,McDonald's Serang,onboard
+P018,Greedy,fare,21,BUS_01_outbound_S012,Lampu Lalu Lintas 10,onboard
+P018,Greedy,fare,22,BUS_01_outbound_S013,Lampu Lalu Lintas 05,onboard
+P018,Greedy,fare,23,BUS_01_outbound_S014,Polres Serang,onboard
+P018,Greedy,fare,24,BUS_01_outbound_S015,RS Kencana Serang,onboard
+P018,Greedy,fare,25,BUS_01_outbound_S016,Serang,onboard
+P018,Greedy,fare,26,BUS_01_outbound_S017,Stasiun Serang,onboard
+P018,Greedy,fare,27,BUS_01_outbound_S018,Royal Serang,onboard
+P018,Greedy,fare,28,BUS_01_outbound_S019,Serang Mall,onboard
+P018,Greedy,fare,29,BUS_01_outbound_S020,Lampu Lalu Lintas 07,onboard
+P018,Greedy,fare,30,BUS_01_outbound_S021,Jalan Ahmad Yani,onboard
+P018,Greedy,fare,31,BUS_01_outbound_S022,Lampu Lalu Lintas 14,onboard
+P018,Greedy,fare,32,BUS_01_outbound_S023,Lampu Lalu Lintas 06,onboard
+P018,Greedy,fare,33,BUS_01_outbound_S024,Lampu Lalu Lintas 04,onboard
+P018,Greedy,fare,34,EXIT_01_outbound_S024,Lampu Lalu Lintas 04,alighting
+P018,Greedy,fare,35,DEST_N005,Lampu Lalu Lintas 04,destination
+P019,UCS,distance,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P019,UCS,distance,2,WAIT_02_inbound_S004,Lampu Lalu Lintas 04,waiting
+P019,UCS,distance,3,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P019,UCS,distance,4,EXIT_02_inbound_S004,Lampu Lalu Lintas 04,alighting
+P019,UCS,distance,5,WAIT_01_outbound_S019,Serang Mall,waiting
+P019,UCS,distance,6,BUS_01_outbound_S019,Serang Mall,onboard
+P019,UCS,distance,7,EXIT_01_outbound_S019,Serang Mall,alighting
+P019,UCS,distance,8,WAIT_05_outbound_S013,Royal Serang,waiting
+P019,UCS,distance,9,BUS_05_outbound_S013,Royal Serang,onboard
+P019,UCS,distance,10,BUS_05_outbound_S014,Pasar Lama,onboard
+P019,UCS,distance,11,BUS_05_outbound_S015,Pasar Induk Rau,onboard
+P019,UCS,distance,12,EXIT_05_outbound_S015,Pasar Induk Rau,alighting
+P019,UCS,distance,13,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P019,UCS,distance,14,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P019,UCS,distance,15,BUS_08_inbound_S004,Sawah Luhur,onboard
+P019,UCS,distance,16,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P019,UCS,distance,17,DEST_N061,Sawah Luhur,destination
+P019,Greedy,distance,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P019,Greedy,distance,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P019,Greedy,distance,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P019,Greedy,distance,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P019,Greedy,distance,5,BUS_01_inbound_S008,Serang Mall,onboard
+P019,Greedy,distance,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P019,Greedy,distance,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P019,Greedy,distance,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P019,Greedy,distance,9,BUS_01_inbound_S012,Polres Serang,onboard
+P019,Greedy,distance,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P019,Greedy,distance,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P019,Greedy,distance,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P019,Greedy,distance,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P019,Greedy,distance,14,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P019,Greedy,distance,15,WAIT_02_inbound_S018,IAIN SMH Banten,waiting
+P019,Greedy,distance,16,BUS_02_inbound_S018,IAIN SMH Banten,onboard
+P019,Greedy,distance,17,BUS_02_inbound_S019,Stadion Maulana Yusuf,onboard
+P019,Greedy,distance,18,BUS_02_inbound_S020,KANDANG ELANG B'Circle,onboard
+P019,Greedy,distance,19,BUS_02_inbound_S021,Mall of Serang,onboard
+P019,Greedy,distance,20,BUS_02_inbound_S022,RS Sari Asih Serang,onboard
+P019,Greedy,distance,21,EXIT_02_inbound_S022,RS Sari Asih Serang,alighting
+P019,Greedy,distance,22,WAIT_03_outbound_S004,RS Sari Asih Serang,waiting
+P019,Greedy,distance,23,BUS_03_outbound_S004,RS Sari Asih Serang,onboard
+P019,Greedy,distance,24,BUS_03_outbound_S005,Pasar Induk Rau,onboard
+P019,Greedy,distance,25,EXIT_03_outbound_S005,Pasar Induk Rau,alighting
+P019,Greedy,distance,26,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P019,Greedy,distance,27,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P019,Greedy,distance,28,BUS_08_inbound_S004,Sawah Luhur,onboard
+P019,Greedy,distance,29,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P019,Greedy,distance,30,DEST_N061,Sawah Luhur,destination
+P019,UCS,time,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P019,UCS,time,2,WAIT_02_inbound_S004,Lampu Lalu Lintas 04,waiting
+P019,UCS,time,3,BUS_02_inbound_S004,Lampu Lalu Lintas 04,onboard
+P019,UCS,time,4,BUS_02_inbound_S005,Jalan Ahmad Yani,onboard
+P019,UCS,time,5,BUS_02_inbound_S006,Lampu Lalu Lintas 07,onboard
+P019,UCS,time,6,BUS_02_inbound_S007,Alun-Alun Serang,onboard
+P019,UCS,time,7,BUS_02_inbound_S008,Serang Mall,onboard
+P019,UCS,time,8,BUS_02_inbound_S009,Lampu Lalu Lintas 03,onboard
+P019,UCS,time,9,BUS_02_inbound_S010,Lampu Lalu Lintas 08,onboard
+P019,UCS,time,10,BUS_02_inbound_S011,RS Kencana Serang,onboard
+P019,UCS,time,11,BUS_02_inbound_S012,Polres Serang,onboard
+P019,UCS,time,12,BUS_02_inbound_S013,Lampu Lalu Lintas 05,onboard
+P019,UCS,time,13,BUS_02_inbound_S014,Rumah Sakit Budi Asih,onboard
+P019,UCS,time,14,BUS_02_inbound_S015,McDonald's Serang,onboard
+P019,UCS,time,15,BUS_02_inbound_S016,Lampu Lalu Lintas 09,onboard
+P019,UCS,time,16,EXIT_02_inbound_S016,Lampu Lalu Lintas 09,alighting
+P019,UCS,time,17,WAIT_04_outbound_S007,Lampu Lalu Lintas 09,waiting
+P019,UCS,time,18,BUS_04_outbound_S007,Lampu Lalu Lintas 09,onboard
+P019,UCS,time,19,BUS_04_outbound_S008,McDonald's Serang,onboard
+P019,UCS,time,20,BUS_04_outbound_S009,SDIT Bina Bangsa,onboard
+P019,UCS,time,21,BUS_04_outbound_S010,Pasar Induk Rau,onboard
+P019,UCS,time,22,EXIT_04_outbound_S010,Pasar Induk Rau,alighting
+P019,UCS,time,23,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P019,UCS,time,24,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P019,UCS,time,25,BUS_08_inbound_S004,Sawah Luhur,onboard
+P019,UCS,time,26,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P019,UCS,time,27,DEST_N061,Sawah Luhur,destination
+P019,Greedy,time,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P019,Greedy,time,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P019,Greedy,time,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P019,Greedy,time,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P019,Greedy,time,5,BUS_01_inbound_S008,Serang Mall,onboard
+P019,Greedy,time,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P019,Greedy,time,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P019,Greedy,time,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P019,Greedy,time,9,BUS_01_inbound_S012,Polres Serang,onboard
+P019,Greedy,time,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P019,Greedy,time,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P019,Greedy,time,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P019,Greedy,time,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P019,Greedy,time,14,EXIT_01_inbound_S016,Lampu Lalu Lintas 09,alighting
+P019,Greedy,time,15,WAIT_02_inbound_S018,IAIN SMH Banten,waiting
+P019,Greedy,time,16,BUS_02_inbound_S018,IAIN SMH Banten,onboard
+P019,Greedy,time,17,BUS_02_inbound_S019,Stadion Maulana Yusuf,onboard
+P019,Greedy,time,18,BUS_02_inbound_S020,KANDANG ELANG B'Circle,onboard
+P019,Greedy,time,19,BUS_02_inbound_S021,Mall of Serang,onboard
+P019,Greedy,time,20,BUS_02_inbound_S022,RS Sari Asih Serang,onboard
+P019,Greedy,time,21,EXIT_02_inbound_S022,RS Sari Asih Serang,alighting
+P019,Greedy,time,22,WAIT_03_outbound_S004,RS Sari Asih Serang,waiting
+P019,Greedy,time,23,BUS_03_outbound_S004,RS Sari Asih Serang,onboard
+P019,Greedy,time,24,BUS_03_outbound_S005,Pasar Induk Rau,onboard
+P019,Greedy,time,25,EXIT_03_outbound_S005,Pasar Induk Rau,alighting
+P019,Greedy,time,26,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P019,Greedy,time,27,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P019,Greedy,time,28,BUS_08_inbound_S004,Sawah Luhur,onboard
+P019,Greedy,time,29,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P019,Greedy,time,30,DEST_N061,Sawah Luhur,destination
+P019,UCS,fare,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P019,UCS,fare,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P019,UCS,fare,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P019,UCS,fare,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P019,UCS,fare,5,BUS_01_inbound_S008,Serang Mall,onboard
+P019,UCS,fare,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P019,UCS,fare,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P019,UCS,fare,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P019,UCS,fare,9,BUS_01_inbound_S012,Polres Serang,onboard
+P019,UCS,fare,10,BUS_01_inbound_S013,Lampu Lalu Lintas 05,onboard
+P019,UCS,fare,11,BUS_01_inbound_S014,Rumah Sakit Budi Asih,onboard
+P019,UCS,fare,12,BUS_01_inbound_S015,McDonald's Serang,onboard
+P019,UCS,fare,13,BUS_01_inbound_S016,Lampu Lalu Lintas 09,onboard
+P019,UCS,fare,14,BUS_01_inbound_S017,Lampu Lalu Lintas 02,onboard
+P019,UCS,fare,15,BUS_01_inbound_S018,IAIN SMH Banten,onboard
+P019,UCS,fare,16,BUS_01_inbound_S019,Simpang Ciceri,onboard
+P019,UCS,fare,17,BUS_01_inbound_S020,Stadion Maulana Yusuf,onboard
+P019,UCS,fare,18,BUS_01_inbound_S021,KANDANG ELANG B'Circle,onboard
+P019,UCS,fare,19,BUS_01_inbound_S022,Mall of Serang,onboard
+P019,UCS,fare,20,EXIT_01_inbound_S022,Mall of Serang,alighting
+P019,UCS,fare,21,WAIT_03_outbound_S004,RS Sari Asih Serang,waiting
+P019,UCS,fare,22,BUS_03_outbound_S004,RS Sari Asih Serang,onboard
+P019,UCS,fare,23,BUS_03_outbound_S005,Pasar Induk Rau,onboard
+P019,UCS,fare,24,EXIT_03_outbound_S005,Pasar Induk Rau,alighting
+P019,UCS,fare,25,WAIT_08_inbound_S003,Pasar Induk Rau,waiting
+P019,UCS,fare,26,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P019,UCS,fare,27,BUS_08_inbound_S004,Sawah Luhur,onboard
+P019,UCS,fare,28,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P019,UCS,fare,29,DEST_N061,Sawah Luhur,destination
+P019,Greedy,fare,1,ORIGIN_N032,Alun-alun Kabupaten Serang,origin
+P019,Greedy,fare,2,WAIT_01_inbound_S006,Lampu Lalu Lintas 06,waiting
+P019,Greedy,fare,3,BUS_01_inbound_S006,Lampu Lalu Lintas 06,onboard
+P019,Greedy,fare,4,BUS_01_inbound_S007,Alun-Alun Serang,onboard
+P019,Greedy,fare,5,BUS_01_inbound_S008,Serang Mall,onboard
+P019,Greedy,fare,6,BUS_01_inbound_S009,Lampu Lalu Lintas 03,onboard
+P019,Greedy,fare,7,BUS_01_inbound_S010,Lampu Lalu Lintas 08,onboard
+P019,Greedy,fare,8,BUS_01_inbound_S011,RS Kencana Serang,onboard
+P019,Greedy,fare,9,EXIT_01_inbound_S011,RS Kencana Serang,alighting
+P019,Greedy,fare,10,WAIT_05_outbound_S010,RS Kencana Serang,waiting
+P019,Greedy,fare,11,BUS_05_outbound_S010,RS Kencana Serang,onboard
+P019,Greedy,fare,12,BUS_05_outbound_S011,Serang,onboard
+P019,Greedy,fare,13,BUS_05_outbound_S012,Stasiun Serang,onboard
+P019,Greedy,fare,14,BUS_05_outbound_S013,Royal Serang,onboard
+P019,Greedy,fare,15,EXIT_05_outbound_S013,Royal Serang,alighting
+P019,Greedy,fare,16,WAIT_08_inbound_S001,Royal Serang,waiting
+P019,Greedy,fare,17,BUS_08_inbound_S001,Royal Serang,onboard
+P019,Greedy,fare,18,BUS_08_inbound_S002,Pasar Lama,onboard
+P019,Greedy,fare,19,BUS_08_inbound_S003,Pasar Induk Rau,onboard
+P019,Greedy,fare,20,BUS_08_inbound_S004,Sawah Luhur,onboard
+P019,Greedy,fare,21,EXIT_08_inbound_S004,Sawah Luhur,alighting
+P019,Greedy,fare,22,DEST_N061,Sawah Luhur,destination
+P020,UCS,distance,1,ORIGIN_N017,Pondok Sesantren AL INAYAH,origin
+P020,UCS,distance,2,WAIT_11_inbound_S003,Pondok Sesantren AL INAYAH,waiting
+P020,UCS,distance,3,BUS_11_inbound_S003,Pondok Sesantren AL INAYAH,onboard
+P020,UCS,distance,4,BUS_11_inbound_S004,Karangantu,onboard
+P020,UCS,distance,5,BUS_11_inbound_S005,Lopang,onboard
+P020,UCS,distance,6,EXIT_11_inbound_S005,Lopang,alighting
+P020,UCS,distance,7,WAIT_07_inbound_S002,Lopang,waiting
+P020,UCS,distance,8,BUS_07_inbound_S002,Lopang,onboard
+P020,UCS,distance,9,BUS_07_inbound_S003,Pasar Lama,onboard
+P020,UCS,distance,10,EXIT_07_inbound_S003,Pasar Lama,alighting
+P020,UCS,distance,11,WAIT_05_inbound_S005,Pasar Lama,waiting
+P020,UCS,distance,12,BUS_05_inbound_S005,Pasar Lama,onboard
+P020,UCS,distance,13,EXIT_05_inbound_S005,Pasar Lama,alighting
+P020,UCS,distance,14,WAIT_08_outbound_S003,Pasar Lama,waiting
+P020,UCS,distance,15,BUS_08_outbound_S003,Pasar Lama,onboard
+P020,UCS,distance,16,BUS_08_outbound_S004,Stasiun Serang,onboard
+P020,UCS,distance,17,EXIT_08_outbound_S004,Stasiun Serang,alighting
+P020,UCS,distance,18,DEST_N064,Stasiun Serang,destination
+P020,Greedy,distance,1,ORIGIN_N017,Pondok Sesantren AL INAYAH,origin
+P020,Greedy,distance,2,WAIT_11_inbound_S003,Pondok Sesantren AL INAYAH,waiting
+P020,Greedy,distance,3,BUS_11_inbound_S003,Pondok Sesantren AL INAYAH,onboard
+P020,Greedy,distance,4,BUS_11_inbound_S004,Karangantu,onboard
+P020,Greedy,distance,5,BUS_11_inbound_S005,Lopang,onboard
+P020,Greedy,distance,6,EXIT_11_inbound_S005,Lopang,alighting
+P020,Greedy,distance,7,WAIT_07_inbound_S002,Lopang,waiting
+P020,Greedy,distance,8,BUS_07_inbound_S002,Lopang,onboard
+P020,Greedy,distance,9,BUS_07_inbound_S003,Pasar Lama,onboard
+P020,Greedy,distance,10,EXIT_07_inbound_S003,Pasar Lama,alighting
+P020,Greedy,distance,11,WAIT_05_outbound_S014,Pasar Lama,waiting
+P020,Greedy,distance,12,BUS_05_outbound_S014,Pasar Lama,onboard
+P020,Greedy,distance,13,EXIT_05_outbound_S014,Pasar Lama,alighting
+P020,Greedy,distance,14,WAIT_08_outbound_S003,Pasar Lama,waiting
+P020,Greedy,distance,15,BUS_08_outbound_S003,Pasar Lama,onboard
+P020,Greedy,distance,16,BUS_08_outbound_S004,Stasiun Serang,onboard
+P020,Greedy,distance,17,EXIT_08_outbound_S004,Stasiun Serang,alighting
+P020,Greedy,distance,18,DEST_N064,Stasiun Serang,destination
+P020,UCS,time,1,ORIGIN_N017,Pondok Sesantren AL INAYAH,origin
+P020,UCS,time,2,WAIT_11_inbound_S003,Pondok Sesantren AL INAYAH,waiting
+P020,UCS,time,3,BUS_11_inbound_S003,Pondok Sesantren AL INAYAH,onboard
+P020,UCS,time,4,BUS_11_inbound_S004,Karangantu,onboard
+P020,UCS,time,5,BUS_11_inbound_S005,Lopang,onboard
+P020,UCS,time,6,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P020,UCS,time,7,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P020,UCS,time,8,WAIT_08_outbound_S002,Pasar Induk Rau,waiting
+P020,UCS,time,9,BUS_08_outbound_S002,Pasar Induk Rau,onboard
+P020,UCS,time,10,BUS_08_outbound_S003,Pasar Lama,onboard
+P020,UCS,time,11,BUS_08_outbound_S004,Stasiun Serang,onboard
+P020,UCS,time,12,EXIT_08_outbound_S004,Stasiun Serang,alighting
+P020,UCS,time,13,DEST_N064,Stasiun Serang,destination
+P020,Greedy,time,1,ORIGIN_N017,Pondok Sesantren AL INAYAH,origin
+P020,Greedy,time,2,WAIT_11_inbound_S003,Pondok Sesantren AL INAYAH,waiting
+P020,Greedy,time,3,BUS_11_inbound_S003,Pondok Sesantren AL INAYAH,onboard
+P020,Greedy,time,4,BUS_11_inbound_S004,Karangantu,onboard
+P020,Greedy,time,5,BUS_11_inbound_S005,Lopang,onboard
+P020,Greedy,time,6,EXIT_11_inbound_S005,Lopang,alighting
+P020,Greedy,time,7,WAIT_07_inbound_S002,Lopang,waiting
+P020,Greedy,time,8,BUS_07_inbound_S002,Lopang,onboard
+P020,Greedy,time,9,BUS_07_inbound_S003,Pasar Lama,onboard
+P020,Greedy,time,10,EXIT_07_inbound_S003,Pasar Lama,alighting
+P020,Greedy,time,11,WAIT_05_outbound_S014,Pasar Lama,waiting
+P020,Greedy,time,12,BUS_05_outbound_S014,Pasar Lama,onboard
+P020,Greedy,time,13,EXIT_05_outbound_S014,Pasar Lama,alighting
+P020,Greedy,time,14,WAIT_08_outbound_S003,Pasar Lama,waiting
+P020,Greedy,time,15,BUS_08_outbound_S003,Pasar Lama,onboard
+P020,Greedy,time,16,BUS_08_outbound_S004,Stasiun Serang,onboard
+P020,Greedy,time,17,EXIT_08_outbound_S004,Stasiun Serang,alighting
+P020,Greedy,time,18,DEST_N064,Stasiun Serang,destination
+P020,UCS,fare,1,ORIGIN_N017,Pondok Sesantren AL INAYAH,origin
+P020,UCS,fare,2,WAIT_11_inbound_S003,Pondok Sesantren AL INAYAH,waiting
+P020,UCS,fare,3,BUS_11_inbound_S003,Pondok Sesantren AL INAYAH,onboard
+P020,UCS,fare,4,BUS_11_inbound_S004,Karangantu,onboard
+P020,UCS,fare,5,BUS_11_inbound_S005,Lopang,onboard
+P020,UCS,fare,6,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P020,UCS,fare,7,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P020,UCS,fare,8,WAIT_05_inbound_S001,Pasar Induk Rau,waiting
+P020,UCS,fare,9,BUS_05_inbound_S001,Pasar Induk Rau,onboard
+P020,UCS,fare,10,BUS_05_inbound_S002,Stasiun Serang,onboard
+P020,UCS,fare,11,EXIT_05_inbound_S002,Stasiun Serang,alighting
+P020,UCS,fare,12,DEST_N064,Stasiun Serang,destination
+P020,Greedy,fare,1,ORIGIN_N017,Pondok Sesantren AL INAYAH,origin
+P020,Greedy,fare,2,WAIT_11_inbound_S003,Pondok Sesantren AL INAYAH,waiting
+P020,Greedy,fare,3,BUS_11_inbound_S003,Pondok Sesantren AL INAYAH,onboard
+P020,Greedy,fare,4,BUS_11_inbound_S004,Karangantu,onboard
+P020,Greedy,fare,5,BUS_11_inbound_S005,Lopang,onboard
+P020,Greedy,fare,6,BUS_11_inbound_S006,Pasar Induk Rau,onboard
+P020,Greedy,fare,7,EXIT_11_inbound_S006,Pasar Induk Rau,alighting
+P020,Greedy,fare,8,WAIT_05_inbound_S001,Pasar Induk Rau,waiting
+P020,Greedy,fare,9,BUS_05_inbound_S001,Pasar Induk Rau,onboard
+P020,Greedy,fare,10,BUS_05_inbound_S002,Stasiun Serang,onboard
+P020,Greedy,fare,11,EXIT_05_inbound_S002,Stasiun Serang,alighting
+P020,Greedy,fare,12,DEST_N064,Stasiun Serang,destination

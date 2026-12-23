@@ -1,0 +1,46 @@
+﻿[
+    {
+        "check":  "All OD pairs tested",
+        "status":  "PASS"
+    },
+    {
+        "check":  "Expected simulation count",
+        "status":  "PASS"
+    },
+    {
+        "check":  "All normal routes reachable",
+        "status":  "PASS"
+    },
+    {
+        "check":  "No invalid journeys",
+        "status":  "PASS"
+    },
+    {
+        "check":  "No closure violations",
+        "status":  "PASS"
+    },
+    {
+        "check":  "No normal rerouting errors",
+        "status":  "PASS"
+    },
+    {
+        "check":  "No normal traffic errors",
+        "status":  "PASS"
+    },
+    {
+        "check":  "Independent optimality checks complete",
+        "status":  "PASS"
+    },
+    {
+        "check":  "Independent optimality checks passed",
+        "status":  "PASS"
+    },
+    {
+        "check":  "Baseline graph unchanged",
+        "status":  "PASS"
+    },
+    {
+        "check":  "No validation errors",
+        "status":  "PASS"
+    }
+]
